@@ -32,7 +32,8 @@ export type ArticleSlug =
   | "how-to-choose-a-nas-for-business"
   | "structured-cabling-new-office"
   | "fortinet-vs-sophos-firewall"
-  | "protect-business-email-phishing-bec";
+  | "protect-business-email-phishing-bec"
+  | "business-cctv-saudi-arabia";
 
 interface LocalizedArticle {
   title: string;
@@ -50,6 +51,26 @@ export interface Article {
 }
 
 export const ARTICLES: Article[] = [
+  {
+    slug: "business-cctv-saudi-arabia",
+    published: "2026-11-29",
+    image: "/images/cctv-installation-1280.webp",
+    service: "cctv-installation",
+    content: {
+      en: {
+        title: "Business CCTV in Saudi Arabia: How to Plan a System That Meets the Law",
+        metaTitle: "Business CCTV in Saudi Arabia: Planning and the Law",
+        description:
+          "Plan a business CCTV system in Saudi Arabia: what the surveillance cameras law requires, camera coverage, IP network, storage, security and maintenance.",
+      },
+      ar: {
+        title: "كاميرات المراقبة للمنشآت في السعودية: دليل التخطيط والمتطلبات النظامية",
+        metaTitle: "دليل كاميرات المراقبة للمنشآت في السعودية | بيت الأفكار",
+        description:
+          "كيف تخطط لنظام كاميرات مراقبة لمنشأتك في السعودية: متطلبات نظام كاميرات المراقبة الأمنية، وتوزيع الكاميرات، والشبكة، والتخزين، والأمان، والصيانة.",
+      },
+    },
+  },
   {
     slug: "protect-business-email-phishing-bec",
     published: "2026-11-22",

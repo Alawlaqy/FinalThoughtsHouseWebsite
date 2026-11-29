@@ -4587,4 +4587,294 @@ export const ARTICLE_BODIES: Record<
       ],
     },
   },
+  "business-cctv-saudi-arabia": {
+    en: {
+      summary: [
+        "Saudi Arabia's Law of the Use of Security Surveillance Cameras (Royal Decree M/34, 1444H) requires many types of facility to install cameras, maintain them and keep them running around the clock. Check whether your activity is covered before you design anything.",
+        "Design from the purpose of each camera: an overview of a car park needs far fewer pixels per metre than an entrance where faces must be seen clearly, so resolution and lens follow the task, not one camera model for every position.",
+        "Size recording storage for the retention period in the Ministry of Interior's requirements document, keep cameras on their own network segment, and never expose cameras or the recorder directly to the internet.",
+      ],
+      faq: [
+        {
+          q: "Is CCTV mandatory for businesses in Saudi Arabia?",
+          a: "For many activities, yes. The law lists categories that include government entities, shopping centres, banks and financial institutions, tourist accommodation, health facilities, educational institutions, fuel stations, food service outlets, commercial warehouses and residential buildings, as well as any other site the Ministry of Interior adds. Licensing bodies may not issue or renew an activity licence until the camera requirements are met. Confirm your exact case with your licensing authority and the Ministry's requirements document.",
+        },
+        {
+          q: "How long must CCTV recordings be kept?",
+          a: "The law refers to the retention period set in the Ministry of Interior's security requirements document. The implementing regulation adds that when an incident is reported, the recordings must be kept unchanged until the investigation ends, if that is longer. Check the current period for your facility type and size the recorder's storage with a margin above it.",
+        },
+        {
+          q: "Where are cameras not allowed?",
+          a: "The law prohibits cameras in medical examination and inpatient rooms, physiotherapy rooms, changing rooms, toilets, women's salons and clubs, and the guest units of tourist accommodation, as well as medical operating rooms and private areas as set out in the implementing regulation. Each breach carries a fine of SAR 10,000.",
+        },
+        {
+          q: "Can we share a CCTV clip with a customer or post it online?",
+          a: "No. Under the law, recordings may only be transferred or published with the approval of the Ministry of Interior or the State Security Presidency, under a court order, or at the request of the competent investigating authority. Unlawful publishing carries a fine of SAR 20,000.",
+        },
+        {
+          q: "Should we choose IP or analogue cameras?",
+          a: "For new installations, IP cameras are usually the better choice: higher resolutions, power and data over one network cable (PoE) and built-in analytics. HD analogue can still make sense where good coaxial cabling already exists and the budget is tight.",
+        },
+      ],
+      blocks: [
+        {
+          p: "A camera system is often bought on price and camera count, then found wanting the first time someone needs a clear image of a face or a number plate. In Saudi Arabia there is a second reason to plan carefully: for many facilities, cameras are now a legal requirement with specific rules on coverage, recording, access and maintenance. This guide covers what the law asks for and how to design a business CCTV system that meets it and actually works.",
+        },
+        { h2: "1. Check what the camera law asks of your facility" },
+        {
+          p: "The Law of the Use of Security Surveillance Cameras was issued by Royal Decree No. M/34 dated 7/3/1444H and is overseen by the Ministry of Interior. Its implementing regulation and the security requirements document were approved by Ministerial Decision No. 22688 dated 3/11/1444H and published in Umm Al-Qura in June 2023. The installation grace periods counted from that publication have now passed, so covered facilities are expected to comply. The main obligations are:",
+        },
+        {
+          ul: [
+            "Covered facilities must install cameras, maintain them and keep them operating around the clock.",
+            "The regulation lists areas to cover, such as entrances, storerooms, lobbies and corridors, ATMs, car parks and fuel areas, with details in the requirements document.",
+            "Access to the system is limited to authorized people, and a log of access is kept.",
+            "A visible sign must tell people that the premises are monitored by cameras.",
+            "Recordings are kept for the set period and are not transferred or published except with the approval of the Ministry of Interior or the State Security Presidency, a court order or a request from the investigating authority.",
+            "Manufacturing, importing, selling, installing, operating or maintaining security cameras requires the necessary approvals from the Ministry of Interior.",
+          ],
+        },
+        {
+          p: "The law sets fines per violation, for example SAR 500 for each camera that does not meet the specifications, SAR 1,000 for each camera not installed according to the requirements document, SAR 5,000 for failing to keep recordings, and SAR 20,000 for publishing recordings unlawfully or damaging devices or recordings. This article is a practical summary, not legal advice; always check the current official texts and your licensing authority.",
+        },
+        { h2: "2. Design coverage from the purpose of each camera" },
+        {
+          p: "Start with the floor plan and a site walk. List every area you need to see, such as gates, the perimeter, entrances, reception, cash points, storerooms, loading bays, corridors and the server room. Then decide what each camera must achieve: a general overview, following movement, seeing a face clearly, or reading a number plate.",
+        },
+        {
+          p: "The international standard IEC 62676-4 expresses this as pixel density, the number of pixels per metre across the target. In its 2025 edition the levels start at about 20 pixels per metre for an overview of a scene and rise to 250 pixels per metre and more where a person's features must be seen in detail. In practice, one wide-angle camera covering a whole car park cannot also capture faces at the gate; that needs its own camera at the choke point.",
+        },
+        {
+          ul: [
+            "Place cameras meant to capture faces at choke points such as doors, gates and turnstiles, at a moderate height rather than looking straight down.",
+            "Watch for backlight: entrances with glass doors and strong sunlight behind them need cameras with true wide dynamic range (WDR).",
+            "Check night performance: the built-in infrared range, or added white light, for car parks and perimeters.",
+            "Outdoors, choose housings rated against dust and water (IP66 or IP67) and against impact (IK10) where cameras can be reached, and check the operating temperature in the datasheet against summer heat on walls and roofs.",
+            "Varifocal or motorized lenses make it easier to fine-tune the field of view on site.",
+          ],
+        },
+        { h2: "3. IP cameras and the network behind them" },
+        {
+          p: "Most new business systems use IP cameras connected to network switches that also power them over the cable (PoE). The network is as important as the cameras:",
+        },
+        {
+          ul: [
+            "Cabling: Category 6 suits most cameras. A copper channel is limited to 100 m including patch cords; for longer distances, use fiber or a switch closer to the cameras.",
+            "PoE budget: add up the power class of every camera, especially PTZ cameras and models with heaters or strong infrared, and choose switches with headroom.",
+            "Segmentation: keep cameras on their own VLAN or switches, with the firewall allowing only the traffic the recorder and viewing stations need.",
+            "Power: put the recorder and PoE switches on a UPS so recording continues through short power cuts.",
+          ],
+        },
+        { h2: "4. Recording and storage" },
+        {
+          p: "Recording runs on a network video recorder (NVR) or on video management software on a server. The storage you need depends on the number of cameras, resolution, frame rate, compression (H.265 needs noticeably less space than H.264), how busy each scene is, and whether you record continuously or on motion. Size it from the retention period that applies to you, add a margin, and ask the installer to give you the calculation in writing.",
+        },
+        {
+          ul: [
+            "Use surveillance-rated or enterprise drives designed for continuous writing.",
+            "Use RAID on recorders with several drives, so one failed drive does not lose footage.",
+            "Synchronize time from a reliable source (NTP) so timestamps hold up when footage is needed in an investigation.",
+            "Check the retention actually achieved after the first weeks, not only the theoretical figure.",
+            "Test exporting a clip, and record who exported it and why.",
+          ],
+        },
+        { h2: "5. Secure the system" },
+        {
+          p: "Cameras and recorders are network devices, and poorly secured ones are a common way into company networks. Apply the basics from day one:",
+        },
+        {
+          ul: [
+            "Change every default password and give each user a named account with only the rights they need.",
+            "Do not open router ports to cameras or the recorder. For remote viewing on phones and PCs, use the vendor's secure service or a VPN through your firewall.",
+            "Update camera and recorder firmware on a schedule, and turn off unused services such as UPnP.",
+            "Keep and review the access log the regulation requires.",
+            "Treat footage of identifiable people as personal information: limit who can view and export it, in line with your data protection policies.",
+          ],
+        },
+        { h2: "6. Maintenance: keeping it running" },
+        {
+          p: "The law requires cameras to be maintained and kept operating around the clock, and the implementing regulation requires faults to be reported through the Ministry's electronic platform. A maintenance plan should cover regular health checks of every camera and recording, cleaning lenses and housings (dust builds up quickly outdoors), checking drive health and the retention actually achieved, firmware updates, and a fast response when a camera fails. Many companies include CCTV in their IT annual maintenance contract so one provider looks after the cameras, network and recorder together.",
+        },
+        { h2: "Quick checklist" },
+        {
+          ul: [
+            "Have you confirmed whether your activity is covered and which requirements apply?",
+            "Does every camera on the plan have a clear purpose and the right pixel density?",
+            "No cameras in prohibited locations, and warning signs posted?",
+            "Storage sized for the required retention plus a margin, with RAID and a UPS?",
+            "Cameras on a separate network segment, no open ports, default passwords changed?",
+            "Access log, export procedure and maintenance plan in place?",
+            "Does your installer hold the approvals the Ministry of Interior requires?",
+          ],
+        },
+        { h2: "How Thoughts House can help" },
+        {
+          p: "Thoughts House designs, supplies and installs IP CCTV systems for offices, warehouses, schools, clinics and shops across Saudi Arabia: camera placement design, cabling and PoE switching, recorders and storage sized for your retention period, secure remote viewing and maintenance. We can also deliver the structured cabling, network and firewall the cameras run on. We are based in Dammam, Saudi Arabia, and work on-site by appointment. Contact sales@thoughtshouse.com or +966 54 102 2995 to plan your system.",
+        },
+      ],
+      sources: [
+        {
+          label: "Bureau of Experts — Law of the Use of Security Surveillance Cameras",
+          url: "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/f3a44a6f-9217-478b-b7ca-af3401391514/1",
+        },
+        {
+          label:
+            "Umm Al-Qura — Approval of the implementing regulation and security requirements document",
+          url: "https://www.uqn.gov.sa/details?p=23049",
+        },
+        {
+          label: "Umm Al-Qura — Implementing regulation of the surveillance cameras law",
+          url: "https://www.uqn.gov.sa/details?p=23050",
+        },
+        {
+          label: "Axis Communications — Pixel density based on IEC 62676-4:2025",
+          url: "https://whitepapers.axis.com/en/pixel-density-based-on-iec-62676-4-2025",
+        },
+      ],
+    },
+    ar: {
+      summary: [
+        "يُلزم نظام استخدام كاميرات المراقبة الأمنية (المرسوم الملكي م/34 لعام 1444هـ) فئات كثيرة من المنشآت بتركيب الكاميرات وصيانتها وتشغيلها على مدار الساعة، فتحقق أولاً من شمول نشاطك قبل البدء في أي تصميم.",
+        "صمّم بحسب الغرض من كل كاميرا: فالمشهد العام لموقف السيارات يحتاج إلى كثافة بكسل أقل بكثير من مدخل يجب أن تظهر فيه الوجوه بوضوح، لذا تتحدد الدقة والعدسة حسب المهمة لا بطراز واحد لكل المواقع.",
+        "احسب سعة التخزين وفق مدة الاحتفاظ الواردة في وثيقة الشروط والمتطلبات الأمنية لوزارة الداخلية، وافصل الكاميرات في شبكة مستقلة، ولا تكشف الكاميرات أو جهاز التسجيل مباشرة على الإنترنت.",
+      ],
+      faq: [
+        {
+          q: "هل كاميرات المراقبة إلزامية للمنشآت في السعودية؟",
+          a: "لكثير من الأنشطة، نعم. يحدد النظام فئات تشمل الجهات الحكومية والمراكز التجارية والبنوك والمؤسسات المالية ومرافق الإيواء السياحي والمنشآت الصحية والتعليمية ومحطات الوقود ومنشآت الإعاشة والمستودعات التجارية والمباني السكنية، إضافة إلى أي موقع تحدده وزارة الداخلية. ولا يجوز للجهات المختصة إصدار ترخيص النشاط أو تجديده إلا بعد استيفاء متطلبات الكاميرات. تأكد من حالتك تحديداً لدى جهة الترخيص وفي وثيقة الشروط الصادرة عن الوزارة.",
+        },
+        {
+          q: "ما مدة الاحتفاظ بتسجيلات كاميرات المراقبة؟",
+          a: "يحيل النظام إلى المدة المحددة في وثيقة الشروط والمتطلبات الأمنية لوزارة الداخلية. وتضيف اللائحة التنفيذية أنه عند الإبلاغ عن واقعة يجب الاحتفاظ بالتسجيل دون تعديل حتى انتهاء إجراءات التحقيق إن كانت أطول. راجع المدة السارية لنوع منشأتك، واحسب سعة جهاز التسجيل بهامش يزيد عليها.",
+        },
+        {
+          q: "أين يُمنع تركيب الكاميرات؟",
+          a: "يحظر النظام تركيب الكاميرات في غرف الكشف الطبي والتنويم والعلاج الطبيعي، وغرف تبديل الملابس، ودورات المياه، والمشاغل والأندية النسائية، والوحدات السكنية في مرافق الإيواء السياحي، إضافة إلى غرف العمليات الطبية والأماكن الخاصة وفق ما تحدده اللائحة. وغرامة كل مخالفة من ذلك 10,000 ريال.",
+        },
+        {
+          q: "هل يمكن إرسال مقطع من الكاميرات لعميل أو نشره على الإنترنت؟",
+          a: "لا. يمنع النظام نقل التسجيلات أو نشرها إلا بموافقة وزارة الداخلية أو رئاسة أمن الدولة، أو بأمر قضائي، أو بطلب من جهة التحقيق المختصة. وغرامة النشر أو النقل المخالف 20,000 ريال.",
+        },
+        {
+          q: "هل نختار كاميرات IP أم كاميرات تناظرية؟",
+          a: "في التركيبات الجديدة تكون كاميرات IP غالباً الخيار الأفضل: دقة أعلى، وطاقة وبيانات عبر كابل شبكة واحد (PoE)، وتحليلات مدمجة. وقد تبقى الكاميرات التناظرية عالية الدقة (HD) خياراً مناسباً إذا كانت تمديدات الكابل المحوري الجيدة موجودة أصلاً والميزانية محدودة.",
+        },
+      ],
+      blocks: [
+        {
+          p: "كثيراً ما يُشترى نظام الكاميرات على أساس السعر وعدد الكاميرات، ثم يتضح قصوره في أول مرة يُحتاج فيها إلى صورة واضحة لوجه أو لوحة سيارة. وفي المملكة سبب آخر يدعو إلى التخطيط الجيد: فالكاميرات أصبحت متطلباً نظامياً لكثير من المنشآت، بقواعد محددة للتغطية والتسجيل والوصول والصيانة. يشرح هذا الدليل ما يتطلبه النظام، وكيف تصمم نظام مراقبة لمنشأتك يستوفي المتطلبات ويؤدي الغرض فعلاً.",
+        },
+        { h2: "1. تحقق مما يتطلبه نظام الكاميرات من منشأتك" },
+        {
+          p: "صدر نظام استخدام كاميرات المراقبة الأمنية بالمرسوم الملكي رقم م/34 وتاريخ 7/3/1444هـ، وتشرف عليه وزارة الداخلية. واعتُمدت لائحته التنفيذية ووثيقة الشروط والمتطلبات الأمنية بالقرار الوزاري رقم 22688 وتاريخ 3/11/1444هـ، ونُشرت في جريدة أم القرى في يونيو 2023. وقد انقضت المهل الممنوحة للتركيب والمحسوبة من تاريخ النشر، فأصبح الالتزام مطلوباً من المنشآت المشمولة. وأبرز الالتزامات:",
+        },
+        {
+          ul: [
+            "تركيب الكاميرات في المنشآت المشمولة وصيانتها وتشغيلها على مدار الساعة.",
+            "تغطية المواقع التي تحددها اللائحة، مثل المداخل والمستودعات والردهات والممرات وأجهزة الصراف الآلي والمواقف ومناطق الوقود، بالتفصيل الوارد في وثيقة الشروط.",
+            "قصر الوصول إلى النظام على الأشخاص المخولين، مع الاحتفاظ بسجل للدخول.",
+            "وضع لوحة ظاهرة تفيد بأن الموقع مراقب بالكاميرات.",
+            "الاحتفاظ بالتسجيلات للمدة المحددة، وعدم نقلها أو نشرها إلا بموافقة وزارة الداخلية أو رئاسة أمن الدولة، أو بأمر قضائي، أو بطلب من جهة التحقيق.",
+            "صناعة الكاميرات أو استيرادها أو بيعها أو تركيبها أو تشغيلها أو صيانتها تتطلب الحصول على الموافقات اللازمة من وزارة الداخلية.",
+          ],
+        },
+        {
+          p: "ويحدد النظام غرامات عن كل مخالفة، منها 500 ريال عن كل كاميرا لا تطابق المواصفات، و1,000 ريال عن كل كاميرا لم تُركّب وفق وثيقة الشروط، و5,000 ريال عن عدم الاحتفاظ بالتسجيلات، و20,000 ريال عن نقل التسجيلات أو نشرها بالمخالفة أو إتلاف الأجهزة أو التسجيلات. هذا المقال ملخص عملي وليس استشارة نظامية، فراجع دائماً النصوص الرسمية السارية وجهة الترخيص المعنية.",
+        },
+        { h2: "2. صمّم التغطية بحسب الغرض من كل كاميرا" },
+        {
+          p: "ابدأ بمخطط الموقع وجولة ميدانية. اكتب كل منطقة تحتاج إلى رؤيتها، مثل البوابات والسور والمداخل والاستقبال ونقاط الدفع والمستودعات ومناطق التحميل والممرات وغرفة السيرفرات. ثم حدد ما يجب أن تحققه كل كاميرا: مشهداً عاماً، أو تتبع الحركة، أو رؤية الوجه بوضوح، أو قراءة لوحة السيارة.",
+        },
+        {
+          p: "ويعبّر المعيار الدولي IEC 62676-4 عن ذلك بكثافة البكسل، أي عدد البكسلات لكل متر عند الهدف. وفي إصداره لعام 2025 تبدأ المستويات من نحو 20 بكسلاً لكل متر للمشهد العام، وترتفع إلى 250 بكسلاً لكل متر وأكثر حين يجب رؤية ملامح الشخص بالتفصيل. وعملياً، لا تستطيع كاميرا واسعة الزاوية تغطي موقف السيارات كاملاً أن تلتقط الوجوه عند البوابة أيضاً، فتلك تحتاج إلى كاميرا مخصصة عند نقطة العبور.",
+        },
+        {
+          ul: [
+            "ضع الكاميرات المخصصة لالتقاط الوجوه عند نقاط العبور مثل الأبواب والبوابات وبوابات الدخول، وعلى ارتفاع معتدل بدلاً من النظر عمودياً إلى الأسفل.",
+            "انتبه للإضاءة الخلفية: المداخل ذات الأبواب الزجاجية والشمس القوية خلفها تحتاج إلى كاميرات بتقنية النطاق الديناميكي الواسع الحقيقي (WDR).",
+            "تحقق من الأداء الليلي: مدى الأشعة تحت الحمراء المدمجة، أو إضاءة بيضاء إضافية للمواقف والأسوار.",
+            "في المواقع الخارجية، اختر هياكل مصنفة لمقاومة الغبار والماء (IP66 أو IP67) ومقاومة الصدمات (IK10) حيث يمكن الوصول إلى الكاميرا، وطابق درجة حرارة التشغيل في النشرة الفنية مع حرارة الصيف على الجدران والأسطح.",
+            "العدسات متغيرة البعد البؤري أو الآلية تسهّل ضبط مجال الرؤية بدقة في الموقع.",
+          ],
+        },
+        { h2: "3. كاميرات IP والشبكة التي خلفها" },
+        {
+          p: "تعتمد معظم أنظمة المنشآت الجديدة على كاميرات IP متصلة بسويتشات شبكة تغذيها بالطاقة عبر الكابل نفسه (PoE). والشبكة لا تقل أهمية عن الكاميرات:",
+        },
+        {
+          ul: [
+            "التمديدات: كابل Cat6 يناسب معظم الكاميرات. وطول القناة النحاسية محدود بمئة متر شاملة أسلاك التوصيل، وللمسافات الأطول استخدم الألياف الضوئية أو سويتشاً أقرب إلى الكاميرات.",
+            "ميزانية PoE: اجمع فئة استهلاك الطاقة لكل كاميرا، خصوصاً كاميرات PTZ والطرازات المزودة بسخانات أو أشعة تحت حمراء قوية، واختر سويتشات بسعة إضافية.",
+            "الفصل: ضع الكاميرات في شبكة VLAN أو سويتشات مستقلة، واسمح عبر الجدار الناري بالحركة التي يحتاجها جهاز التسجيل وأجهزة المشاهدة فقط.",
+            "الكهرباء: صِل جهاز التسجيل وسويتشات PoE بمزود طاقة غير منقطعة (UPS) حتى يستمر التسجيل أثناء الانقطاعات القصيرة.",
+          ],
+        },
+        { h2: "4. التسجيل والتخزين" },
+        {
+          p: "يعمل التسجيل على جهاز تسجيل شبكي (NVR) أو برنامج إدارة فيديو على سيرفر. وتعتمد سعة التخزين المطلوبة على عدد الكاميرات والدقة وعدد الإطارات في الثانية وتقنية الضغط (يحتاج H.265 إلى مساحة أقل بوضوح من H.264)، ومدى الحركة في كل مشهد، وهل التسجيل مستمر أم عند الحركة فقط. احسبها من مدة الاحتفاظ المطلوبة منك، وأضف هامشاً، واطلب من المنفذ تسليمك الحساب مكتوباً.",
+        },
+        {
+          ul: [
+            "استخدم أقراصاً مخصصة للمراقبة أو للمؤسسات، مصممة للكتابة المستمرة.",
+            "فعّل RAID في أجهزة التسجيل متعددة الأقراص، حتى لا يضيع التسجيل بتعطل قرص واحد.",
+            "زامن الوقت من مصدر موثوق (NTP) حتى يكون توقيت التسجيلات معتمداً عند الحاجة إليها في تحقيق.",
+            "تحقق من مدة الاحتفاظ الفعلية بعد الأسابيع الأولى، لا الرقم النظري فقط.",
+            "جرّب تصدير مقطع، وسجّل من صدّره ولماذا.",
+          ],
+        },
+        { h2: "5. أمّن النظام" },
+        {
+          p: "الكاميرات وأجهزة التسجيل أجهزة شبكية، والضعيف تأمينه منها باب شائع لاختراق شبكات الشركات. طبّق الأساسيات من اليوم الأول:",
+        },
+        {
+          ul: [
+            "غيّر كل كلمات المرور الافتراضية، وامنح كل مستخدم حساباً باسمه بالصلاحيات التي يحتاجها فقط.",
+            "لا تفتح منافذ في الراوتر إلى الكاميرات أو جهاز التسجيل. وللمشاهدة عن بُعد على الجوال والحاسب، استخدم الخدمة الآمنة من الشركة المصنّعة أو اتصال VPN عبر الجدار الناري.",
+            "حدّث البرامج الثابتة للكاميرات وجهاز التسجيل وفق جدول دوري، وعطّل الخدمات غير المستخدمة مثل UPnP.",
+            "احتفظ بسجل الدخول الذي تشترطه اللائحة وراجعه.",
+            "تعامل مع تسجيلات الأشخاص الذين يمكن التعرف عليهم بوصفها معلومات شخصية: قيّد من يشاهدها ويصدّرها، بما يتوافق مع سياسات حماية البيانات لديك.",
+          ],
+        },
+        { h2: "6. الصيانة: استمرار التشغيل" },
+        {
+          p: "يُلزم النظام بصيانة الكاميرات وتشغيلها على مدار الساعة، وتشترط اللائحة التنفيذية الإبلاغ عن الأعطال عبر المنصة الإلكترونية للوزارة. وينبغي أن تشمل خطة الصيانة فحصاً دورياً لكل كاميرا وتسجيلها، وتنظيف العدسات والهياكل (فالغبار يتراكم سريعاً في المواقع الخارجية)، ومتابعة سلامة الأقراص ومدة الاحتفاظ الفعلية، وتحديث البرامج الثابتة، والاستجابة السريعة عند تعطل أي كاميرا. وتُدرج شركات كثيرة كاميرات المراقبة ضمن عقد الصيانة السنوي لتقنية المعلومات، ليتولى مزوّد واحد الكاميرات والشبكة وجهاز التسجيل معاً.",
+        },
+        { h2: "قائمة مراجعة سريعة" },
+        {
+          ul: [
+            "هل تأكدت من شمول نشاطك بالنظام ومن المتطلبات التي تنطبق عليك؟",
+            "هل لكل كاميرا في المخطط غرض واضح وكثافة بكسل مناسبة؟",
+            "هل خلت الأماكن المحظورة من الكاميرات، ووُضعت اللوحات التحذيرية؟",
+            "هل سعة التخزين تكفي مدة الاحتفاظ المطلوبة مع هامش، ومع RAID وUPS؟",
+            "هل الكاميرات في شبكة مستقلة، دون منافذ مفتوحة، وبكلمات مرور غير افتراضية؟",
+            "هل يوجد سجل دخول وإجراء لتصدير المقاطع وخطة صيانة؟",
+            "هل يحمل المنفذ الموافقات التي تشترطها وزارة الداخلية؟",
+          ],
+        },
+        { h2: "كيف يساعدك بيت الأفكار" },
+        {
+          p: "يصمم بيت الأفكار أنظمة كاميرات المراقبة IP ويوردها ويركّبها للمكاتب والمستودعات والمدارس والعيادات والمحلات في جميع مناطق المملكة: تصميم توزيع الكاميرات، والتمديدات وسويتشات PoE، وأجهزة التسجيل والتخزين بسعة تناسب مدة الاحتفاظ المطلوبة، والمشاهدة الآمنة عن بُعد، والصيانة. ويمكننا كذلك تنفيذ تمديدات الشبكات والشبكة والجدار الناري التي تعمل عليها الكاميرات. مقرنا في الدمام، ونعمل في الموقع بموعد مسبق. تواصل معنا عبر sales@thoughtshouse.com أو على الرقم ⁦+966 54 102 2995⁩ للتخطيط لنظامك.",
+        },
+      ],
+      sources: [
+        {
+          label: "هيئة الخبراء — نظام استخدام كاميرات المراقبة الأمنية",
+          url: "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/f3a44a6f-9217-478b-b7ca-af3401391514/1",
+        },
+        {
+          label:
+            "أم القرى — الموافقة على اللائحة التنفيذية ووثيقة الشروط والمتطلبات الأمنية",
+          url: "https://www.uqn.gov.sa/details?p=23049",
+        },
+        {
+          label: "أم القرى — اللائحة التنفيذية لنظام استخدام كاميرات المراقبة الأمنية",
+          url: "https://www.uqn.gov.sa/details?p=23050",
+        },
+        {
+          label: "Axis Communications — كثافة البكسل وفق معيار IEC 62676-4:2025",
+          url: "https://whitepapers.axis.com/en/pixel-density-based-on-iec-62676-4-2025",
+        },
+      ],
+    },
+  },
 };
