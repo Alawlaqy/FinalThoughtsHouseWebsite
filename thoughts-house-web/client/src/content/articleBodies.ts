@@ -19,6 +19,243 @@ export const ARTICLE_BODIES: Record<
   ArticleSlug,
   Record<Language, ArticleBody>
 > = {
+  "bulk-business-computers-buying-guide": {
+    en: {
+      summary: [
+        "Start from user profiles, not from a single specification: group staff by the work they do, and choose one or two standard models for each group.",
+        "Every new business computer should meet the Windows 11 requirements, including TPM 2.0 and Secure Boot. Windows 10 support ended on October 14, 2025.",
+        "Plan delivery, setup and the disposal of old devices as part of the purchase: the cost of a bulk order is in the rollout as much as in the hardware.",
+      ],
+      faq: [
+        {
+          q: "Should all staff get the same computer?",
+          a: "Not usually. Most organizations do well with three or four profiles, for example office staff, mobile staff, power users and shared or front-desk devices, with one or two standard models per profile. That keeps support simple without giving engineers the same machine as reception.",
+        },
+        {
+          q: "How much memory and storage should a business computer have?",
+          a: "Microsoft's minimum for Windows 11 is 4 GB of memory and 64 GB of storage, but it notes that many apps and features need more. For a computer you plan to keep for several years, size memory and SSD storage for the heaviest applications each profile runs, and leave room for updates.",
+        },
+        {
+          q: "Can the computers arrive ready to use?",
+          a: "Yes, if you plan for it. With Windows Autopilot, Microsoft says new devices can be shipped directly to users and set up when they sign in with their work account, without IT re-imaging each one. Other organizations prefer to have the supplier prepare and label the devices before delivery.",
+        },
+      ],
+      blocks: [
+        {
+          p: "Buying one computer is a shopping task. Buying fifty or two hundred is a project: the models you choose will be supported by your IT team for years, the rollout has to happen while people keep working, and the old devices still hold company data. This guide covers the decisions in the order they should be made.",
+        },
+        { h2: "1. Group users by the work they do" },
+        {
+          p: "List your staff and the applications they use, then group them into a few profiles. A common split looks like this:",
+        },
+        {
+          ul: [
+            "Office staff: email, Microsoft 365, the ERP and a browser. A business desktop or laptop with a mid-range processor is enough.",
+            "Mobile staff and managers: need a light laptop with good battery life, a docking station for the office and stronger physical security.",
+            "Power users: engineering, design, GIS or data analysis. Need a workstation with a dedicated graphics card certified for their software.",
+            "Shared devices: reception, training rooms, labs and kiosks. Need a standard, locked-down build that is easy to reset.",
+          ],
+        },
+        { h2: "2. Set a minimum specification for each profile" },
+        {
+          p: "Every new computer must be able to run Windows 11. Microsoft's minimum requirements include a compatible 64-bit processor, 4 GB of memory, 64 GB of storage, UEFI firmware with Secure Boot and TPM 2.0. These are minimums: Microsoft notes that some features and apps need more. For computers you will keep for several years, write the specification around the heaviest application in each profile and choose SSD storage throughout.",
+        },
+        {
+          p: "Also write down the ports, screen size, keyboard layout (Arabic and English), and accessories each profile needs: docking stations, monitors, headsets and bags. Missing accessories are the most common reason a rollout stalls after the computers arrive.",
+        },
+        { h2: "3. Standardize on a small number of models" },
+        {
+          p: "Fewer models mean fewer drivers, fewer spare parts and faster troubleshooting. Choose business lines rather than consumer ones, because they are designed for managed environments and their models stay available longer. Brand names change, so confirm the current lines with the vendor: Dell, for example, replaced its Latitude, Vostro and OptiPlex names with Dell Pro in 2025, and in 2026 brought back its workstation line as Dell Pro Precision. Ask your supplier for the exact model numbers and keep them in the order, so later purchases match the first batch.",
+        },
+        { h2: "4. Make Windows 10 a closed chapter" },
+        {
+          p: "Microsoft ended support for Windows 10 on October 14, 2025. Computers still running it no longer receive security fixes or technical assistance unless they are enrolled in the paid Extended Security Updates program, which covers security patches only. A bulk purchase is the right time to retire devices that cannot run Windows 11, rather than keep paying to protect them.",
+        },
+        { h2: "5. Agree warranty and support before you order" },
+        {
+          p: "Business computers are usually sold with a choice of warranty length and service level, such as on-site service or accidental damage cover. Decide this per profile: laptops that travel need more cover than desktops that never leave the office. Record the serial numbers, purchase date and warranty end date for every device as soon as it arrives, so renewals and claims are not a guessing game.",
+        },
+        { h2: "6. Plan the setup and delivery" },
+        {
+          p: "Decide how each computer will reach a working state. There are two common approaches:",
+        },
+        {
+          ul: [
+            "Cloud provisioning: with Windows Autopilot, the device starts from the manufacturer's preinstalled Windows, joins Microsoft Entra ID and enrolls in Intune when the user signs in, so IT does not maintain custom images for each model. Microsoft recommends Entra join for new devices.",
+            "Prepared before delivery: the supplier or IT team installs the standard build, applications and settings, labels each device and delivers it to the right desk.",
+          ],
+        },
+        {
+          p: "Either way, decide in advance who moves each user's data, in what order departments are switched over, and how long the old device stays available in case something is missed. Moving one department at a time keeps the rest of the organization working.",
+        },
+        { h2: "7. Dispose of old devices securely" },
+        {
+          p: "Old computers still hold email, documents and saved passwords. Wipe them before they are sold, donated or recycled, and keep a record of which device was wiped, how and by whom. NIST's guidelines for media sanitization describe three levels: clear, purge and destroy, chosen according to how sensitive the data is and where the device is going. The current revision also notes that multiple overwrite passes are not needed to clear modern media.",
+        },
+        { h2: "Bulk purchase checklist" },
+        {
+          ul: [
+            "Which user profiles do we have, and how many people are in each?",
+            "What is the minimum specification for each profile, and does it meet Windows 11 requirements?",
+            "Which exact models, and will they still be available for the next order?",
+            "Which accessories does each profile need?",
+            "What warranty length and service level for each profile?",
+            "Cloud provisioning or prepared before delivery?",
+            "Who moves user data, and in what order do departments switch over?",
+            "How are old devices wiped, recorded and disposed of?",
+          ],
+        },
+        { h2: "How Thoughts House can help" },
+        {
+          p: "Thoughts House supplies business laptops, desktops and workstations from Dell, HP, Lenovo and other brands to organizations across Saudi Arabia, as supply only or with installation. Our projects include supplying and installing more than 230 Dell computers for a training institute in the Eastern Province, moving user data department by department so work did not stop, then securely wiping the old computers and documenting the assets. We help you define the profiles, choose the models and plan the rollout. See our IT supply service and our Dell page for more, or browse our projects. We are based in Dammam and serve all regions of the Kingdom.",
+        },
+      ],
+      sources: [
+        {
+          label:
+            "Microsoft — Windows 11 specifications and system requirements",
+          url: "https://www.microsoft.com/en-us/windows/windows-11-specifications",
+        },
+        {
+          label: "Microsoft — Windows 10 support has ended on October 14, 2025",
+          url: "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025",
+        },
+        {
+          label: "Microsoft — Overview of Windows Autopilot",
+          url: "https://learn.microsoft.com/en-us/autopilot/overview",
+        },
+        {
+          label: "Dell — We're making it easier to find your perfect Dell PC",
+          url: "https://www.dell.com/en-us/blog/we-re-making-it-easier-to-find-your-perfect-dell-pc",
+        },
+        {
+          label: "Dell — Dell reimagines commercial PCs (March 2026)",
+          url: "https://www.dell.com/en-us/dt/corporate/newsroom/announcements/detailpage.press-releases~usa~2026~03~dell-reimagines-commercial-pcs-with-new-sleek-and-powerful-designs.htm",
+        },
+        {
+          label: "NIST — SP 800-88 Rev. 2, Guidelines for Media Sanitization",
+          url: "https://www.nist.gov/news-events/news/2025/09/guidelines-media-sanitization-nist-publishes-sp-800-88r2",
+        },
+      ],
+    },
+    ar: {
+      summary: [
+        "ابدأ من فئات المستخدمين لا من مواصفات واحدة للجميع: قسّم الموظفين حسب طبيعة عملهم، واختر طرازاً أو اثنين لكل فئة.",
+        "يجب أن يستوفي كل جهاز جديد متطلبات Windows 11، ومنها شريحة TPM 2.0 والإقلاع الآمن (Secure Boot)، فقد انتهى دعم Windows 10 في 14 أكتوبر 2025.",
+        "اجعل التسليم والتجهيز والتخلص من الأجهزة القديمة جزءاً من خطة الشراء، فتكلفة الطلب الكبير في تنفيذه بقدر ما هي في الأجهزة نفسها.",
+      ],
+      faq: [
+        {
+          q: "هل يحصل جميع الموظفين على الجهاز نفسه؟",
+          a: "في الغالب لا. تكفي أغلب المنشآت ثلاث أو أربع فئات، مثل الموظفين المكتبيين، والموظفين كثيري التنقل، والمستخدمين ذوي الأحمال العالية، والأجهزة المشتركة أو أجهزة الاستقبال، مع طراز أو اثنين لكل فئة. بذلك يبقى الدعم الفني بسيطاً، ولا يحصل المهندس على جهاز موظف الاستقبال نفسه.",
+        },
+        {
+          q: "كم ذاكرة وسعة تخزين يحتاج جهاز الحاسب في الشركة؟",
+          a: "الحد الأدنى الذي تحدده Microsoft لنظام Windows 11 هو 4 جيجابايت ذاكرة و64 جيجابايت تخزين، لكنها تنبّه إلى أن كثيراً من التطبيقات والمزايا تحتاج أكثر من ذلك. فإذا كنت ستستخدم الجهاز عدة سنوات، فاحسب الذاكرة وسعة SSD على أثقل تطبيق تستخدمه كل فئة، واترك مجالاً للتحديثات.",
+        },
+        {
+          q: "هل يمكن أن تصل الأجهزة جاهزة للعمل؟",
+          a: "نعم، إذا خططت لذلك مسبقاً. فبحسب Microsoft، تتيح خدمة Windows Autopilot شحن الأجهزة الجديدة مباشرة إلى المستخدمين، ثم تجهيزها تلقائياً حين يسجّل المستخدم دخوله بحساب العمل، دون أن يعيد فريق التقنية تثبيت النظام على كل جهاز. وتفضّل منشآت أخرى أن يجهّز المورّد الأجهزة ويرقّمها قبل التسليم.",
+        },
+      ],
+      blocks: [
+        {
+          p: "شراء جهاز واحد مهمة تسوّق، أما شراء خمسين جهازاً أو مئتين فمشروع قائم بذاته: فالطرازات التي تختارها سيدعمها فريق التقنية لسنوات، والتركيب يجب أن يتم والموظفون مستمرون في عملهم، والأجهزة القديمة ما زالت تحمل بيانات الشركة. يرتّب هذا الدليل القرارات بالتسلسل الذي ينبغي اتخاذها به.",
+        },
+        { h2: "1. قسّم المستخدمين حسب طبيعة عملهم" },
+        {
+          p: "اكتب قائمة بالموظفين والتطبيقات التي يستخدمونها، ثم قسّمهم إلى فئات قليلة. ومن التقسيمات الشائعة:",
+        },
+        {
+          ul: [
+            "الموظفون المكتبيون: البريد وMicrosoft 365 ونظام ERP والمتصفح. يكفيهم جهاز مكتبي أو محمول للأعمال بمعالج متوسط.",
+            "كثيرو التنقل والمديرون: يحتاجون جهازاً محمولاً خفيفاً ببطارية تدوم، وقاعدة توصيل (Docking Station) في المكتب، وحماية أفضل للجهاز.",
+            "المستخدمون ذوو الأحمال العالية: الهندسة والتصميم ونظم المعلومات الجغرافية وتحليل البيانات. يحتاجون محطة عمل ببطاقة رسومات مستقلة معتمدة لبرامجهم.",
+            "الأجهزة المشتركة: الاستقبال وقاعات التدريب والمعامل وأجهزة الخدمة الذاتية. تحتاج إعداداً موحداً مقيداً يسهل إرجاعه إلى وضعه الأصلي.",
+          ],
+        },
+        { h2: "2. حدد الحد الأدنى من المواصفات لكل فئة" },
+        {
+          p: "يجب أن يكون كل جهاز جديد قادراً على تشغيل Windows 11. وتشمل المتطلبات الدنيا التي تحددها Microsoft معالجاً متوافقاً بمعمارية 64 بت، و4 جيجابايت ذاكرة، و64 جيجابايت تخزين، وبرنامج UEFI يدعم الإقلاع الآمن، وشريحة TPM 2.0. لكنها متطلبات دنيا، وتنبّه Microsoft إلى أن بعض المزايا والتطبيقات تحتاج أكثر منها. فإذا كنت ستستخدم الأجهزة عدة سنوات، فاكتب المواصفات بناءً على أثقل تطبيق في كل فئة، واعتمد أقراص SSD في جميع الأجهزة.",
+        },
+        {
+          p: "واكتب أيضاً ما تحتاجه كل فئة من منافذ وحجم شاشة ولوحة مفاتيح (عربي وإنجليزي) وملحقات، مثل قواعد التوصيل والشاشات والسماعات والحقائب. فنقص الملحقات من أكثر أسباب تعثّر التركيب بعد وصول الأجهزة.",
+        },
+        { h2: "3. وحّد الطرازات قدر الإمكان" },
+        {
+          p: "قلة الطرازات تعني تعريفات أقل وقطع غيار أقل وحلاً أسرع للأعطال. واختر فئات الأعمال لا الفئات المنزلية، لأنها مصممة للبيئات المُدارة وتبقى طرازاتها متوفرة مدة أطول. وأسماء الفئات تتغير، فتأكد من الأسماء الحالية لدى الشركة المصنّعة؛ فشركة Dell مثلاً استبدلت أسماء Latitude وVostro وOptiPlex باسم Dell Pro في 2025، ثم أعادت محطات العمل في 2026 باسم Dell Pro Precision. واطلب من المورّد أرقام الطرازات الدقيقة، واحفظها في أمر الشراء حتى تطابق الطلبات اللاحقة الدفعة الأولى.",
+        },
+        { h2: "4. أغلق ملف Windows 10" },
+        {
+          p: "أنهت Microsoft دعم Windows 10 في 14 أكتوبر 2025. والأجهزة التي ما زالت تعمل به لم تعد تتلقى إصلاحات أمنية ولا دعماً فنياً، إلا إذا اشتُركت في برنامج التحديثات الأمنية الممتدة (ESU) المدفوع، وهو يقتصر على التحديثات الأمنية. لذلك فالشراء بالجملة فرصة مناسبة للاستغناء عن الأجهزة التي لا تستطيع تشغيل Windows 11، بدلاً من الاستمرار في الدفع لحمايتها.",
+        },
+        { h2: "5. اتفق على الضمان والدعم قبل الطلب" },
+        {
+          p: "تُباع أجهزة الأعمال عادة مع خيارات لمدة الضمان ومستوى الخدمة، مثل الخدمة في الموقع أو تغطية الأضرار العرضية. وحدد ذلك لكل فئة على حدة، فالجهاز المحمول الذي يسافر مع صاحبه يحتاج تغطية أكبر من جهاز مكتبي لا يغادر المكتب. وسجّل الرقم التسلسلي وتاريخ الشراء وتاريخ انتهاء الضمان لكل جهاز فور وصوله، حتى لا يصبح التجديد والمطالبة بالضمان تخميناً.",
+        },
+        { h2: "6. خطط للتجهيز والتسليم" },
+        {
+          p: "حدد كيف سيصل كل جهاز إلى حالة جاهزة للعمل. وهناك طريقتان شائعتان:",
+        },
+        {
+          ul: [
+            "التجهيز السحابي: مع Windows Autopilot يبدأ الجهاز بنسخة Windows المثبتة من الشركة المصنّعة، ثم ينضم إلى Microsoft Entra ID ويُسجَّل في Intune حين يسجّل المستخدم دخوله، فلا يحتاج فريق التقنية إلى إعداد نسخة نظام مخصصة لكل طراز. وتوصي Microsoft بربط الأجهزة الجديدة بـ Entra ID مباشرة.",
+            "التجهيز قبل التسليم: يثبّت المورّد أو فريق التقنية الإعداد الموحد والتطبيقات والإعدادات، ويرقّم كل جهاز، ويسلّمه إلى مكتب صاحبه.",
+          ],
+        },
+        {
+          p: "وفي الحالتين حدد مسبقاً من ينقل بيانات كل مستخدم، وبأي ترتيب تنتقل الأقسام إلى الأجهزة الجديدة، وكم يبقى الجهاز القديم متاحاً تحسباً لأي شيء فات. فنقل الأقسام قسماً بقسم يُبقي بقية المنشأة تعمل دون توقف.",
+        },
+        { h2: "7. تخلّص من الأجهزة القديمة بأمان" },
+        {
+          p: "الأجهزة القديمة ما زالت تحتفظ بالبريد والمستندات وكلمات المرور المحفوظة. لذلك امسحها قبل بيعها أو التبرع بها أو تدويرها، واحتفظ بسجل يبيّن أي جهاز مُسح، وبأي طريقة، ومن قام بذلك. وتصف إرشادات المعهد الوطني الأمريكي للمعايير والتقنية (NIST) لتعقيم وسائط التخزين ثلاثة مستويات: المسح (Clear)، والتطهير (Purge)، والإتلاف (Destroy)، ويُختار المستوى بحسب حساسية البيانات ووجهة الجهاز بعد ذلك. وتذكر المراجعة الحالية أن الكتابة فوق البيانات عدة مرات لم تعد ضرورية لمسح الوسائط الحديثة.",
+        },
+        { h2: "قائمة الشراء بالجملة" },
+        {
+          ul: [
+            "ما فئات المستخدمين لدينا، وكم موظفاً في كل فئة؟",
+            "ما الحد الأدنى من المواصفات لكل فئة، وهل يستوفي متطلبات Windows 11؟",
+            "ما الطرازات الدقيقة، وهل ستبقى متوفرة في الطلب القادم؟",
+            "ما الملحقات التي تحتاجها كل فئة؟",
+            "ما مدة الضمان ومستوى الخدمة لكل فئة؟",
+            "تجهيز سحابي أم تجهيز قبل التسليم؟",
+            "من ينقل بيانات المستخدمين، وبأي ترتيب تنتقل الأقسام؟",
+            "كيف تُمسح الأجهزة القديمة وتُوثَّق ويُتخلص منها؟",
+          ],
+        },
+        { h2: "كيف يساعدك بيت الأفكار" },
+        {
+          p: "يورّد بيت الأفكار أجهزة الحاسب المحمولة والمكتبية ومحطات العمل من Dell وHP وLenovo وغيرها للمنشآت في جميع مناطق المملكة، توريداً فقط أو مع التركيب. ومن مشاريعنا توريد أكثر من 230 جهاز Dell وتركيبها لمعهد تدريب في المنطقة الشرقية، مع نقل بيانات المستخدمين قسماً بقسم حتى لا يتوقف العمل، ثم مسح الأجهزة القديمة مسحاً آمناً وتوثيق الأصول. نساعدك على تحديد فئات المستخدمين واختيار الطرازات والتخطيط للتركيب. تجد المزيد في خدمة توريد تقنية المعلومات وصفحة Dell، أو اطّلع على مشاريعنا. مقرنا في الدمام، ونخدم جميع مناطق المملكة.",
+        },
+      ],
+      sources: [
+        {
+          label: "Microsoft — مواصفات Windows 11 ومتطلبات النظام",
+          url: "https://www.microsoft.com/en-us/windows/windows-11-specifications",
+        },
+        {
+          label: "Microsoft — انتهاء دعم Windows 10 في 14 أكتوبر 2025",
+          url: "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025",
+        },
+        {
+          label: "Microsoft — نظرة عامة على Windows Autopilot",
+          url: "https://learn.microsoft.com/en-us/autopilot/overview",
+        },
+        {
+          label: "Dell — الأسماء الجديدة لفئات أجهزة Dell",
+          url: "https://www.dell.com/en-us/blog/we-re-making-it-easier-to-find-your-perfect-dell-pc",
+        },
+        {
+          label: "Dell — الإعلان عن أجهزة الأعمال الجديدة (مارس 2026)",
+          url: "https://www.dell.com/en-us/dt/corporate/newsroom/announcements/detailpage.press-releases~usa~2026~03~dell-reimagines-commercial-pcs-with-new-sleek-and-powerful-designs.htm",
+        },
+        {
+          label: "NIST — إرشادات تعقيم وسائط التخزين SP 800-88 (المراجعة 2)",
+          url: "https://www.nist.gov/news-events/news/2025/09/guidelines-media-sanitization-nist-publishes-sp-800-88r2",
+        },
+      ],
+    },
+  },
   "nca-essential-cybersecurity-controls": {
     en: {
       summary: [
@@ -4573,7 +4810,8 @@ export const ARTICLE_BODIES: Record<
       ],
       sources: [
         {
-          label: "الهيئة الوطنية للأمن السيبراني — الضوابط الأساسية للأمن السيبراني (ECC-2:2024)",
+          label:
+            "الهيئة الوطنية للأمن السيبراني — الضوابط الأساسية للأمن السيبراني (ECC-2:2024)",
           url: "https://cdn.nca.gov.sa/api/files/public/upload/86e09090-44e4-481f-bc28-355673607654_ECC--2024-EN.pdf",
         },
         {
@@ -4714,7 +4952,8 @@ export const ARTICLE_BODIES: Record<
       ],
       sources: [
         {
-          label: "Bureau of Experts — Law of the Use of Security Surveillance Cameras",
+          label:
+            "Bureau of Experts — Law of the Use of Security Surveillance Cameras",
           url: "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/f3a44a6f-9217-478b-b7ca-af3401391514/1",
         },
         {
@@ -4723,11 +4962,13 @@ export const ARTICLE_BODIES: Record<
           url: "https://www.uqn.gov.sa/details?p=23049",
         },
         {
-          label: "Umm Al-Qura — Implementing regulation of the surveillance cameras law",
+          label:
+            "Umm Al-Qura — Implementing regulation of the surveillance cameras law",
           url: "https://www.uqn.gov.sa/details?p=23050",
         },
         {
-          label: "Axis Communications — Pixel density based on IEC 62676-4:2025",
+          label:
+            "Axis Communications — Pixel density based on IEC 62676-4:2025",
           url: "https://whitepapers.axis.com/en/pixel-density-based-on-iec-62676-4-2025",
         },
       ],
@@ -4867,11 +5108,13 @@ export const ARTICLE_BODIES: Record<
           url: "https://www.uqn.gov.sa/details?p=23049",
         },
         {
-          label: "أم القرى — اللائحة التنفيذية لنظام استخدام كاميرات المراقبة الأمنية",
+          label:
+            "أم القرى — اللائحة التنفيذية لنظام استخدام كاميرات المراقبة الأمنية",
           url: "https://www.uqn.gov.sa/details?p=23050",
         },
         {
-          label: "Axis Communications — كثافة البكسل وفق معيار IEC 62676-4:2025",
+          label:
+            "Axis Communications — كثافة البكسل وفق معيار IEC 62676-4:2025",
           url: "https://whitepapers.axis.com/en/pixel-density-based-on-iec-62676-4-2025",
         },
       ],
