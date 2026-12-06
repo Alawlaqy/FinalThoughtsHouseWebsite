@@ -33,7 +33,8 @@ export type ArticleSlug =
   | "structured-cabling-new-office"
   | "fortinet-vs-sophos-firewall"
   | "protect-business-email-phishing-bec"
-  | "business-cctv-saudi-arabia";
+  | "business-cctv-saudi-arabia"
+  | "wifi-6-vs-6e-vs-7-business";
 
 interface LocalizedArticle {
   title: string;
@@ -51,6 +52,26 @@ export interface Article {
 }
 
 export const ARTICLES: Article[] = [
+  {
+    slug: "wifi-6-vs-6e-vs-7-business",
+    published: "2026-12-06",
+    image: "/images/wifi-installation-1280.webp",
+    service: "wifi-installation",
+    content: {
+      en: {
+        title: "Wi-Fi 6 vs Wi-Fi 6E vs Wi-Fi 7: Which Should Your Business Choose?",
+        metaTitle: "Wi-Fi 6 vs 6E vs 7 for Business | Thoughts House",
+        description:
+          "Wi-Fi 6, 6E or Wi-Fi 7 for your office in Saudi Arabia? The 6 GHz band, real speeds, WPA3, PoE and switch uplinks, client support and when to upgrade.",
+      },
+      ar: {
+        title: "Wi-Fi 6 أم Wi-Fi 6E أم Wi-Fi 7: أيها تختار لمنشأتك؟",
+        metaTitle: "مقارنة Wi-Fi 6 و6E و7 للشركات | بيت الأفكار",
+        description:
+          "هل تختار Wi-Fi 6 أو 6E أو Wi-Fi 7 لمكتبك في السعودية؟ نطاق 6 جيجاهرتز، والسرعات الفعلية، وWPA3، وتغذية PoE ومنافذ السويتشات، ودعم الأجهزة، ومتى تستحق الترقية.",
+      },
+    },
+  },
   {
     slug: "business-cctv-saudi-arabia",
     published: "2026-11-29",

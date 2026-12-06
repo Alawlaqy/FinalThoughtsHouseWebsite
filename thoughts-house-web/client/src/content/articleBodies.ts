@@ -4877,4 +4877,262 @@ export const ARTICLE_BODIES: Record<
       ],
     },
   },
+  "wifi-6-vs-6e-vs-7-business": {
+    en: {
+      summary: [
+        "Wi-Fi 6 works in the 2.4 and 5 GHz bands, Wi-Fi 6E adds the 6 GHz band, and Wi-Fi 7 adds wider channels and Multi-Link Operation on top of all three bands. Saudi Arabia opened the full 1,200 MHz of the 6 GHz band for license-exempt use in 2021, so 6E and 7 can use all of it here.",
+        "For a new office or a refresh of old access points, Wi-Fi 7 is usually the sensible choice today, provided the switches can supply 802.3bt PoE and multi-gigabit uplinks. Wi-Fi 6 still suits small sites, light use and tight budgets.",
+        "The headline speeds are theoretical. Real gains depend on your laptops and phones, a proper site survey, WPA3, and the cabling, switches and internet link behind the access points.",
+      ],
+      faq: [
+        {
+          q: "Is Wi-Fi 7 worth it for a small office?",
+          a: "If you are buying new access points anyway, often yes: the price gap with Wi-Fi 6E has narrowed, and the access points will serve new laptops and phones for years. But the benefit only appears once your devices support Wi-Fi 7 and the switches can power and feed the access points. For a small office with light use and older devices, good Wi-Fi 6 access points installed properly can be enough.",
+        },
+        {
+          q: "Can we use the 6 GHz band in Saudi Arabia?",
+          a: "Yes. In 2021 the Kingdom's communications regulator, then CITC and now the Communications, Space and Technology Commission (CST), opened the entire 6 GHz band, 1,200 MHz, for license-exempt use. Make sure your access points are configured for Saudi Arabia and supplied through channels with the required approvals, so the 6 GHz channels are actually enabled.",
+        },
+        {
+          q: "Will our older devices still work on Wi-Fi 7 access points?",
+          a: "Yes. Wi-Fi 7 access points also serve Wi-Fi 6, Wi-Fi 5 and older devices in the 2.4 and 5 GHz bands. Only 6E and Wi-Fi 7 devices can use the 6 GHz band, and only Wi-Fi 7 devices get features such as Multi-Link Operation.",
+        },
+        {
+          q: "Do Wi-Fi 7 access points need new switches?",
+          a: "Often. Enterprise Wi-Fi 7 access points typically need 802.3bt PoE for full operation and benefit from 2.5 or 5 Gbps switch ports, because their combined throughput can exceed 1 Gbps. Many run on older 802.3at PoE with some features reduced, so check the datasheet before you decide.",
+        },
+        {
+          q: "Should we wait for Wi-Fi 8?",
+          a: "For most businesses, no. Wi-Fi 8 (IEEE 802.11bn) focuses on reliability rather than raw speed, and the standard is expected to be ratified around 2028, with the first enterprise access points arriving around the same time. Access points bought now will serve for several years.",
+        },
+      ],
+      blocks: [
+        {
+          p: "When a company plans new Wi-Fi or replaces tired access points, the first question is usually which generation to buy. Datasheets promise gigabit speeds and new acronyms, and the price difference between generations is not always clear. This guide explains, in practical terms, what separates Wi-Fi 6, Wi-Fi 6E and Wi-Fi 7, what each one needs from the rest of your network, and which suits which kind of site in Saudi Arabia.",
+        },
+        { h2: "The three generations at a glance" },
+        {
+          ul: [
+            "Wi-Fi 6 (IEEE 802.11ax) works in the 2.4 and 5 GHz bands. Its main improvement over Wi-Fi 5 is efficiency in busy areas: OFDMA shares each channel between many devices at once, uplink and downlink MU-MIMO serves several devices in parallel, and Target Wake Time saves battery on phones and IoT devices.",
+            "Wi-Fi 6E is Wi-Fi 6 extended into the 6 GHz band. The technology is the same, but the new band is clean: only 6E and Wi-Fi 7 devices can use it, so there is no interference from older devices, and there is room for many more wide channels. The Wi-Fi Alliance made WPA3 mandatory in 6 GHz, with no WPA2 fallback.",
+            "Wi-Fi 7 (IEEE 802.11be) works across 2.4, 5 and 6 GHz and adds 320 MHz channels in 6 GHz, 4096-QAM (about 20% higher transmission rates than the 1024-QAM of Wi-Fi 6), and Multi-Link Operation (MLO), which lets a device send and receive over more than one band at the same time. The Wi-Fi Alliance began certifying Wi-Fi 7 devices in January 2024.",
+          ],
+        },
+        {
+          p: "Vendors quote maximum theoretical rates, up to 46 Gbps for Wi-Fi 7, nearly four times Wi-Fi 6 and 6E. No laptop will see anything close to that. In an office, what you feel is capacity: how many devices each access point can serve well at the same time, how stable video calls are, and how much interference the network faces.",
+        },
+        { h2: "The 6 GHz band in Saudi Arabia" },
+        {
+          p: "The 6 GHz band is the most important difference between Wi-Fi 6 and the two newer generations. Saudi Arabia was among the first countries to open the whole band: in 2021 the regulator, then CITC and now CST, designated all 1,200 MHz from 5925 to 7125 MHz for license-exempt use. That is enough for seven 160 MHz channels or three non-overlapping 320 MHz channels, far more than 5 GHz offers. In late 2024, CST also consulted on light-licensing rules, based on databases, for higher-power uses of the band.",
+        },
+        {
+          p: "Two practical points follow. First, 6 GHz signals travel a shorter distance and pass through walls less well than 5 GHz, so 6 GHz coverage must be planned in the site survey, not assumed from an old 5 GHz layout. Second, make sure access points are set to the Saudi country code and bought through channels that carry the required local approvals, so the 6 GHz channels are available. In busy offices, 40 or 80 MHz channels are usually a better choice than the widest channels, because more channels mean neighboring access points interfere less.",
+        },
+        { h2: "What Wi-Fi 7 needs from the rest of the network" },
+        {
+          p: "A Wi-Fi 7 access point is only as good as what sits behind it. Before you compare models, check these points:",
+        },
+        {
+          ul: [
+            "Power: enterprise Wi-Fi 7 access points with three radios usually need 802.3bt PoE for full operation. Many run on 802.3at with some features reduced, such as fewer active radios or spatial streams. Check the datasheet and the total PoE budget of each switch.",
+            "Uplinks: the combined throughput of a tri-band Wi-Fi 7 access point can exceed 1 Gbps, so 2.5 or 5 Gbps (multi-gigabit) switch ports are recommended.",
+            "Cabling: Category 6A handles multi-gigabit speeds and higher PoE power with more headroom over long runs. Our Cat6 vs Cat6A article explains when it is worth it.",
+            "Security: to use Wi-Fi 7 rates and MLO, devices must connect with WPA3 (or Enhanced Open for open networks) and protected management frames. Networks still running WPA2 for older devices may need a separate SSID during the transition.",
+            "Internet and firewall: faster Wi-Fi does not help if the internet link or the firewall is the bottleneck. Check that the firewall's throughput with security features turned on matches your line speed.",
+          ],
+        },
+        { h2: "Your devices decide the real benefit" },
+        {
+          p: "An access point can only use what the device on the other side supports. A Wi-Fi 5 laptop connected to a Wi-Fi 7 access point still behaves like a Wi-Fi 5 laptop, though it benefits from a less crowded network as newer devices move to 6 GHz. Before you decide, take stock of the laptops, phones, scanners, printers and other devices in use and the replacement plan for the next two or three years. Also note that client vendors implement MLO in different ways, and most use simpler modes that save power rather than transmitting on two bands at once, so real results vary from device to device.",
+        },
+        { h2: "Which generation suits your site?" },
+        {
+          ul: [
+            "New office or full refresh: Wi-Fi 7, with PoE switches and cabling planned for it. Access points stay in service for years, and new laptops and phones increasingly support Wi-Fi 7.",
+            "Busy areas such as meeting rooms, training halls, clinics with many tablets or schools: Wi-Fi 6E or Wi-Fi 7, to move capable devices onto the 6 GHz band and relieve 5 GHz.",
+            "Small office with light use and older devices: good Wi-Fi 6 access points, installed properly and managed centrally, are often enough, as long as the budget for a later upgrade is recognized.",
+            "Warehouses and high ceilings: what matters most is access point type, antennas and placement. 6 GHz coverage is shorter, so the 5 GHz design usually remains the backbone there.",
+            "Adding to an existing network: avoid mixing many generations and brands in the same area. Plan the upgrade by zone, so roaming and central management stay consistent.",
+          ],
+        },
+        {
+          p: "Whichever generation you choose, coverage and capacity come from the design, not the label on the box. A site survey, correct access point placement and channel planning matter more than the generation itself; our office Wi-Fi planning checklist covers these steps.",
+        },
+        { h2: "What about Wi-Fi 8?" },
+        {
+          p: "Wi-Fi 8 (IEEE 802.11bn, also called Ultra High Reliability) is under development. Its focus is reliability and better coordination between access points rather than higher peak speed. The standard is expected to be ratified around 2028, with the first enterprise access points arriving around the same time. Waiting for it rarely makes sense when your current access points are already holding the business back.",
+        },
+        { h2: "Quick checklist before you buy" },
+        {
+          ul: [
+            "Have you listed your devices and how many of them support 6E or Wi-Fi 7?",
+            "Is there a site survey that covers 6 GHz, not only 5 GHz?",
+            "Do the switches provide 802.3bt PoE and multi-gigabit ports, with enough total PoE budget?",
+            "Is the cabling to each access point tested and suitable, ideally Cat6A for new runs?",
+            "Are staff networks on WPA3, with a plan for devices that only support WPA2?",
+            "Are access points configured for Saudi Arabia and supplied with local approvals?",
+            "Do the firewall and internet link keep up with the new wireless capacity?",
+          ],
+        },
+        { h2: "How Thoughts House can help" },
+        {
+          p: "Thoughts House designs and installs business Wi-Fi across Saudi Arabia: site surveys that include the 6 GHz band, the choice between Wi-Fi 6, 6E and Wi-Fi 7 based on your devices and budget, PoE switching and cabling, secure staff and guest networks with WPA3, and central management. We are based in Dammam, Saudi Arabia, and work on-site or remotely by appointment. Contact sales@thoughtshouse.com or +966 54 102 2995 to plan your network.",
+        },
+      ],
+      sources: [
+        {
+          label: "Wi-Fi Alliance — Wi-Fi Alliance introduces Wi-Fi CERTIFIED 7",
+          url: "https://wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-7",
+        },
+        {
+          label: "Cisco — What is Wi-Fi 6 vs. Wi-Fi 6E vs. Wi-Fi 7?",
+          url: "https://www.cisco.com/c/en/us/products/wireless/what-is-wi-fi-6.html",
+        },
+        {
+          label: "Cisco Meraki — Wi-Fi 7 (802.11be) Technical Guide",
+          url: "https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Wi-Fi_7_(802.11be)_Technical_Guide",
+        },
+        {
+          label: "U.S. International Trade Administration — Saudi Arabia enables 6 GHz band",
+          url: "https://www.trade.gov/market-intelligence/saudi-arabia-enables-6-ghz-band",
+        },
+        {
+          label: "CST — Public consultation on light licensing in the 6 GHz band",
+          url: "https://www.cst.gov.sa/en/regulations-and-licenses/public-consultations/publicconsultation-62",
+        },
+        {
+          label: "HPE — What is Wi-Fi 8?",
+          url: "https://www.hpe.com/us/en/what-is/wi-fi-8.html",
+        },
+      ],
+    },
+    ar: {
+      summary: [
+        "يعمل Wi-Fi 6 في نطاقي 2.4 و5 جيجاهرتز، ويضيف Wi-Fi 6E نطاق 6 جيجاهرتز، ويضيف Wi-Fi 7 قنوات أعرض وتقنية التشغيل متعدد الروابط (MLO) عبر النطاقات الثلاثة. وقد فتحت المملكة كامل نطاق 6 جيجاهرتز (1200 ميجاهرتز) للاستخدام المعفى من الترخيص منذ 2021، فيمكن لأجهزة 6E و7 الاستفادة منه بالكامل.",
+        "للمكاتب الجديدة أو عند استبدال نقاط وصول قديمة، يكون Wi-Fi 7 غالباً الخيار المنطقي اليوم، بشرط أن توفر السويتشات تغذية PoE بمعيار 802.3bt ومنافذ متعددة الجيجابت. ويبقى Wi-Fi 6 مناسباً للمواقع الصغيرة والاستخدام الخفيف والميزانيات المحدودة.",
+        "السرعات المعلنة نظرية. والفائدة الفعلية تعتمد على أجهزة الموظفين، والمسح الميداني الصحيح، وتفعيل WPA3، والتمديدات والسويتشات وخط الإنترنت خلف نقاط الوصول.",
+      ],
+      faq: [
+        {
+          q: "هل يستحق Wi-Fi 7 الاستثمار لمكتب صغير؟",
+          a: "إن كنت ستشتري نقاط وصول جديدة على أي حال، فالإجابة غالباً نعم: فقد تقلّص فارق السعر مع Wi-Fi 6E، وستخدم نقاط الوصول الحواسيب والجوالات الجديدة لسنوات. لكن الفائدة لا تظهر إلا حين تدعم أجهزتك Wi-Fi 7 وتستطيع السويتشات تغذية نقاط الوصول وربطها بسرعة كافية. أما المكتب الصغير ذو الاستخدام الخفيف والأجهزة القديمة، فقد تكفيه نقاط وصول Wi-Fi 6 جيدة مركّبة باحتراف.",
+        },
+        {
+          q: "هل يمكن استخدام نطاق 6 جيجاهرتز في السعودية؟",
+          a: "نعم. في عام 2021 فتحت الجهة المنظمة للاتصالات في المملكة، هيئة الاتصالات وتقنية المعلومات آنذاك وهيئة الاتصالات والفضاء والتقنية حالياً، كامل نطاق 6 جيجاهرتز بسعة 1200 ميجاهرتز للاستخدام المعفى من الترخيص. تأكد أن نقاط الوصول مضبوطة على إعدادات المملكة ومورّدة عبر قنوات تحمل الموافقات المطلوبة، حتى تكون قنوات 6 جيجاهرتز مفعّلة فعلاً.",
+        },
+        {
+          q: "هل ستعمل أجهزتنا القديمة مع نقاط وصول Wi-Fi 7؟",
+          a: "نعم. تخدم نقاط وصول Wi-Fi 7 أجهزة Wi-Fi 6 وWi-Fi 5 والأقدم منها في نطاقي 2.4 و5 جيجاهرتز. أما نطاق 6 جيجاهرتز فلا تستخدمه إلا أجهزة 6E وWi-Fi 7، ولا تحصل على مزايا مثل التشغيل متعدد الروابط إلا أجهزة Wi-Fi 7.",
+        },
+        {
+          q: "هل تحتاج نقاط وصول Wi-Fi 7 إلى سويتشات جديدة؟",
+          a: "في كثير من الحالات نعم. تحتاج نقاط وصول Wi-Fi 7 المخصصة للمؤسسات عادةً إلى تغذية PoE بمعيار 802.3bt لتعمل بكامل طاقتها، وتستفيد من منافذ 2.5 أو 5 جيجابت لأن مجموع سرعتها قد يتجاوز 1 جيجابت. وكثير منها يعمل على معيار 802.3at الأقدم مع تقليص بعض المزايا، فراجع النشرة الفنية قبل اتخاذ القرار.",
+        },
+        {
+          q: "هل ننتظر Wi-Fi 8؟",
+          a: "لمعظم المنشآت، لا. يركّز Wi-Fi 8 (معيار IEEE 802.11bn) على الموثوقية لا على السرعة القصوى، ويُتوقع اعتماد المعيار نحو عام 2028 مع وصول أولى نقاط الوصول المؤسسية في الفترة نفسها. ونقاط الوصول التي تشتريها اليوم ستخدمك عدة سنوات.",
+        },
+      ],
+      blocks: [
+        {
+          p: "حين تخطط منشأة لشبكة لاسلكية جديدة أو لاستبدال نقاط وصول متعبة، يكون السؤال الأول عادةً: أي جيل نشتري؟ فالنشرات الفنية تعِد بسرعات بالجيجابت ومصطلحات جديدة، وفارق السعر بين الأجيال ليس واضحاً دائماً. يشرح هذا الدليل بلغة عملية ما يميز Wi-Fi 6 وWi-Fi 6E وWi-Fi 7، وما يحتاجه كل منها من بقية الشبكة، وأيها يناسب أي نوع من المواقع في المملكة.",
+        },
+        { h2: "الأجيال الثلاثة باختصار" },
+        {
+          ul: [
+            "Wi-Fi 6 (معيار IEEE 802.11ax) يعمل في نطاقي 2.4 و5 جيجاهرتز. وأهم ما أضافه مقارنة بـ Wi-Fi 5 هو الكفاءة في الأماكن المزدحمة: تقنية OFDMA تقسم القناة الواحدة بين أجهزة كثيرة في الوقت نفسه، وتقنية MU-MIMO في الاتجاهين تخدم عدة أجهزة بالتوازي، وميزة Target Wake Time توفر بطارية الجوالات وأجهزة إنترنت الأشياء.",
+            "Wi-Fi 6E هو Wi-Fi 6 بعد تمديده إلى نطاق 6 جيجاهرتز. التقنية نفسها، لكن النطاق الجديد نظيف: لا تستخدمه إلا أجهزة 6E وWi-Fi 7، فلا تداخل من الأجهزة القديمة، وفيه متسع لعدد أكبر بكثير من القنوات العريضة. وقد جعل تحالف Wi-Fi معيار WPA3 إلزامياً في نطاق 6 جيجاهرتز دون رجوع إلى WPA2.",
+            "Wi-Fi 7 (معيار IEEE 802.11be) يعمل في نطاقات 2.4 و5 و6 جيجاهرتز، ويضيف قنوات بعرض 320 ميجاهرتز في نطاق 6 جيجاهرتز، وتقنية تعديل 4096-QAM التي ترفع معدل الإرسال بنحو 20% مقارنة بـ 1024-QAM في Wi-Fi 6، والتشغيل متعدد الروابط (MLO) الذي يتيح للجهاز الإرسال والاستقبال عبر أكثر من نطاق في الوقت نفسه. وبدأ تحالف Wi-Fi اعتماد أجهزة Wi-Fi 7 في يناير 2024.",
+          ],
+        },
+        {
+          p: "تعلن الشركات المصنعة أقصى سرعة نظرية، تصل إلى 46 جيجابت في الثانية لـ Wi-Fi 7، أي قرابة أربعة أضعاف Wi-Fi 6 و6E. ولن يقترب أي حاسب محمول من هذا الرقم. ما تلمسه فعلاً في المكتب هو السعة: كم جهازاً تخدمه كل نقطة وصول بكفاءة في الوقت نفسه، ومدى ثبات مكالمات الفيديو، وحجم التداخل الذي تواجهه الشبكة.",
+        },
+        { h2: "نطاق 6 جيجاهرتز في المملكة" },
+        {
+          p: "نطاق 6 جيجاهرتز هو الفارق الأهم بين Wi-Fi 6 والجيلين الأحدث. وكانت المملكة من أوائل الدول التي فتحت النطاق كاملاً: ففي عام 2021 خصصت الجهة المنظمة، هيئة الاتصالات وتقنية المعلومات آنذاك وهيئة الاتصالات والفضاء والتقنية حالياً، كامل السعة البالغة 1200 ميجاهرتز من 5925 إلى 7125 ميجاهرتز للاستخدام المعفى من الترخيص. وهذا يكفي لسبع قنوات بعرض 160 ميجاهرتز أو ثلاث قنوات غير متداخلة بعرض 320 ميجاهرتز، وهو أكثر بكثير مما يتيحه نطاق 5 جيجاهرتز. وفي أواخر 2024 طرحت الهيئة كذلك للاستطلاع العام تنظيمات للترخيص المبسّط في هذا النطاق، تعتمد على قواعد البيانات، للاستخدامات عالية القدرة.",
+        },
+        {
+          p: "ويترتب على ذلك أمران عمليان. الأول أن إشارة 6 جيجاهرتز تقطع مسافة أقصر وتخترق الجدران بدرجة أقل من 5 جيجاهرتز، فيجب تخطيط تغطيتها في المسح الميداني لا افتراضها من توزيع قديم مصمم لنطاق 5 جيجاهرتز. والثاني أن تتأكد من ضبط نقاط الوصول على رمز المملكة وشرائها عبر قنوات تحمل الموافقات المحلية المطلوبة، حتى تتوفر قنوات 6 جيجاهرتز. وفي المكاتب المزدحمة، تكون القنوات بعرض 40 أو 80 ميجاهرتز غالباً أفضل من أعرض القنوات، لأن زيادة عدد القنوات تقلل التداخل بين نقاط الوصول المتجاورة.",
+        },
+        { h2: "ما يحتاجه Wi-Fi 7 من بقية الشبكة" },
+        {
+          p: "نقطة وصول Wi-Fi 7 لا تتجاوز في أدائها ما يقف خلفها. قبل مقارنة الطرازات، راجع النقاط التالية:",
+        },
+        {
+          ul: [
+            "الطاقة: نقاط وصول Wi-Fi 7 المؤسسية ذات الراديوهات الثلاثة تحتاج عادةً إلى تغذية PoE بمعيار 802.3bt لتعمل بكامل طاقتها. وكثير منها يعمل على معيار 802.3at مع تقليص بعض المزايا، مثل تشغيل عدد أقل من الراديوهات أو المسارات المكانية. راجع النشرة الفنية وإجمالي ميزانية PoE في كل سويتش.",
+            "منافذ الربط: قد يتجاوز مجموع سرعة نقطة وصول Wi-Fi 7 ثلاثية النطاق 1 جيجابت، لذا يُنصح بمنافذ سويتش بسرعة 2.5 أو 5 جيجابت (متعددة الجيجابت).",
+            "التمديدات: كابل Cat6A يتحمل السرعات متعددة الجيجابت وطاقة PoE الأعلى بهامش أكبر على المسافات الطويلة، ويشرح مقالنا عن الفرق بين Cat6 وCat6A متى يستحق ذلك.",
+            "الأمان: للاستفادة من سرعات Wi-Fi 7 والتشغيل متعدد الروابط، يجب أن تتصل الأجهزة عبر WPA3 (أو Enhanced Open للشبكات المفتوحة) مع حماية إطارات الإدارة. وقد تحتاج الشبكات التي ما زالت تعمل بـ WPA2 من أجل الأجهزة القديمة إلى شبكة (SSID) منفصلة خلال فترة الانتقال.",
+            "الإنترنت والجدار الناري: لا فائدة من شبكة لاسلكية أسرع إذا كان خط الإنترنت أو الجدار الناري هو عنق الزجاجة. تأكد أن سرعة الجدار الناري مع تفعيل خصائص الحماية تتناسب مع سرعة الخط.",
+          ],
+        },
+        { h2: "أجهزتك هي التي تحدد الفائدة الفعلية" },
+        {
+          p: "لا تستطيع نقطة الوصول أن تستخدم إلا ما يدعمه الجهاز في الطرف الآخر. فالحاسب المحمول بمعيار Wi-Fi 5 المتصل بنقطة وصول Wi-Fi 7 يبقى أداؤه أداء Wi-Fi 5، وإن استفاد من شبكة أقل ازدحاماً حين تنتقل الأجهزة الأحدث إلى نطاق 6 جيجاهرتز. قبل أن تقرر، احصر الحواسيب والجوالات والماسحات والطابعات وغيرها من الأجهزة المستخدمة، وخطة استبدالها خلال السنتين أو الثلاث القادمة. ولاحظ كذلك أن الشركات المصنعة للأجهزة تطبق التشغيل متعدد الروابط بطرق مختلفة، ومعظمها يستخدم أنماطاً أبسط توفر الطاقة بدلاً من الإرسال على نطاقين معاً، فتختلف النتائج الفعلية من جهاز إلى آخر.",
+        },
+        { h2: "أي جيل يناسب موقعك؟" },
+        {
+          ul: [
+            "مكتب جديد أو تحديث شامل: Wi-Fi 7، مع سويتشات PoE وتمديدات مخططة له. فنقاط الوصول تبقى في الخدمة سنوات، والحواسيب والجوالات الجديدة تدعم Wi-Fi 7 بشكل متزايد.",
+            "المناطق المزدحمة مثل قاعات الاجتماعات والتدريب والعيادات التي تستخدم أجهزة لوحية كثيرة والمدارس: Wi-Fi 6E أو Wi-Fi 7، لنقل الأجهزة القادرة إلى نطاق 6 جيجاهرتز وتخفيف الضغط عن نطاق 5 جيجاهرتز.",
+            "مكتب صغير باستخدام خفيف وأجهزة قديمة: نقاط وصول Wi-Fi 6 جيدة، مركّبة باحتراف ومُدارة مركزياً، تكفي في الغالب، مع مراعاة ميزانية ترقية لاحقة.",
+            "المستودعات والأسقف العالية: الأهم هنا نوع نقطة الوصول والهوائيات وموقع التركيب. وتغطية 6 جيجاهرتز أقصر، لذا يبقى تصميم نطاق 5 جيجاهرتز عادةً هو الأساس.",
+            "التوسعة على شبكة قائمة: تجنّب خلط أجيال وعلامات تجارية كثيرة في المنطقة نفسها. خطط للترقية حسب المناطق حتى يبقى التنقل بين نقاط الوصول والإدارة المركزية متسقين.",
+          ],
+        },
+        {
+          p: "وأياً كان الجيل الذي تختاره، فالتغطية والسعة تأتيان من التصميم لا من الملصق على العلبة. فالمسح الميداني وتوزيع نقاط الوصول الصحيح وتخطيط القنوات أهم من الجيل نفسه، وتغطي قائمتنا العملية لتخطيط شبكة Wi-Fi في المكاتب هذه الخطوات.",
+        },
+        { h2: "وماذا عن Wi-Fi 8؟" },
+        {
+          p: "معيار Wi-Fi 8 (IEEE 802.11bn، ويسمى أيضاً الموثوقية الفائقة) قيد التطوير. ويركز على الموثوقية وتحسين التنسيق بين نقاط الوصول بدلاً من رفع السرعة القصوى. ويُتوقع اعتماد المعيار نحو عام 2028، مع وصول أولى نقاط الوصول المؤسسية في الفترة نفسها. ونادراً ما يكون انتظاره منطقياً إذا كانت نقاط الوصول الحالية تعيق العمل فعلاً.",
+        },
+        { h2: "قائمة مراجعة سريعة قبل الشراء" },
+        {
+          ul: [
+            "هل حصرت أجهزتك وعدد ما يدعم منها 6E أو Wi-Fi 7؟",
+            "هل يوجد مسح ميداني يغطي نطاق 6 جيجاهرتز لا 5 جيجاهرتز فقط؟",
+            "هل توفر السويتشات تغذية PoE بمعيار 802.3bt ومنافذ متعددة الجيجابت، مع ميزانية PoE إجمالية كافية؟",
+            "هل التمديدات إلى كل نقطة وصول مختبرة ومناسبة، ويفضّل Cat6A للتمديدات الجديدة؟",
+            "هل شبكات الموظفين تعمل بـ WPA3، مع خطة للأجهزة التي لا تدعم إلا WPA2؟",
+            "هل نقاط الوصول مضبوطة على إعدادات المملكة ومورّدة بالموافقات المحلية؟",
+            "هل يواكب الجدار الناري وخط الإنترنت السعة اللاسلكية الجديدة؟",
+          ],
+        },
+        { h2: "كيف يساعدك بيت الأفكار" },
+        {
+          p: "يصمم بيت الأفكار شبكات Wi-Fi للمنشآت ويركّبها في جميع مناطق المملكة: مسح ميداني يشمل نطاق 6 جيجاهرتز، والمفاضلة بين Wi-Fi 6 و6E وWi-Fi 7 بحسب أجهزتك وميزانيتك، وسويتشات PoE والتمديدات، وشبكات آمنة للموظفين والزوار بمعيار WPA3، والإدارة المركزية. مقرنا في الدمام، ونعمل في الموقع أو عن بُعد بموعد مسبق. تواصل معنا عبر sales@thoughtshouse.com أو على الرقم ⁦+966 54 102 2995⁩ للتخطيط لشبكتك.",
+        },
+      ],
+      sources: [
+        {
+          label: "تحالف Wi-Fi — إطلاق اعتماد Wi-Fi CERTIFIED 7",
+          url: "https://wi-fi.org/news-events/newsroom/wi-fi-alliance-introduces-wi-fi-certified-7",
+        },
+        {
+          label: "Cisco — الفرق بين Wi-Fi 6 وWi-Fi 6E وWi-Fi 7",
+          url: "https://www.cisco.com/c/en/us/products/wireless/what-is-wi-fi-6.html",
+        },
+        {
+          label: "Cisco Meraki — الدليل الفني لمعيار Wi-Fi 7 (802.11be)",
+          url: "https://documentation.meraki.com/Wireless/Design_and_Configure/Architecture_and_Best_Practices/Wi-Fi_7_(802.11be)_Technical_Guide",
+        },
+        {
+          label: "إدارة التجارة الدولية الأمريكية — السعودية تتيح نطاق 6 جيجاهرتز",
+          url: "https://www.trade.gov/market-intelligence/saudi-arabia-enables-6-ghz-band",
+        },
+        {
+          label: "هيئة الاتصالات والفضاء والتقنية — استطلاع عام حول الترخيص المبسّط في نطاق 6 جيجاهرتز",
+          url: "https://www.cst.gov.sa/en/regulations-and-licenses/public-consultations/publicconsultation-62",
+        },
+        {
+          label: "HPE — ما هو Wi-Fi 8؟",
+          url: "https://www.hpe.com/us/en/what-is/wi-fi-8.html",
+        },
+      ],
+    },
+  },
 };
