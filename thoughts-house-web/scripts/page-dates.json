@@ -16,12 +16,12 @@
   "date": "2026-11-15"
  },
  "/services/it-supply/": {
-  "hash": "adbcc569cf3fec5e",
-  "date": "2026-11-13"
+  "hash": "ae933b79a03243a9",
+  "date": "2026-12-06"
  },
  "/services/it-support-amc/": {
-  "hash": "9fcce788818c3444",
-  "date": "2026-11-13"
+  "hash": "af62788d3946b71b",
+  "date": "2026-12-06"
  },
  "/services/firewall-installation/": {
   "hash": "a84a9b35bb212f3d",
@@ -36,8 +36,8 @@
   "date": "2026-11-15"
  },
  "/services/cctv-installation/": {
-  "hash": "8f3731fc7ff3af28",
-  "date": "2026-11-13"
+  "hash": "f93c378e95551fd0",
+  "date": "2026-12-06"
  },
  "/about/": {
   "hash": "313e603dfe11c1f1",
@@ -212,8 +212,16 @@
   "date": "2026-11-13"
  },
  "/insights/": {
-  "hash": "371948dfc34fa403",
-  "date": "2026-11-22"
+  "hash": "82cdb22b7f7b1359",
+  "date": "2026-12-06"
+ },
+ "/insights/replace-200-computers-without-downtime/": {
+  "hash": "f017f43923e9dac6",
+  "date": "2026-12-06"
+ },
+ "/insights/business-cctv-saudi-arabia/": {
+  "hash": "f0850cda06650bde",
+  "date": "2026-12-06"
  },
  "/insights/protect-business-email-phishing-bec/": {
   "hash": "4070a26be4ba97a3",
@@ -308,16 +316,16 @@
   "date": "2026-11-13"
  },
  "/insights/how-to-choose-a-firewall/": {
-  "hash": "d5a519583659ac48",
-  "date": "2026-11-22"
+  "hash": "6349216905b33122",
+  "date": "2026-12-06"
  },
  "/insights/3-2-1-backup-ransomware/": {
-  "hash": "6d2cd237ef8d28bf",
-  "date": "2026-11-22"
+  "hash": "a0b357afeced8170",
+  "date": "2026-12-06"
  },
  "/insights/office-wifi-planning/": {
-  "hash": "6a6bbeed5c691413",
-  "date": "2026-11-22"
+  "hash": "764d782a4c09bf7c",
+  "date": "2026-12-06"
  },
  "/ar/": {
   "hash": "3ca902d0be116acb",
@@ -336,12 +344,12 @@
   "date": "2026-11-15"
  },
  "/ar/services/it-supply/": {
-  "hash": "524d40fba51e1b73",
-  "date": "2026-11-13"
+  "hash": "132e2a3844090c73",
+  "date": "2026-12-06"
  },
  "/ar/services/it-support-amc/": {
-  "hash": "e851a025f1454e2a",
-  "date": "2026-11-13"
+  "hash": "04cb7d383713b94a",
+  "date": "2026-12-06"
  },
  "/ar/services/firewall-installation/": {
   "hash": "bf2a6d93e0d001e8",
@@ -356,8 +364,8 @@
   "date": "2026-11-15"
  },
  "/ar/services/cctv-installation/": {
-  "hash": "194a83ad3295cd9a",
-  "date": "2026-11-13"
+  "hash": "852451e179409c5b",
+  "date": "2026-12-06"
  },
  "/ar/about/": {
   "hash": "d666cadc6f113274",
@@ -532,8 +540,16 @@
   "date": "2026-11-13"
  },
  "/ar/insights/": {
-  "hash": "0517eee9218c51d9",
-  "date": "2026-11-22"
+  "hash": "d25a61842c19e5cb",
+  "date": "2026-12-06"
+ },
+ "/ar/insights/replace-200-computers-without-downtime/": {
+  "hash": "84c5bafa822b97b9",
+  "date": "2026-12-06"
+ },
+ "/ar/insights/business-cctv-saudi-arabia/": {
+  "hash": "f47bde2ffb97fd3a",
+  "date": "2026-12-06"
  },
  "/ar/insights/protect-business-email-phishing-bec/": {
   "hash": "db971638cb46687f",
@@ -628,15 +644,15 @@
   "date": "2026-11-13"
  },
  "/ar/insights/how-to-choose-a-firewall/": {
-  "hash": "5e5358e2dce24611",
-  "date": "2026-11-22"
+  "hash": "5fb2c572d2e81c81",
+  "date": "2026-12-06"
  },
  "/ar/insights/3-2-1-backup-ransomware/": {
-  "hash": "f0a8e57c61d2752d",
-  "date": "2026-11-22"
+  "hash": "e35175830b249982",
+  "date": "2026-12-06"
  },
  "/ar/insights/office-wifi-planning/": {
-  "hash": "3f031f7661ba592f",
-  "date": "2026-11-22"
+  "hash": "28afb90943449d26",
+  "date": "2026-12-06"
  }
 }

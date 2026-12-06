@@ -33,7 +33,8 @@ export type ArticleSlug =
   | "structured-cabling-new-office"
   | "fortinet-vs-sophos-firewall"
   | "protect-business-email-phishing-bec"
-  | "business-cctv-saudi-arabia";
+  | "business-cctv-saudi-arabia"
+  | "replace-200-computers-without-downtime";
 
 interface LocalizedArticle {
   title: string;
@@ -52,19 +53,41 @@ export interface Article {
 
 export const ARTICLES: Article[] = [
   {
+    slug: "replace-200-computers-without-downtime",
+    published: "2026-12-06",
+    image: "/images/it-supply-1280.webp",
+    service: "it-supply",
+    content: {
+      en: {
+        title: "Replacing 200 Computers Without Stopping Work: A Checklist",
+        metaTitle: "Replace 200 Computers Without Downtime: Checklist",
+        description:
+          "A checklist for replacing 200 office computers without stopping work: inventory, pilot group, setup, data migration, rollout waves, handover and secure wiping.",
+      },
+      ar: {
+        title: "قائمة تحقق لاستبدال 200 جهاز حاسب دون توقف العمل",
+        metaTitle: "استبدال 200 جهاز حاسب دون توقف العمل | بيت الأفكار",
+        description:
+          "خطوات استبدال 200 جهاز حاسب في منشأتك دون توقف العمل: الحصر، والمجموعة التجريبية، والتجهيز، ونقل البيانات، والتسليم على دفعات، والمسح الآمن للأجهزة القديمة.",
+      },
+    },
+  },
+  {
     slug: "business-cctv-saudi-arabia",
     published: "2026-11-29",
     image: "/images/cctv-installation-1280.webp",
     service: "cctv-installation",
     content: {
       en: {
-        title: "Business CCTV in Saudi Arabia: How to Plan a System That Meets the Law",
+        title:
+          "Business CCTV in Saudi Arabia: How to Plan a System That Meets the Law",
         metaTitle: "Business CCTV in Saudi Arabia: Planning and the Law",
         description:
           "Plan a business CCTV system in Saudi Arabia: what the surveillance cameras law requires, camera coverage, IP network, storage, security and maintenance.",
       },
       ar: {
-        title: "كاميرات المراقبة للمنشآت في السعودية: دليل التخطيط والمتطلبات النظامية",
+        title:
+          "كاميرات المراقبة للمنشآت في السعودية: دليل التخطيط والمتطلبات النظامية",
         metaTitle: "دليل كاميرات المراقبة للمنشآت في السعودية | بيت الأفكار",
         description:
           "كيف تخطط لنظام كاميرات مراقبة لمنشأتك في السعودية: متطلبات نظام كاميرات المراقبة الأمنية، وتوزيع الكاميرات، والشبكة، والتخزين، والأمان، والصيانة.",

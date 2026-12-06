@@ -19,6 +19,237 @@ export const ARTICLE_BODIES: Record<
   ArticleSlug,
   Record<Language, ArticleBody>
 > = {
+  "replace-200-computers-without-downtime": {
+    en: {
+      summary: [
+        "Replace computers in small waves, department by department, so most of the company keeps working while one team changes over. A pilot group of a few users comes first.",
+        "Prepare everything before the first desk is touched: a full inventory, one standard setup per user profile, a tested way to move user data, and a clear schedule agreed with each department.",
+        "Finish properly: confirm each user can work on the new device, update the asset register, then wipe the old drives securely before the devices leave your premises.",
+      ],
+      faq: [
+        {
+          q: "How long does it take to replace 200 computers?",
+          a: "It depends on how many devices can be set up and handed over per day, how much data each user has, and how many applications need installing. The key decision is the size of each wave: small enough that the support team can look after every user on their first day, large enough to finish in a reasonable time. A pilot wave gives you a realistic daily rate to plan the rest.",
+        },
+        {
+          q: "How do we move user files and settings to the new computers?",
+          a: "If your company uses Microsoft 365, OneDrive Known Folder Move can redirect users' Desktop, Documents and Pictures folders to OneDrive before the swap, so the files are waiting when the user signs in on the new device. For larger local profiles, Microsoft's User State Migration Tool (USMT) can capture user accounts, files and settings from the old computer and restore them on the new one.",
+        },
+        {
+          q: "What should we do with the old computers?",
+          a: "Wipe every drive with a recognized sanitization method before the devices are sold, donated, recycled or returned, record the serial number of each wiped device, and remove them from your asset register and management tools. NIST SP 800-88 Rev. 2 is a widely used reference for media sanitization.",
+        },
+      ],
+      blocks: [
+        {
+          p: "Replacing a few computers is routine. Replacing 200 at once is a project: every user depends on their device, data has to move without loss, and the business cannot stop for a week while IT works. The good news is that a large refresh can run with almost no disruption if it is planned as a series of small, repeatable steps. This checklist follows the order we use in practice.",
+        },
+        { h2: "1. Start with a complete inventory" },
+        {
+          p: "You cannot plan a replacement for devices you have not counted. Build one list that covers every computer and every user:",
+        },
+        {
+          ul: [
+            "Device, serial number, user, department and location.",
+            "The applications each team uses, including licensed and specialist software, and who holds the installation files and licence keys.",
+            "Peripherals that must keep working: printers, scanners, card readers, docking stations and second monitors.",
+            "Where users keep data today: on the local drive, a file server, OneDrive or SharePoint.",
+          ],
+        },
+        {
+          p: "This is also the moment to check what can retire. Windows 10 reached the end of support on October 14, 2025, so any computer still on it no longer receives security updates and should be part of the refresh.",
+        },
+        { h2: "2. Define a standard setup for each user profile" },
+        {
+          p: "Group users by the work they do, such as office staff, finance, engineering or field teams, and agree one standard setup for each group: the device model, the Windows edition, security settings and the list of applications. Fewer variations mean faster setup and fewer surprises on the day. If your devices are managed with Microsoft Intune, Windows Autopilot can turn the factory-installed Windows into a business-ready device with your settings and applications, without reimaging each computer by hand.",
+        },
+        { h2: "3. Plan how user data will move" },
+        {
+          p: "Data migration is where most refresh projects lose time. Decide the method before the rollout starts and test it on real users:",
+        },
+        {
+          ul: [
+            "Move as much data as possible to central storage before the swap. With Microsoft 365, OneDrive Known Folder Move can redirect Desktop, Documents and Pictures silently through Group Policy or Intune.",
+            "For users with large local profiles or settings that matter, use a migration tool such as USMT, which captures user accounts, files and settings and restores them on the new computer.",
+            "Agree what will not move, such as old downloads or personal files, and tell users in advance.",
+            "Keep the old computer, untouched, for an agreed period after each handover in case something was missed.",
+          ],
+        },
+        { h2: "4. Run a pilot before the main rollout" },
+        {
+          p: "Choose a small pilot group that includes at least one user from each profile and a few demanding users. Replace their computers using exactly the process planned for everyone else, then collect feedback for a few days. The pilot shows missing applications, printer drivers and data that the inventory did not catch, and it gives you a realistic figure for how many devices the team can hand over per day.",
+        },
+        { h2: "5. Roll out in waves, department by department" },
+        {
+          p: "Split the remaining users into waves and agree a date with each department head. Avoid month-end for finance and busy periods for operations. For each wave:",
+        },
+        {
+          ul: [
+            "Prepare and label the new devices in advance, ready to place on each desk.",
+            "Swap outside core working hours where possible, or one team at a time during the day.",
+            "Have support staff on the floor on the first morning to help with sign-in, printers and missing files.",
+            "Ask each user to confirm that their email, files and key applications work before the wave is closed.",
+          ],
+        },
+        { h2: "6. Close each device properly" },
+        {
+          p: "A refresh is not finished when the new computers are on the desks. Update the asset register with the new serial numbers and users, remove the old devices from your management and security tools, and wipe every old drive before the devices leave your premises. NIST SP 800-88 Rev. 2 describes clear and purge sanitization methods, including cryptographic erase; keep a record of the serial number and wipe method of each device.",
+        },
+        { h2: "Quick checklist" },
+        {
+          ul: [
+            "Complete inventory of devices, users, applications, peripherals and data locations?",
+            "One standard setup per user profile, tested and documented?",
+            "Data migration method chosen and tested on real users?",
+            "Pilot group completed and lessons applied?",
+            "Wave schedule agreed with every department, with support on the floor?",
+            "Asset register updated, old devices removed from management tools and wiped with a record?",
+          ],
+        },
+        { h2: "How Thoughts House can help" },
+        {
+          p: "Thoughts House supplies and installs business computers for organizations across Saudi Arabia and can run the whole refresh: inventory, device setup, data migration, rollout in waves and secure wiping of the old devices. One of our projects was supplying and installing more than 230 Dell computers for a training institute in the Eastern Province, moving user data department by department so work did not stop, then securely wiping the old computers and documenting the assets. See our IT supply service or browse our projects. We are based in Dammam, serve all regions of the Kingdom and have served more than 500 organizations.",
+        },
+      ],
+      sources: [
+        {
+          label: "Microsoft — Windows Autopilot overview",
+          url: "https://learn.microsoft.com/en-us/autopilot/overview",
+        },
+        {
+          label:
+            "Microsoft — Redirect and move Windows known folders to OneDrive",
+          url: "https://learn.microsoft.com/en-us/sharepoint/redirect-known-folders",
+        },
+        {
+          label: "Microsoft — User State Migration Tool (USMT) overview",
+          url: "https://learn.microsoft.com/en-us/windows/deployment/usmt/usmt-overview",
+        },
+        {
+          label: "Microsoft — Windows 10 support has ended on October 14, 2025",
+          url: "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025",
+        },
+        {
+          label: "NIST — SP 800-88 Rev. 2, Guidelines for Media Sanitization",
+          url: "https://www.nist.gov/news-events/news/2025/09/guidelines-media-sanitization-nist-publishes-sp-800-88r2",
+        },
+      ],
+    },
+    ar: {
+      summary: [
+        "استبدل الأجهزة على دفعات صغيرة، قسماً بعد قسم، حتى تستمر معظم المنشأة في عملها بينما ينتقل فريق واحد إلى أجهزته الجديدة، وابدأ بمجموعة تجريبية من عدد قليل من المستخدمين.",
+        "جهّز كل شيء قبل أن تلمس أول مكتب: حصر كامل للأجهزة، وإعداد موحد لكل فئة من المستخدمين، وطريقة مجرّبة لنقل البيانات، وجدول واضح متفق عليه مع كل قسم.",
+        "أغلق المشروع كما ينبغي: تأكد أن كل مستخدم يعمل على جهازه الجديد دون عوائق، وحدّث سجل الأصول، ثم امسح أقراص الأجهزة القديمة مسحاً آمناً قبل خروجها من المنشأة.",
+      ],
+      faq: [
+        {
+          q: "كم يستغرق استبدال 200 جهاز حاسب؟",
+          a: "يعتمد ذلك على عدد الأجهزة التي يمكن تجهيزها وتسليمها في اليوم، وحجم بيانات كل مستخدم، وعدد التطبيقات المطلوب تثبيتها. والقرار الأهم هو حجم كل دفعة: صغيرة بما يكفي ليتابع فريق الدعم كل مستخدم في يومه الأول، وكبيرة بما يكفي لإنهاء المشروع في مدة معقولة. والدفعة التجريبية تمنحك معدلاً يومياً واقعياً تخطط على أساسه لبقية الدفعات.",
+        },
+        {
+          q: "كيف ننقل ملفات المستخدمين وإعداداتهم إلى الأجهزة الجديدة؟",
+          a: "إذا كانت منشأتك تستخدم Microsoft 365، فإن ميزة نقل المجلدات المعروفة في OneDrive تحوّل مجلدات سطح المكتب والمستندات والصور إلى OneDrive قبل الاستبدال، فيجد المستخدم ملفاته جاهزة عند تسجيل دخوله على الجهاز الجديد. أما الملفات الشخصية المحلية الكبيرة فيمكن نقلها بأداة ترحيل حالة المستخدم (USMT) من Microsoft، التي تلتقط حسابات المستخدمين وملفاتهم وإعداداتهم من الجهاز القديم وتستعيدها على الجديد.",
+        },
+        {
+          q: "ماذا نفعل بالأجهزة القديمة؟",
+          a: "امسح كل قرص بطريقة مسح معتمدة قبل بيع الأجهزة أو التبرع بها أو تدويرها أو إعادتها، وسجّل الرقم التسلسلي لكل جهاز تم مسحه، واحذفها من سجل الأصول وأدوات الإدارة. ويُعد الدليل NIST SP 800-88 (الإصدار الثاني) مرجعاً شائع الاستخدام في مسح وسائط التخزين.",
+        },
+      ],
+      blocks: [
+        {
+          p: "استبدال بضعة أجهزة عمل روتيني، أما استبدال 200 جهاز دفعة واحدة فهو مشروع قائم بذاته: كل موظف يعتمد على جهازه، والبيانات يجب أن تنتقل دون أن يضيع منها شيء، والمنشأة لا تحتمل التوقف أسبوعاً كاملاً حتى ينتهي فريق التقنية. والخبر الجيد أن التحديث الكبير يمكن أن يمر دون إرباك يُذكر إذا خُطط له على شكل خطوات صغيرة متكررة. هذه القائمة تتبع الترتيب الذي نعمل به فعلياً.",
+        },
+        { h2: "1. ابدأ بحصر كامل" },
+        {
+          p: "لا يمكنك التخطيط لاستبدال أجهزة لم تحصرها بعد. أعدّ قائمة واحدة تشمل كل جهاز وكل مستخدم:",
+        },
+        {
+          ul: [
+            "الجهاز ورقمه التسلسلي والمستخدم والقسم والموقع.",
+            "التطبيقات التي يستخدمها كل فريق، ومنها البرامج المرخصة والمتخصصة، ومن يحتفظ بملفات تثبيتها ومفاتيح ترخيصها.",
+            "الملحقات التي يجب أن تستمر في العمل: الطابعات والماسحات وقارئات البطاقات ومحطات الإرساء والشاشات الإضافية.",
+            "أين يحفظ المستخدمون بياناتهم اليوم: على القرص المحلي، أو خادم الملفات، أو OneDrive وSharePoint.",
+          ],
+        },
+        {
+          p: "وهذا أيضاً وقت مناسب لمعرفة ما يجب إخراجه من الخدمة. فقد انتهى دعم Windows 10 في 14 أكتوبر 2025، وأي جهاز ما زال يعمل به لم يعد يتلقى تحديثات أمنية، فمكانه ضمن خطة الاستبدال.",
+        },
+        { h2: "2. حدد إعداداً موحداً لكل فئة من المستخدمين" },
+        {
+          p: "قسّم المستخدمين حسب طبيعة عملهم، كالموظفين الإداريين والمالية والهندسة والفرق الميدانية، واتفق على إعداد واحد لكل فئة: طراز الجهاز، وإصدار Windows، وإعدادات الأمان، وقائمة التطبيقات. كلما قلّت الاختلافات أصبح التجهيز أسرع والمفاجآت أقل يوم التسليم. وإذا كانت أجهزتك تُدار عبر Microsoft Intune، فإن Windows Autopilot يحوّل نسخة Windows المثبتة من المصنع إلى جهاز جاهز للعمل بإعداداتك وتطبيقاتك، دون الحاجة إلى إعادة تثبيت النظام يدوياً على كل جهاز.",
+        },
+        { h2: "3. خطط لطريقة نقل البيانات" },
+        {
+          p: "نقل البيانات هو المرحلة التي تستهلك أكثر الوقت في مشاريع الاستبدال. حدد الطريقة قبل البدء، وجرّبها على مستخدمين حقيقيين:",
+        },
+        {
+          ul: [
+            "انقل أكبر قدر ممكن من البيانات إلى تخزين مركزي قبل الاستبدال. ومع Microsoft 365 يمكن تحويل مجلدات سطح المكتب والمستندات والصور إلى OneDrive تلقائياً عبر Group Policy أو Intune.",
+            "للمستخدمين أصحاب الملفات المحلية الكبيرة أو الإعدادات المهمة، استخدم أداة ترحيل مثل USMT التي تنقل الحسابات والملفات والإعدادات إلى الجهاز الجديد.",
+            "اتفق مسبقاً على ما لن يُنقل، كالتنزيلات القديمة والملفات الشخصية، وأبلغ المستخدمين بذلك قبل موعدهم.",
+            "احتفظ بالجهاز القديم كما هو لمدة متفق عليها بعد كل تسليم، تحسباً لأي ملف فات نقله.",
+          ],
+        },
+        { h2: "4. ابدأ بمجموعة تجريبية" },
+        {
+          p: "اختر مجموعة تجريبية صغيرة تضم مستخدماً واحداً على الأقل من كل فئة، وبعض المستخدمين الأكثر تطلباً. استبدل أجهزتهم بالطريقة نفسها المخطط لها للجميع، ثم اجمع ملاحظاتهم لبضعة أيام. ستكشف التجربة عن تطبيقات وتعريفات طابعات وبيانات لم يلتقطها الحصر، وتعطيك رقماً واقعياً لعدد الأجهزة التي يستطيع الفريق تسليمها يومياً.",
+        },
+        { h2: "5. سلّم على دفعات، قسماً بعد قسم" },
+        {
+          p: "وزّع بقية المستخدمين على دفعات، واتفق على موعد كل دفعة مع مدير القسم. تجنب نهاية الشهر للمالية وأوقات الذروة للعمليات. وفي كل دفعة:",
+        },
+        {
+          ul: [
+            "جهّز الأجهزة الجديدة ورقّمها مسبقاً لتكون جاهزة للوضع على كل مكتب.",
+            "نفّذ الاستبدال خارج ساعات العمل الأساسية متى أمكن، أو فريقاً بعد فريق خلال اليوم.",
+            "وفّر فريق دعم في الموقع صباح اليوم الأول للمساعدة في تسجيل الدخول والطابعات والملفات الناقصة.",
+            "اطلب من كل مستخدم أن يؤكد عمل بريده وملفاته وتطبيقاته الأساسية قبل إغلاق الدفعة.",
+          ],
+        },
+        { h2: "6. أغلق ملف كل جهاز كما ينبغي" },
+        {
+          p: "لا ينتهي المشروع بوضع الأجهزة الجديدة على المكاتب. حدّث سجل الأصول بالأرقام التسلسلية الجديدة وأسماء المستخدمين، واحذف الأجهزة القديمة من أدوات الإدارة والحماية، وامسح كل قرص قديم قبل خروج الأجهزة من المنشأة. ويشرح الدليل NIST SP 800-88 (الإصدار الثاني) أساليب المسح والتطهير، ومنها المسح التشفيري، فاحتفظ بسجل للرقم التسلسلي لكل جهاز وطريقة مسحه.",
+        },
+        { h2: "قائمة تحقق سريعة" },
+        {
+          ul: [
+            "هل لديك حصر كامل للأجهزة والمستخدمين والتطبيقات والملحقات ومواقع البيانات؟",
+            "هل لكل فئة من المستخدمين إعداد موحد مجرّب وموثق؟",
+            "هل اخترت طريقة نقل البيانات وجربتها على مستخدمين حقيقيين؟",
+            "هل أنهيت المجموعة التجريبية وطبقت ما تعلمته منها؟",
+            "هل اتفقت على جدول الدفعات مع كل قسم، مع دعم في الموقع؟",
+            "هل حدّثت سجل الأصول، وحذفت الأجهزة القديمة من أدوات الإدارة، ومسحتها مع توثيق ذلك؟",
+          ],
+        },
+        { h2: "كيف يساعدك بيت الأفكار" },
+        {
+          p: "يورّد بيت الأفكار أجهزة الحاسب للمنشآت في جميع مناطق المملكة ويركّبها، ويمكنه إدارة مشروع الاستبدال كاملاً: الحصر، وتجهيز الأجهزة، ونقل البيانات، والتسليم على دفعات، والمسح الآمن للأجهزة القديمة. ومن مشاريعنا توريد أكثر من 230 جهاز Dell وتركيبها لمعهد تدريب في المنطقة الشرقية، مع نقل بيانات المستخدمين قسماً بقسم حتى لا يتوقف العمل، ثم مسح الأجهزة القديمة مسحاً آمناً وتوثيق الأصول. تجد المزيد في خدمة توريد تقنية المعلومات، أو اطّلع على مشاريعنا. مقرنا في الدمام، ونخدم جميع مناطق المملكة، وقد خدمنا أكثر من 500 منشأة.",
+        },
+      ],
+      sources: [
+        {
+          label: "Microsoft — نظرة عامة على Windows Autopilot",
+          url: "https://learn.microsoft.com/en-us/autopilot/overview",
+        },
+        {
+          label: "Microsoft — نقل المجلدات المعروفة في Windows إلى OneDrive",
+          url: "https://learn.microsoft.com/en-us/sharepoint/redirect-known-folders",
+        },
+        {
+          label: "Microsoft — نظرة عامة على أداة ترحيل حالة المستخدم (USMT)",
+          url: "https://learn.microsoft.com/en-us/windows/deployment/usmt/usmt-overview",
+        },
+        {
+          label: "Microsoft — انتهاء دعم Windows 10 في 14 أكتوبر 2025",
+          url: "https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/windows-10-support-has-ended-on-october-14-2025",
+        },
+        {
+          label: "NIST — الدليل SP 800-88 (الإصدار الثاني) لمسح وسائط التخزين",
+          url: "https://www.nist.gov/news-events/news/2025/09/guidelines-media-sanitization-nist-publishes-sp-800-88r2",
+        },
+      ],
+    },
+  },
   "nca-essential-cybersecurity-controls": {
     en: {
       summary: [
@@ -4573,7 +4804,8 @@ export const ARTICLE_BODIES: Record<
       ],
       sources: [
         {
-          label: "الهيئة الوطنية للأمن السيبراني — الضوابط الأساسية للأمن السيبراني (ECC-2:2024)",
+          label:
+            "الهيئة الوطنية للأمن السيبراني — الضوابط الأساسية للأمن السيبراني (ECC-2:2024)",
           url: "https://cdn.nca.gov.sa/api/files/public/upload/86e09090-44e4-481f-bc28-355673607654_ECC--2024-EN.pdf",
         },
         {
@@ -4714,7 +4946,8 @@ export const ARTICLE_BODIES: Record<
       ],
       sources: [
         {
-          label: "Bureau of Experts — Law of the Use of Security Surveillance Cameras",
+          label:
+            "Bureau of Experts — Law of the Use of Security Surveillance Cameras",
           url: "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/f3a44a6f-9217-478b-b7ca-af3401391514/1",
         },
         {
@@ -4723,11 +4956,13 @@ export const ARTICLE_BODIES: Record<
           url: "https://www.uqn.gov.sa/details?p=23049",
         },
         {
-          label: "Umm Al-Qura — Implementing regulation of the surveillance cameras law",
+          label:
+            "Umm Al-Qura — Implementing regulation of the surveillance cameras law",
           url: "https://www.uqn.gov.sa/details?p=23050",
         },
         {
-          label: "Axis Communications — Pixel density based on IEC 62676-4:2025",
+          label:
+            "Axis Communications — Pixel density based on IEC 62676-4:2025",
           url: "https://whitepapers.axis.com/en/pixel-density-based-on-iec-62676-4-2025",
         },
       ],
@@ -4867,11 +5102,13 @@ export const ARTICLE_BODIES: Record<
           url: "https://www.uqn.gov.sa/details?p=23049",
         },
         {
-          label: "أم القرى — اللائحة التنفيذية لنظام استخدام كاميرات المراقبة الأمنية",
+          label:
+            "أم القرى — اللائحة التنفيذية لنظام استخدام كاميرات المراقبة الأمنية",
           url: "https://www.uqn.gov.sa/details?p=23050",
         },
         {
-          label: "Axis Communications — كثافة البكسل وفق معيار IEC 62676-4:2025",
+          label:
+            "Axis Communications — كثافة البكسل وفق معيار IEC 62676-4:2025",
           url: "https://whitepapers.axis.com/en/pixel-density-based-on-iec-62676-4-2025",
         },
       ],
