@@ -166,7 +166,7 @@ export const ARTICLES: Article[] = [
     slug: "how-to-choose-a-nas-for-business",
     published: "2026-11-15",
     image: "/images/cloud-backup-1280.webp",
-    service: "cloud-backup",
+    service: "nas-storage",
     content: {
       en: {
         title: "How to Choose a NAS for Your Business",
@@ -206,7 +206,7 @@ export const ARTICLES: Article[] = [
     slug: "nas-vs-san-vs-cloud-storage",
     published: "2026-11-08",
     image: "/images/cloud-backup-1280.webp",
-    service: "cloud-backup",
+    service: "nas-storage",
     content: {
       en: {
         title: "NAS vs SAN vs Cloud Storage: Where Should Company Data Live?",
