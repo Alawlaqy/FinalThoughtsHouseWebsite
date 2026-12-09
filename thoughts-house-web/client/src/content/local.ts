@@ -73,13 +73,14 @@ const DAMMAM_PAGES: LocalPage[] = [
     areaServed: DAMMAM_AREA,
     content: {
       en: {
-        metaTitle: "IT Company in Dammam | Thoughts House",
+        metaTitle:
+          "IT Companies in Dammam: Why Businesses Choose Thoughts House",
         metaDescription:
           "IT company and system integrator in Dammam: cybersecurity, networks, IT supply, cloud & backup and IT support for businesses in the Eastern Province.",
         name: "IT Company in Dammam",
-        h1: "IT Company & System Integrator in Dammam",
+        h1: "Your IT Company in Dammam",
         summary:
-          "Thoughts House is an IT company and system integrator based in Dammam. We design, supply, install and support IT for businesses in Dammam, Khobar, Dhahran and the rest of the Eastern Province, and serve customers across Saudi Arabia.",
+          "Thoughts House is an IT company and system integrator based in Dammam. Among IT companies in Dammam, we are the team that can take a project from design to support: we design, supply, install and support IT for businesses in Dammam, Khobar, Dhahran and the rest of the Eastern Province, and serve customers across Saudi Arabia.",
         intro:
           "Businesses in Dammam usually need more than one IT supplier: someone for laptops and servers, someone for the network, someone for security and someone for support. We bring these under one team, so one company is responsible for the design, the equipment, the installation and the support afterwards.",
         offersTitle: "What we do for Dammam businesses",

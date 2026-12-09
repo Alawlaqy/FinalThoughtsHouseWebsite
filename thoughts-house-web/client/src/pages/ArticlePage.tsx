@@ -12,7 +12,13 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { ARTICLES, getArticle, type ArticleSlug } from "@/content/articles";
 import { getArticleBody } from "@/content/articleBodyStore";
 import { SERVICES } from "@/content/services";
-import { articlePath, INSIGHTS_META, insightsPath, servicePath } from "@/seo";
+import {
+  articlePath,
+  INSIGHTS_META,
+  insightsPath,
+  localPath,
+  servicePath,
+} from "@/seo";
 import {
   ChevronLeft,
   ChevronRight,
@@ -215,6 +221,22 @@ export default function ArticlePage({ slug }: { slug: ArticleSlug }) {
                 {lang === "ar" ? "اعرف المزيد" : "Learn more"}
                 <Arrow className="w-4 h-4" aria-hidden="true" />
               </a>
+              {article.linkDammam && (
+                <p className="mt-5 text-[#475569]">
+                  {lang === "ar" ? "تقارن بين " : "Comparing "}
+                  <a
+                    href={localPath("it-company-dammam", lang)}
+                    className="font-semibold text-[#2563EB] underline underline-offset-4 hover:text-[#1D4ED8]"
+                  >
+                    {lang === "ar"
+                      ? "شركات تقنية المعلومات في الدمام"
+                      : "IT companies in Dammam"}
+                  </a>
+                  {lang === "ar"
+                    ? "؟ اعرف لماذا تختار الشركات بيت الأفكار."
+                    : "? See why businesses choose Thoughts House."}
+                </p>
+              )}
             </aside>
           </div>
         </article>

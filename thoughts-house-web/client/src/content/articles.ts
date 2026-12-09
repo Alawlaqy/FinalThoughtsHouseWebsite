@@ -48,18 +48,22 @@ export interface Article {
   published: string;
   image: string;
   service: ServiceSlug;
+  /** Show a contextual link to the Dammam IT company page. */
+  linkDammam?: boolean;
   content: Record<Language, LocalizedArticle>;
 }
 
 export const ARTICLES: Article[] = [
   {
     slug: "wifi-6-vs-6e-vs-7-business",
+    linkDammam: true,
     published: "2026-12-06",
     image: "/images/wifi-installation-1280.webp",
     service: "wifi-installation",
     content: {
       en: {
-        title: "Wi-Fi 6 vs Wi-Fi 6E vs Wi-Fi 7: Which Should Your Business Choose?",
+        title:
+          "Wi-Fi 6 vs Wi-Fi 6E vs Wi-Fi 7: Which Should Your Business Choose?",
         metaTitle: "Wi-Fi 6 vs 6E vs 7 for Business | Thoughts House",
         description:
           "Wi-Fi 6, 6E or Wi-Fi 7 for your office in Saudi Arabia? The 6 GHz band, real speeds, WPA3, PoE and switch uplinks, client support and when to upgrade.",
@@ -74,18 +78,21 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "business-cctv-saudi-arabia",
+    linkDammam: true,
     published: "2026-11-29",
     image: "/images/cctv-installation-1280.webp",
     service: "cctv-installation",
     content: {
       en: {
-        title: "Business CCTV in Saudi Arabia: How to Plan a System That Meets the Law",
+        title:
+          "Business CCTV in Saudi Arabia: How to Plan a System That Meets the Law",
         metaTitle: "Business CCTV in Saudi Arabia: Planning and the Law",
         description:
           "Plan a business CCTV system in Saudi Arabia: what the surveillance cameras law requires, camera coverage, IP network, storage, security and maintenance.",
       },
       ar: {
-        title: "كاميرات المراقبة للمنشآت في السعودية: دليل التخطيط والمتطلبات النظامية",
+        title:
+          "كاميرات المراقبة للمنشآت في السعودية: دليل التخطيط والمتطلبات النظامية",
         metaTitle: "دليل كاميرات المراقبة للمنشآت في السعودية | بيت الأفكار",
         description:
           "كيف تخطط لنظام كاميرات مراقبة لمنشأتك في السعودية: متطلبات نظام كاميرات المراقبة الأمنية، وتوزيع الكاميرات، والشبكة، والتخزين، والأمان، والصيانة.",
@@ -94,6 +101,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "protect-business-email-phishing-bec",
+    linkDammam: true,
     published: "2026-11-22",
     image: "/images/cybersecurity-1280.webp",
     service: "cybersecurity",
@@ -114,6 +122,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "fortinet-vs-sophos-firewall",
+    linkDammam: true,
     published: "2026-11-18",
     image: "/images/firewall-installation-1280.webp",
     service: "firewall-installation",

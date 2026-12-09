@@ -242,7 +242,7 @@ export function alternatePath(route: Route): string {
 
 const HOME_META: Record<Language, { title: string; description: string }> = {
   en: {
-    title: "Thoughts House: IT Company in Dammam, Saudi Arabia",
+    title: "Thoughts House: IT Company in Saudi Arabia, Based in Dammam",
     description:
       "IT company in Dammam serving businesses across Saudi Arabia: cybersecurity, networks, servers, IT support contracts and Dell, HP, Cisco & Microsoft supply.",
   },
