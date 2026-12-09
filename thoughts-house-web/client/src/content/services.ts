@@ -8,6 +8,7 @@ export type ServiceSlug =
   | "cybersecurity"
   | "network-infrastructure"
   | "cloud-backup"
+  | "nas-storage"
   | "it-supply"
   | "it-support-amc"
   | "firewall-installation"
@@ -19,6 +20,7 @@ export const SERVICE_SLUGS: ServiceSlug[] = [
   "cybersecurity",
   "network-infrastructure",
   "cloud-backup",
+  "nas-storage",
   "it-supply",
   "it-support-amc",
   "firewall-installation",
@@ -560,6 +562,135 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     },
   },
 
+  "nas-storage": {
+    slug: "nas-storage",
+    image: "/images/cloud-backup-1280.webp",
+    vendors: ["Synology", "QNAP", "Dell"],
+    content: {
+      en: {
+        metaTitle: "NAS Storage Solutions in Saudi Arabia | Thoughts House",
+        metaDescription:
+          "NAS storage supply, installation and setup in Saudi Arabia: Synology, QNAP and Dell, with RAID, user permissions, snapshots, backup and support.",
+        name: "NAS Storage",
+        h1: "NAS Storage Solutions in Saudi Arabia",
+        summary:
+          "Thoughts House supplies, installs and configures NAS storage for businesses across Saudi Arabia, using Synology, QNAP and Dell. We size the capacity, set up RAID, shared folders and user permissions, turn on snapshots and backup, and support the system after handover.",
+        intro:
+          "A NAS gives your team one place for shared files instead of documents scattered across laptops and USB drives. Choosing one is the easy part. Getting the disks, RAID level, permissions and backup right is what decides whether your files survive a failed disk, a deleted folder or ransomware.",
+        offeringsTitle: "What our NAS storage service includes",
+        offerings: [
+          {
+            title: "Sizing and model selection",
+            text: "We size usable capacity for today and three to five years of growth, choose the number of bays, disks and network ports, and compare Synology, QNAP and Dell options for your budget.",
+          },
+          {
+            title: "Installation and RAID setup",
+            text: "Rack or desktop installation, NAS-grade disks, the right RAID level for capacity and resilience, and a UPS so a power cut does not damage the data.",
+          },
+          {
+            title: "Shared folders and permissions",
+            text: "Folders per department, access tied to your users or Active Directory, and remote access that does not expose the NAS directly to the internet.",
+          },
+          {
+            title: "Snapshots and backup",
+            text: "Scheduled snapshots to roll back deleted or encrypted files, and a second copy on another NAS, external disk or the cloud, following the 3-2-1 rule.",
+          },
+          {
+            title: "Migration and support",
+            text: "Moving files from your old server or NAS, firmware updates, disk health alerts and replacement of failed disks under a support contract.",
+          },
+        ],
+        vendorsTitle: "NAS brands we supply and install",
+        vendorsText:
+          "We work with Synology, QNAP and Dell, and recommend the one that fits your users, capacity and budget.",
+        whyTitle: "Why Thoughts House for NAS storage",
+        why: WHY_EN,
+        faqTitle: "Frequently asked questions",
+        faq: [
+          {
+            q: "Is a NAS a backup?",
+            a: "Not on its own. RAID keeps the NAS running when a disk fails, but it does not protect against deleted files, ransomware, fire or theft. You still need snapshots and a second copy somewhere else, which we set up as part of the installation.",
+          },
+          {
+            q: "Synology, QNAP or Dell: which should we choose?",
+            a: "Synology and QNAP suit most small and medium offices, with simple management and built-in backup apps. Dell storage suits larger environments and server workloads that need enterprise support. We recommend a model after looking at your users, capacity and growth.",
+          },
+          {
+            q: "Can you move our files from an old server or NAS?",
+            a: "Yes. We copy the data, keep the folder structure and permissions where possible, check the result with your team and switch users over with minimal downtime.",
+          },
+          {
+            q: "Do you support the NAS after installation?",
+            a: "Yes. We offer support and maintenance contracts covering updates, monitoring, disk replacement and changes to folders and permissions.",
+          },
+        ],
+        ctaTitle: "Plan your NAS storage",
+        ctaText:
+          "Tell us how many users you have and how much data you store, and we will recommend the right NAS and send a quote.",
+      },
+      ar: {
+        metaTitle: "حلول التخزين الشبكي NAS في السعودية | بيت الأفكار",
+        metaDescription:
+          "توريد وتركيب وإعداد أجهزة التخزين الشبكي NAS في السعودية: Synology وQNAP وDell، مع RAID والصلاحيات واللقطات والنسخ الاحتياطي والدعم.",
+        name: "التخزين الشبكي NAS",
+        h1: "حلول التخزين الشبكي NAS في المملكة العربية السعودية",
+        summary:
+          "يورّد بيت الأفكار أجهزة التخزين الشبكي NAS ويركّبها ويُعدّها للمنشآت في جميع مناطق المملكة، من Synology وQNAP وDell. نحدد السعة، ونُعدّ RAID والمجلدات المشتركة وصلاحيات المستخدمين، ونفعّل اللقطات والنسخ الاحتياطي، وندعم النظام بعد التسليم.",
+        intro:
+          "يمنح جهاز NAS فريقك مكاناً واحداً للملفات المشتركة بدل أن تبقى موزعة بين الأجهزة المحمولة ووحدات USB. اختيار الجهاز هو الجزء الأسهل؛ أما الأقراص ومستوى RAID والصلاحيات والنسخ الاحتياطي فهي التي تحدد هل تنجو ملفاتك من تعطل قرص أو حذف مجلد أو هجوم فدية.",
+        offeringsTitle: "ماذا تشمل خدمة التخزين الشبكي",
+        offerings: [
+          {
+            title: "تحديد السعة واختيار الطراز",
+            text: "نحسب السعة الفعلية لاحتياجك الحالي ولنمو ثلاث إلى خمس سنوات، ونختار عدد الفتحات والأقراص ومنافذ الشبكة، ونقارن بين خيارات Synology وQNAP وDell بما يناسب ميزانيتك.",
+          },
+          {
+            title: "التركيب وإعداد RAID",
+            text: "التركيب في الخزانة أو على المكتب، وأقراص مخصصة لأجهزة NAS، ومستوى RAID مناسب للسعة والاعتمادية، ومزود طاقة احتياطي حتى لا يتضرر التخزين عند انقطاع الكهرباء.",
+          },
+          {
+            title: "المجلدات المشتركة والصلاحيات",
+            text: "مجلدات لكل قسم، وصلاحيات مرتبطة بمستخدميك أو بخدمة Active Directory، ووصول عن بُعد دون كشف الجهاز مباشرة على الإنترنت.",
+          },
+          {
+            title: "اللقطات والنسخ الاحتياطي",
+            text: "لقطات مجدولة لاسترجاع الملفات المحذوفة أو المشفرة، ونسخة ثانية على جهاز آخر أو قرص خارجي أو السحابة وفق قاعدة 3-2-1.",
+          },
+          {
+            title: "الترحيل والدعم",
+            text: "نقل الملفات من الخادم أو الجهاز القديم، وتحديث البرامج الثابتة، وتنبيهات صحة الأقراص، واستبدال الأقراص المعطلة ضمن عقد الدعم.",
+          },
+        ],
+        vendorsTitle: "علامات NAS التي نورّدها ونركّبها",
+        vendorsText:
+          "نعمل مع Synology وQNAP وDell، ونرشّح ما يناسب عدد مستخدميك وحجم بياناتك وميزانيتك.",
+        whyTitle: "لماذا بيت الأفكار للتخزين الشبكي",
+        why: WHY_AR,
+        faqTitle: "الأسئلة الشائعة",
+        faq: [
+          {
+            q: "هل جهاز NAS يُعدّ نسخة احتياطية؟",
+            a: "ليس وحده. يحافظ RAID على عمل الجهاز عند تعطل قرص، لكنه لا يحمي من حذف الملفات أو هجمات الفدية أو الحريق أو السرقة. لذلك تحتاج إلى لقطات ونسخة ثانية في مكان آخر، ونُعدّها ضمن التركيب.",
+          },
+          {
+            q: "Synology أم QNAP أم Dell: أيها نختار؟",
+            a: "يناسب Synology وQNAP معظم المكاتب الصغيرة والمتوسطة بإدارة سهلة وتطبيقات نسخ احتياطي مدمجة، بينما تناسب حلول Dell البيئات الأكبر وأحمال الخوادم التي تحتاج دعماً مؤسسياً. نرشّح الطراز بعد دراسة عدد المستخدمين والسعة والنمو.",
+          },
+          {
+            q: "هل يمكنكم نقل ملفاتنا من خادم أو جهاز NAS قديم؟",
+            a: "نعم. ننسخ البيانات ونحافظ على هيكل المجلدات والصلاحيات قدر الإمكان، ونراجع النتيجة مع فريقك، ثم ننقل المستخدمين بأقل توقف ممكن.",
+          },
+          {
+            q: "هل تدعمون جهاز NAS بعد التركيب؟",
+            a: "نعم. نقدم عقود دعم وصيانة تشمل التحديثات والمراقبة واستبدال الأقراص وتعديل المجلدات والصلاحيات.",
+          },
+        ],
+        ctaTitle: "خطط لجهاز التخزين الشبكي",
+        ctaText:
+          "أخبرنا بعدد المستخدمين وحجم بياناتك، وسنرشّح جهاز NAS المناسب ونرسل عرض السعر.",
+      },
+    },
+  },
   "it-supply": {
     slug: "it-supply",
     image: "/images/it-supply-1280.webp",

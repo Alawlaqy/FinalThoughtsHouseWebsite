@@ -59,7 +59,8 @@ export const ARTICLES: Article[] = [
     service: "wifi-installation",
     content: {
       en: {
-        title: "Wi-Fi 6 vs Wi-Fi 6E vs Wi-Fi 7: Which Should Your Business Choose?",
+        title:
+          "Wi-Fi 6 vs Wi-Fi 6E vs Wi-Fi 7: Which Should Your Business Choose?",
         metaTitle: "Wi-Fi 6 vs 6E vs 7 for Business | Thoughts House",
         description:
           "Wi-Fi 6, 6E or Wi-Fi 7 for your office in Saudi Arabia? The 6 GHz band, real speeds, WPA3, PoE and switch uplinks, client support and when to upgrade.",
@@ -79,13 +80,15 @@ export const ARTICLES: Article[] = [
     service: "cctv-installation",
     content: {
       en: {
-        title: "Business CCTV in Saudi Arabia: How to Plan a System That Meets the Law",
+        title:
+          "Business CCTV in Saudi Arabia: How to Plan a System That Meets the Law",
         metaTitle: "Business CCTV in Saudi Arabia: Planning and the Law",
         description:
           "Plan a business CCTV system in Saudi Arabia: what the surveillance cameras law requires, camera coverage, IP network, storage, security and maintenance.",
       },
       ar: {
-        title: "كاميرات المراقبة للمنشآت في السعودية: دليل التخطيط والمتطلبات النظامية",
+        title:
+          "كاميرات المراقبة للمنشآت في السعودية: دليل التخطيط والمتطلبات النظامية",
         metaTitle: "دليل كاميرات المراقبة للمنشآت في السعودية | بيت الأفكار",
         description:
           "كيف تخطط لنظام كاميرات مراقبة لمنشأتك في السعودية: متطلبات نظام كاميرات المراقبة الأمنية، وتوزيع الكاميرات، والشبكة، والتخزين، والأمان، والصيانة.",
@@ -157,7 +160,7 @@ export const ARTICLES: Article[] = [
     slug: "how-to-choose-a-nas-for-business",
     published: "2026-11-15",
     image: "/images/cloud-backup-1280.webp",
-    service: "cloud-backup",
+    service: "nas-storage",
     content: {
       en: {
         title: "How to Choose a NAS for Your Business",
@@ -197,7 +200,7 @@ export const ARTICLES: Article[] = [
     slug: "nas-vs-san-vs-cloud-storage",
     published: "2026-11-08",
     image: "/images/cloud-backup-1280.webp",
-    service: "cloud-backup",
+    service: "nas-storage",
     content: {
       en: {
         title: "NAS vs SAN vs Cloud Storage: Where Should Company Data Live?",
