@@ -1154,93 +1154,138 @@ export const BRAND_PAGES: BrandPage[] = [
   {
     slug: "fortinet",
     name: "Fortinet",
-    services: ["firewall-installation", "cybersecurity"],
+    services: ["firewall-installation", "cybersecurity", "it-support-amc"],
+    articles: [
+      "fortinet-vs-sophos-firewall",
+      "how-to-choose-a-firewall",
+      "office-wifi-planning",
+    ],
     content: {
       en: {
         metaTitle:
-          "Fortinet FortiGate Supplier in Saudi Arabia | Thoughts House",
+          "FortiGate Firewall in Saudi Arabia: Models, Licensing & Support",
         metaDescription:
-          "Fortinet FortiGate firewalls supplied, installed and supported in Dammam and across Saudi Arabia, with license renewals, VPN setup and ongoing support.",
-        h1: "Fortinet FortiGate Firewall Supply in Saudi Arabia",
+          "Fortinet FortiGate firewalls in Saudi Arabia: choosing between 40F, 60F, 100F and newer G-series models, FortiGuard licensing and renewal, installation and support.",
+        h1: "Fortinet FortiGate Firewalls in Saudi Arabia: Models, Licensing and Support",
         summary:
-          "Thoughts House supplies, installs and supports Fortinet FortiGate firewalls for government and private organizations in Dammam and across Saudi Arabia.",
+          "Thoughts House supplies, installs and supports Fortinet FortiGate firewalls for government and private organizations in Dammam, Riyadh, Jeddah and across Saudi Arabia. We help you choose the right FortiGate model, size the FortiGuard license, configure the firewall and renew it on time.",
         intro:
-          "A FortiGate protects the edge of your network, controls internet access and gives staff secure remote access. The right model depends on your internet speed, the number of users and sites, and the security services you turn on.",
+          "Picking a FortiGate by its headline firewall speed is the most common mistake we see. Once web filtering, intrusion prevention and TLS inspection are switched on, the real throughput is much lower, so a model that looks generous on paper can slow your internet. We size the FortiGate on threat-protection throughput, your users and sites, and three to five years of growth.",
         linesTitle: "Fortinet solutions we supply",
         lines: [
           {
-            title: "FortiGate firewalls",
-            text: "Next-generation firewalls for head offices, branches and data centers.",
+            title: "FortiGate 40F and 60F",
+            text: "Desktop firewalls for small offices and branches, with SD-WAN and VPN built in. The 60F suits most small and medium offices.",
           },
           {
-            title: "Security subscriptions",
-            text: "FortiGuard licenses for web filtering, intrusion prevention and antivirus, with renewal dates tracked.",
+            title: "FortiGate 100F and larger",
+            text: "Rack-mount firewalls for head offices and busier sites, with more ports and throughput, and high-availability pairs. Newer G-series models are replacing the F series over time.",
           },
           {
-            title: "Secure remote access",
-            text: "VPN for staff working from home or other sites.",
+            title: "FortiGuard licensing and renewal",
+            text: "Security bundles such as Advanced Threat Protection, Unified Threat Protection and Enterprise Protection, with FortiCare support, sized for one to five years and renewed before they expire.",
+          },
+          {
+            title: "SD-WAN and branch VPN",
+            text: "Site-to-site VPN and SD-WAN between head office and branches, and FortiClient remote access for staff.",
+          },
+          {
+            title: "FortiSwitch and FortiAP",
+            text: "Switches and Wi-Fi access points managed from the FortiGate, for one view of the whole network.",
           },
           {
             title: "Installation and support",
-            text: "Configuration, migration from an older firewall, and ongoing support.",
+            text: "Configuration, rule migration from your old firewall, firmware updates and ongoing support under a maintenance contract.",
           },
         ],
         faq: [
           {
             q: "Can you supply Fortinet firewalls in Saudi Arabia?",
-            a: "Yes. We supply FortiGate firewalls across Saudi Arabia, as supply only or with installation, configuration and support.",
+            a: "Yes. We supply FortiGate firewalls across Saudi Arabia, as supply only or with installation, configuration and support, for customers in Dammam, Riyadh, Jeddah and other cities.",
+          },
+          {
+            q: "Which FortiGate model do we need: 40F, 60F or 100F?",
+            a: "It depends on your internet speed with security features turned on, the number of users and the sites you connect. As a rough guide, the 40F fits a small branch, the 60F most small and medium offices, and the 100F a head office or a busier site. We confirm the model against Fortinet's published threat-protection figures before quoting.",
           },
           {
             q: "Does a FortiGate need a subscription?",
-            a: "The firewall works without one, but the security services such as web filtering, intrusion prevention and antivirus need an active FortiGuard license. We size the bundle with the hardware and remind you before it expires.",
+            a: "The firewall routes traffic without one, but web filtering, intrusion prevention, antivirus and other FortiGuard services need an active license, and FortiCare covers hardware replacement and vendor support. We size the bundle with the hardware and remind you before it expires.",
+          },
+          {
+            q: "Can you renew a FortiGate license bought from another company?",
+            a: "Yes. We can quote and process the renewal, check whether the bundle still fits your needs, and take over support if you want us to.",
+          },
+          {
+            q: "Can you replace our old firewall with a FortiGate?",
+            a: "Yes. We review and migrate the existing rules and VPNs, remove the ones no longer used, and switch over in a planned maintenance window.",
           },
           {
             q: "Fortinet or Sophos: which should we choose?",
-            a: "Both are strong next-generation firewalls. The choice usually depends on the features you need, the throughput, your team's familiarity and the total cost over the license term. We can quote both for comparison.",
+            a: "Both are strong next-generation firewalls. FortiGate often suits multi-branch networks and SD-WAN, while Sophos suits teams that want the firewall and endpoint protection in one console. We can quote both for comparison; our Fortinet vs Sophos guide covers the differences.",
           },
         ],
       },
       ar: {
         metaTitle:
-          "مورد جدران حماية Fortinet FortiGate في السعودية | بيت الأفكار",
+          "جدار حماية FortiGate في السعودية: الموديلات والتراخيص والدعم",
         metaDescription:
-          "توريد جدران الحماية Fortinet FortiGate وتركيبها ودعمها في الدمام وجميع مناطق المملكة، مع تجديد التراخيص وإعداد VPN والدعم المستمر.",
-        h1: "توريد جدران حماية Fortinet FortiGate في السعودية",
+          "جدران حماية Fortinet FortiGate في السعودية: الاختيار بين 40F و60F و100F وموديلات G الأحدث، وتراخيص FortiGuard وتجديدها، والتركيب والدعم.",
+        h1: "جدران حماية Fortinet FortiGate في السعودية: الموديلات والتراخيص والدعم",
         summary:
-          "يورّد بيت الأفكار جدران الحماية Fortinet FortiGate ويركّبها ويدعمها للجهات الحكومية والشركات الخاصة في الدمام وجميع مناطق المملكة.",
+          "يورّد بيت الأفكار جدران الحماية Fortinet FortiGate ويركّبها ويدعمها للجهات الحكومية والشركات الخاصة في الدمام والرياض وجدة وجميع مناطق المملكة. نساعدك على اختيار الموديل المناسب، ونحدد ترخيص FortiGuard، ونُعدّ الجهاز، ونجدده في وقته.",
         intro:
-          "يحمي جهاز FortiGate حدود شبكتك، ويضبط الوصول إلى الإنترنت، ويوفر للموظفين اتصالاً آمناً عن بُعد. ويعتمد الطراز المناسب على سرعة الإنترنت وعدد المستخدمين والفروع وخدمات الحماية التي تفعّلها.",
+          "أكثر خطأ نراه هو اختيار FortiGate حسب سرعة جدار الحماية المعلنة. فعند تفعيل تصفية المواقع ومنع الاختراق وفحص الاتصالات المشفرة تنخفض السرعة الفعلية كثيراً، فيصبح الموديل الذي يبدو كافياً على الورق سبباً في بطء الإنترنت. نحدد الموديل حسب سرعة الحماية الفعلية وعدد المستخدمين والفروع والنمو المتوقع لثلاث إلى خمس سنوات.",
         linesTitle: "حلول Fortinet التي نورّدها",
         lines: [
           {
-            title: "جدران حماية FortiGate",
-            text: "جدران حماية من الجيل التالي للمقرات الرئيسية والفروع ومراكز البيانات.",
+            title: "FortiGate 40F و60F",
+            text: "جدران حماية مكتبية للمكاتب الصغيرة والفروع، مع SD-WAN وVPN مدمجين. ويناسب 60F أغلب المكاتب الصغيرة والمتوسطة.",
           },
           {
-            title: "اشتراكات الحماية",
-            text: "تراخيص FortiGuard لتصفية المواقع ومنع الاختراق ومكافحة الفيروسات، مع متابعة مواعيد التجديد.",
+            title: "FortiGate 100F وما فوقه",
+            text: "جدران حماية للخزانة تناسب المقرات الرئيسية والمواقع الأكثر ضغطاً، بمنافذ وسرعة أعلى وإمكانية التركيب كزوج احتياطي. وتحل موديلات G الأحدث تدريجياً محل موديلات F.",
           },
           {
-            title: "الاتصال الآمن عن بُعد",
-            text: "VPN للموظفين الذين يعملون من المنزل أو من فروع أخرى.",
+            title: "تراخيص FortiGuard وتجديدها",
+            text: "باقات الحماية مثل Advanced Threat Protection وUnified Threat Protection وEnterprise Protection مع دعم FortiCare، لمدة سنة إلى خمس سنوات، وتجديدها قبل انتهائها.",
+          },
+          {
+            title: "SD-WAN وربط الفروع",
+            text: "ربط المقر الرئيسي بالفروع عبر VPN أو SD-WAN، واتصال آمن للموظفين عن بُعد عبر FortiClient.",
+          },
+          {
+            title: "FortiSwitch وFortiAP",
+            text: "سويتشات ونقاط وصول Wi-Fi تُدار من جهاز FortiGate نفسه، لرؤية الشبكة كاملة من مكان واحد.",
           },
           {
             title: "التركيب والدعم",
-            text: "الإعداد، والانتقال من جدار حماية قديم، والدعم المستمر.",
+            text: "الإعداد، ونقل القواعد من الجهاز القديم، وتحديث البرامج الثابتة، والدعم المستمر ضمن عقد صيانة.",
           },
         ],
         faq: [
           {
             q: "هل تورّدون جدران حماية Fortinet في السعودية؟",
-            a: "نعم. نورّد جدران FortiGate في جميع مناطق المملكة، توريداً فقط أو مع التركيب والإعداد والدعم.",
+            a: "نعم. نورّد جدران FortiGate في جميع مناطق المملكة، توريداً فقط أو مع التركيب والإعداد والدعم، لعملائنا في الدمام والرياض وجدة وغيرها.",
+          },
+          {
+            q: "أي موديل FortiGate نحتاج: 40F أم 60F أم 100F؟",
+            a: "يعتمد ذلك على سرعة الإنترنت مع تفعيل ميزات الحماية، وعدد المستخدمين، والفروع التي تربطها. وبشكل تقريبي: يناسب 40F الفرع الصغير، و60F أغلب المكاتب الصغيرة والمتوسطة، و100F المقر الرئيسي أو الموقع الأكثر ضغطاً. ونتحقق من الموديل مقابل أرقام الحماية المنشورة من Fortinet قبل عرض السعر.",
           },
           {
             q: "هل يحتاج FortiGate إلى اشتراك؟",
-            a: "يعمل الجهاز دون اشتراك، لكن خدمات الحماية مثل تصفية المواقع ومنع الاختراق ومكافحة الفيروسات تحتاج إلى ترخيص FortiGuard فعّال. نحدد الباقة مع الجهاز وننبهك قبل انتهائها.",
+            a: "يمرّر الجهاز الاتصال دون اشتراك، لكن تصفية المواقع ومنع الاختراق ومكافحة الفيروسات وبقية خدمات FortiGuard تحتاج إلى ترخيص فعّال، ويغطي FortiCare استبدال الجهاز ودعم الشركة المصنّعة. نحدد الباقة مع الجهاز وننبهك قبل انتهائها.",
+          },
+          {
+            q: "هل تجددون ترخيص FortiGate اشتريناه من شركة أخرى؟",
+            a: "نعم. نرسل عرض التجديد وننفذه، ونراجع هل الباقة ما زالت مناسبة، ونتولى الدعم إن رغبت.",
+          },
+          {
+            q: "هل يمكنكم استبدال جدار الحماية القديم بجهاز FortiGate؟",
+            a: "نعم. نراجع القواعد وشبكات VPN الحالية وننقلها، ونحذف غير المستخدم منها، وننفذ الانتقال في نافذة صيانة مخططة.",
           },
           {
             q: "Fortinet أم Sophos: أيهما نختار؟",
-            a: "كلاهما جدار حماية قوي من الجيل التالي. ويعتمد الاختيار عادة على المزايا المطلوبة والسرعة وخبرة فريقك والتكلفة الإجمالية طوال مدة الترخيص. ويمكننا تقديم عرض للاثنين للمقارنة.",
+            a: "كلاهما جدار حماية قوي من الجيل التالي. يناسب FortiGate غالباً الشبكات متعددة الفروع وSD-WAN، بينما يناسب Sophos الفرق التي تريد جدار الحماية وحماية الأجهزة في لوحة واحدة. يمكننا تقديم عرض للاثنين، ودليلنا للمقارنة بين Fortinet وSophos يشرح الفروقات.",
           },
         ],
       },
