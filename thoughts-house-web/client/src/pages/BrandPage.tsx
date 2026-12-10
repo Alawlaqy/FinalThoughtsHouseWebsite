@@ -17,7 +17,8 @@ import {
 } from "@/content/brandPages";
 import { BRANDS_COPY } from "@/content/brands";
 import { SERVICES } from "@/content/services";
-import { brandPagePath, brandsPath, servicePath } from "@/seo";
+import { articlePath, brandPagePath, brandsPath, servicePath } from "@/seo";
+import { getArticle } from "@/content/articles";
 import {
   CheckCircle2,
   ChevronLeft,
@@ -232,6 +233,25 @@ export default function BrandPage({ slug }: { slug: BrandSlug }) {
                 </a>
               ))}
             </div>
+            {brand.articles && brand.articles.length > 0 && (
+              <>
+                <h2 className="text-xl font-bold text-[#1E293B] mb-4 text-center">
+                  {lang === "ar" ? "أدلة ذات صلة" : "Related guides"}
+                </h2>
+                <ul className="space-y-3 mb-10">
+                  {brand.articles.map(a => (
+                    <li key={a}>
+                      <a
+                        href={articlePath(a, lang)}
+                        className="block p-4 bg-[#F8FAFC] border border-gray-200 rounded-lg font-semibold text-[#2563EB] hover:border-[#2563EB] transition-colors"
+                      >
+                        {getArticle(a).content[lang].title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
             <h2 className="text-xl font-bold text-[#1E293B] mb-4 text-center">
               {lang === "ar" ? "علامات أخرى نورّدها" : "Other brands we supply"}
             </h2>

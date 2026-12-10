@@ -5,6 +5,7 @@
  */
 import type { Language } from "@/seo";
 import type { ServiceSlug } from "./services";
+import type { ArticleSlug } from "./articles";
 
 export type BrandSlug =
   | "dell"
@@ -38,6 +39,8 @@ export interface BrandPage {
   /** Name as used in the partner logo list */
   name: string;
   services: ServiceSlug[];
+  /** Related guides shown on the brand page */
+  articles?: ArticleSlug[];
   content: Record<Language, BrandPageCopy>;
 }
 
@@ -429,22 +432,36 @@ export const BRAND_PAGES: BrandPage[] = [
   {
     slug: "sophos",
     name: "Sophos",
-    services: ["cybersecurity", "firewall-installation"],
+    services: ["firewall-installation", "cybersecurity", "it-support-amc"],
+    articles: [
+      "fortinet-vs-sophos-firewall",
+      "how-to-choose-a-firewall",
+      "edr-vs-xdr-vs-mdr",
+    ],
     content: {
       en: {
-        metaTitle: "Sophos Firewall & Endpoint Supplier in Saudi Arabia",
+        metaTitle:
+          "Sophos in Saudi Arabia: Licensing, Renewals, Firewalls & Support",
         metaDescription:
-          "Sophos XGS firewalls, Intercept X endpoint protection and Sophos MDR in Saudi Arabia: supply, installation, configuration, licensing and support.",
-        h1: "Sophos Firewall & Endpoint Protection Supplier in Saudi Arabia",
+          "Sophos licensing, license renewal, XGS firewalls, Intercept X endpoint protection, MDR and support for businesses in Riyadh, Jeddah, Dammam and across Saudi Arabia.",
+        h1: "Sophos Solutions in Saudi Arabia: Licensing, Firewalls and Endpoint Protection",
         summary:
-          "Thoughts House supplies, installs and configures Sophos XGS firewalls, Sophos Intercept X endpoint protection and Sophos MDR for organizations across Saudi Arabia, including licensing, renewals and ongoing support.",
+          "Thoughts House is a Sophos solution provider in Saudi Arabia. We supply Sophos licenses and renewals, install and configure Sophos XGS firewalls, deploy Sophos Intercept X endpoint protection and Sophos MDR, and support them for businesses in Riyadh, Jeddah, Dammam and across the Kingdom.",
         intro:
-          "Sophos firewalls and endpoint protection work best together. We deploy them as one system, tune the policies for your environment and keep licenses renewed.",
+          "Most Sophos problems we see are not product problems: an expired subscription nobody noticed, a firewall still running its default policy, or endpoint agents that stopped reporting months ago. We size the licenses correctly, deploy the firewall and endpoints as one system in Sophos Central, and track renewals so protection does not lapse.",
         linesTitle: EN_LINES_TITLE("Sophos"),
         lines: [
           {
+            title: "Sophos licensing",
+            text: "Firewall subscriptions (Standard and Xstream Protection) and endpoint licenses sized per user, device or server, for one to three years.",
+          },
+          {
+            title: "Sophos license renewal",
+            text: "We track expiry dates, quote renewals ahead of time and help you right-size the bundle so you pay only for what you use.",
+          },
+          {
             title: "Sophos XGS firewalls",
-            text: "Next-generation firewalls with intrusion prevention, web filtering, VPN and SD-WAN.",
+            text: "Next-generation firewalls with intrusion prevention, web filtering, TLS inspection, VPN and SD-WAN, sized for your bandwidth and users.",
           },
           {
             title: "Sophos Intercept X",
@@ -455,43 +472,60 @@ export const BRAND_PAGES: BrandPage[] = [
             text: "Managed detection and response, with threat hunting and response by Sophos analysts.",
           },
           {
-            title: "Sophos Central",
-            text: "One cloud console to manage firewalls, endpoints and policies.",
-          },
-          {
-            title: "Licensing and renewals",
-            text: "Subscriptions sized for your users and devices, with renewal tracking.",
+            title: "Sophos support and health checks",
+            text: "Remote and on-site support, policy reviews, firmware updates and a Sophos Central health check for existing deployments.",
           },
         ],
         faq: [
           {
             q: "Who provides Sophos solutions in Saudi Arabia?",
-            a: "Sophos products are sold through partners in Saudi Arabia. Thoughts House supplies Sophos firewalls and endpoint protection, including Sophos EDR supplied to a financial institution.",
+            a: "Sophos sells through partners in Saudi Arabia. Thoughts House supplies, installs and supports Sophos firewalls and endpoint protection for businesses across the Kingdom, including Sophos EDR supplied to a financial institution.",
           },
           {
-            q: "Do you supply Sophos licenses in Saudi Arabia?",
-            a: "Yes. We supply Sophos firewall and endpoint subscriptions and track renewals so protection does not lapse.",
+            q: "How is Sophos licensed?",
+            a: "Sophos firewalls need a subscription for protection features such as intrusion prevention, web filtering and sandboxing, usually bought as a Standard or Xstream Protection bundle for one to three years. Intercept X and MDR are licensed per user or per server. We size the licenses on your real number of users, devices and servers.",
+          },
+          {
+            q: "What happens if our Sophos license expires?",
+            a: "The protection features covered by the subscription stop updating or switch off, so the firewall or endpoint keeps running but no longer protects you properly. Renewing before the expiry date avoids that gap, which is why we track renewal dates for our customers.",
+          },
+          {
+            q: "Can you renew a Sophos license that another company sold us?",
+            a: "Yes. We can quote and process the renewal, review whether the current bundle still fits, and take over support if you want us to.",
+          },
+          {
+            q: "Do you support Sophos customers in Riyadh and Jeddah?",
+            a: "Yes. We are based in Dammam and support customers across Saudi Arabia, remotely through Sophos Central and on site when needed.",
           },
           {
             q: "Can you install and configure a Sophos firewall?",
-            a: "Yes. We size, install and configure Sophos XGS firewalls, including policies, VPN and integration with Intercept X.",
+            a: "Yes. We size, install and configure Sophos XGS firewalls, including security policies, VPN, high availability, migration from your old firewall and integration with Intercept X.",
           },
         ],
       },
       ar: {
-        metaTitle: "توريد جدران حماية Sophos وحماية الأجهزة في السعودية",
+        metaTitle:
+          "Sophos في السعودية: التراخيص والتجديد وجدران الحماية والدعم",
         metaDescription:
-          "توريد وتركيب وإعداد جدران حماية Sophos XGS وحماية الأجهزة Sophos Intercept X وخدمة Sophos MDR في السعودية، مع التراخيص والدعم.",
-        h1: "توريد جدران حماية Sophos وحماية الأجهزة في السعودية",
+          "تراخيص Sophos وتجديدها، وجدران حماية Sophos XGS، وحماية الأجهزة Intercept X، وخدمة MDR والدعم للشركات في الرياض وجدة والدمام وجميع مناطق المملكة.",
+        h1: "حلول Sophos في السعودية: التراخيص وجدران الحماية وحماية الأجهزة",
         summary:
-          "يورّد بيت الأفكار جدران حماية Sophos XGS وحماية الأجهزة Sophos Intercept X وخدمة Sophos MDR ويركّبها ويُعدّها للمنشآت في جميع مناطق المملكة، بما يشمل التراخيص والتجديد والدعم المستمر.",
+          "بيت الأفكار مزوّد لحلول Sophos في المملكة. نورّد تراخيص Sophos وتجديدها، ونركّب جدران حماية Sophos XGS ونُعدّها، وننفذ حماية الأجهزة Sophos Intercept X وخدمة Sophos MDR وندعمها للشركات في الرياض وجدة والدمام وجميع مناطق المملكة.",
         intro:
-          "تعمل جدران حماية Sophos وحماية الأجهزة بأفضل شكل معاً. ننفذها كنظام واحد، ونضبط السياسات حسب بيئتك، ونتابع تجديد التراخيص.",
+          "أغلب مشكلات Sophos التي نراها ليست في المنتج نفسه، بل في اشتراك انتهى دون أن ينتبه أحد، أو جدار حماية ما زال يعمل بالسياسة الافتراضية، أو أجهزة توقفت عن الإبلاغ منذ أشهر. نحدد التراخيص بدقة، وننفذ جدار الحماية وحماية الأجهزة كنظام واحد في Sophos Central، ونتابع مواعيد التجديد حتى لا تتوقف الحماية.",
         linesTitle: AR_LINES_TITLE("Sophos"),
         lines: [
           {
+            title: "تراخيص Sophos",
+            text: "اشتراكات جدران الحماية (Standard وXstream Protection) وتراخيص حماية الأجهزة حسب المستخدم أو الجهاز أو الخادم، لمدة سنة إلى ثلاث سنوات.",
+          },
+          {
+            title: "تجديد تراخيص Sophos",
+            text: "نتابع تواريخ الانتهاء، ونرسل عرض التجديد مبكراً، ونساعدك على اختيار الباقة المناسبة حتى لا تدفع إلا لما تستخدمه.",
+          },
+          {
             title: "جدران حماية Sophos XGS",
-            text: "جدران حماية من الجيل التالي مع منع الاختراق وتصفية الويب وVPN وSD-WAN.",
+            text: "جدران حماية من الجيل التالي مع منع الاختراق وتصفية الويب وفحص الاتصالات المشفرة وVPN وSD-WAN، بسعة تناسب سرعة الإنترنت وعدد المستخدمين.",
           },
           {
             title: "Sophos Intercept X",
@@ -502,26 +536,34 @@ export const BRAND_PAGES: BrandPage[] = [
             text: "خدمة الكشف والاستجابة المُدارة مع تتبع التهديدات والاستجابة من محللي Sophos.",
           },
           {
-            title: "Sophos Central",
-            text: "لوحة سحابية واحدة لإدارة جدران الحماية والأجهزة والسياسات.",
-          },
-          {
-            title: "التراخيص والتجديد",
-            text: "اشتراكات تناسب عدد المستخدمين والأجهزة مع متابعة التجديد.",
+            title: "دعم Sophos وفحص الإعدادات",
+            text: "دعم عن بُعد وفي الموقع، ومراجعة السياسات، وتحديث البرامج الثابتة، وفحص شامل لإعدادات Sophos Central في الأنظمة القائمة.",
           },
         ],
         faq: [
           {
             q: "من يوفر حلول Sophos في السعودية؟",
-            a: "تُباع منتجات Sophos عبر الشركاء في المملكة. يورّد بيت الأفكار جدران حماية Sophos وحلول حماية الأجهزة، ومن ذلك توريد Sophos EDR لمؤسسة مالية.",
+            a: "تُباع منتجات Sophos عبر الشركاء في المملكة. يورّد بيت الأفكار جدران حماية Sophos وحلول حماية الأجهزة ويركّبها ويدعمها للشركات في جميع مناطق المملكة، ومن ذلك توريد Sophos EDR لمؤسسة مالية.",
           },
           {
-            q: "هل تورّدون تراخيص Sophos في السعودية؟",
-            a: "نعم. نورّد اشتراكات جدران حماية Sophos وحماية الأجهزة ونتابع تجديدها حتى لا تتوقف الحماية.",
+            q: "كيف تُرخَّص منتجات Sophos؟",
+            a: "تحتاج جدران حماية Sophos إلى اشتراك لتفعيل ميزات الحماية مثل منع الاختراق وتصفية الويب والفحص في بيئة معزولة، ويُشترى عادةً كباقة Standard أو Xstream Protection لمدة سنة إلى ثلاث سنوات. أما Intercept X وMDR فتُرخَّص حسب المستخدم أو الخادم. نحدد التراخيص بناءً على العدد الفعلي للمستخدمين والأجهزة والخوادم.",
+          },
+          {
+            q: "ماذا يحدث إذا انتهى ترخيص Sophos؟",
+            a: "تتوقف ميزات الحماية المشمولة بالاشتراك عن التحديث أو تتعطل، فيبقى الجهاز يعمل لكنه لا يحميك كما يجب. التجديد قبل تاريخ الانتهاء يمنع هذه الفجوة، ولهذا نتابع مواعيد التجديد لعملائنا.",
+          },
+          {
+            q: "هل تجددون ترخيص Sophos اشتريناه من شركة أخرى؟",
+            a: "نعم. نرسل عرض التجديد وننفذه، ونراجع هل الباقة الحالية ما زالت مناسبة، ونتولى الدعم إن رغبت.",
+          },
+          {
+            q: "هل تدعمون عملاء Sophos في الرياض وجدة؟",
+            a: "نعم. مقرنا في الدمام وندعم العملاء في جميع مناطق المملكة، عن بُعد عبر Sophos Central وفي الموقع عند الحاجة.",
           },
           {
             q: "هل تركّبون جدار حماية Sophos وتُعدّونه؟",
-            a: "نعم. نحدد سعة جدران Sophos XGS ونركّبها ونُعدّ السياسات وVPN والتكامل مع Intercept X.",
+            a: "نعم. نحدد سعة جدران Sophos XGS ونركّبها ونُعدّ السياسات الأمنية وVPN والجاهزية العالية، وننقل القواعد من الجهاز القديم، ونربطها مع Intercept X.",
           },
         ],
       },
