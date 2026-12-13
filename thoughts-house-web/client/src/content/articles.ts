@@ -34,7 +34,8 @@ export type ArticleSlug =
   | "fortinet-vs-sophos-firewall"
   | "protect-business-email-phishing-bec"
   | "business-cctv-saudi-arabia"
-  | "wifi-6-vs-6e-vs-7-business";
+  | "wifi-6-vs-6e-vs-7-business"
+  | "windows-server-2016-end-of-support";
 
 interface LocalizedArticle {
   title: string;
@@ -54,6 +55,28 @@ export interface Article {
 }
 
 export const ARTICLES: Article[] = [
+  {
+    slug: "windows-server-2016-end-of-support",
+    linkDammam: true,
+    published: "2026-12-13",
+    image: "/images/it-supply-1280.webp",
+    service: "it-supply",
+    content: {
+      en: {
+        title:
+          "Windows Server 2016 End of Support: What Your Business Should Do Before January 2027",
+        metaTitle: "Windows Server 2016 End of Support | Thoughts House",
+        description:
+          "Windows Server 2016 support ends on 12 January 2027. The risks, paid ESU, upgrading to Windows Server 2025 or moving to Azure, licensing and a migration plan.",
+      },
+      ar: {
+        title: "انتهاء دعم Windows Server 2016: ماذا تفعل منشأتك قبل يناير 2027؟",
+        metaTitle: "انتهاء دعم Windows Server 2016 | بيت الأفكار",
+        description:
+          "ينتهي دعم Windows Server 2016 في 12 يناير 2027: المخاطر، والتحديثات الأمنية الممتدة، والترقية إلى Windows Server 2025 أو Azure، والتراخيص وخطة التنفيذ.",
+      },
+    },
+  },
   {
     slug: "wifi-6-vs-6e-vs-7-business",
     linkDammam: true,

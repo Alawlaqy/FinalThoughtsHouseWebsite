@@ -5135,4 +5135,308 @@ export const ARTICLE_BODIES: Record<
       ],
     },
   },
+  "windows-server-2016-end-of-support": {
+    en: {
+      summary: [
+        "Extended support for Windows Server 2016 ends on 12 January 2027. Servers keep running after that date, but Microsoft stops releasing security updates, fixes and technical support for them.",
+        "You have four options: an in-place upgrade to Windows Server 2025, a migration to new hardware, a move to Azure or Microsoft 365, or paid Extended Security Updates (ESU) for up to three years as a temporary bridge.",
+        "For most small and medium businesses, the practical plan is to list every 2016 server, move domain controllers, file servers and applications to Windows Server 2025, and buy ESU only for the systems that cannot move in time.",
+      ],
+      faq: [
+        {
+          q: "Will our Windows Server 2016 servers stop working on 12 January 2027?",
+          a: "No. They will keep running and serving users. What stops is Microsoft support: no more monthly security updates, bug fixes or technical support. Each new vulnerability discovered after that date stays open on your servers unless you buy Extended Security Updates or move to a supported version.",
+        },
+        {
+          q: "Can we buy Extended Security Updates for Windows Server 2016?",
+          a: "Yes. Microsoft offers paid ESU for Windows Server 2016 Standard and Datacenter for up to three years, until 8 January 2030. They are bought one year at a time, through Azure Arc or through volume licensing with active Software Assurance or subscription licenses, including CSP, and are priced per core. They cover only Critical and Important security updates, and unlike Windows Server 2012, they are not free for 2016 servers running in Azure.",
+        },
+        {
+          q: "Can we upgrade directly from Windows Server 2016 to Windows Server 2025?",
+          a: "Yes. Microsoft supports an in-place upgrade to Windows Server 2025 from Windows Server 2012 R2 and later, including 2016, provided the hardware meets the Windows Server 2025 requirements. Take a full, tested backup first, and check that your applications are supported on the new version. On old hardware, a clean installation on a new server is usually the safer route.",
+        },
+        {
+          q: "Do we need new CALs for Windows Server 2025?",
+          a: "Usually, yes. A Windows Server CAL allows access to servers running the same or an earlier version, so users or devices accessing a Windows Server 2025 server need Windows Server 2025 CALs, plus Remote Desktop Services CALs if they use remote desktop sessions. Check what your existing agreements already include before you buy.",
+        },
+        {
+          q: "Should we move to the cloud instead of buying a new server?",
+          a: "For some workloads, yes. Email and file sharing often fit better in Microsoft 365, and some application servers can run in Azure. Workloads that need local speed, such as an ERP with heavy local use, CCTV recording or local line-of-business software, often still justify an on-premises server. Decide workload by workload rather than all at once.",
+        },
+      ],
+      blocks: [
+        {
+          p: "Many businesses in Saudi Arabia still run Windows Server 2016 as their domain controller, file server, ERP or accounting server, or Hyper-V host. It has been reliable, so it is easy to leave alone. But Microsoft's support for it ends on 12 January 2027, and an operating system that no longer receives security updates becomes a growing risk each month. This guide explains what changes, what your options are, and how to plan the move without disrupting the business.",
+        },
+        { h2: "What ends on 12 January 2027" },
+        {
+          p: "Windows Server 2016 was released in October 2016. Mainstream support ended in January 2022, and since then it has received security updates only under extended support. That extended support ends on 12 January 2027. After that date Microsoft stops releasing security updates, non-security fixes and technical support for Windows Server 2016, unless you are enrolled in the paid Extended Security Updates (ESU) program.",
+        },
+        {
+          p: "Servers will not shut down or lock users out. Everything keeps running, which is exactly why the deadline is easy to miss. The difference is that each vulnerability found after that date stays open. Check related products at the same time: SQL Server 2016 reached end of support on 14 July 2026, and Exchange Server 2016 ended on 14 October 2025. A server bought around 2016 or 2017 is also likely to be out of warranty.",
+        },
+        { h2: "Why it matters for your business" },
+        {
+          ul: [
+            "Security: attackers look for systems that no longer receive patches. A domain controller or file server without updates puts the whole network at risk, including ransomware that spreads from one server to the rest.",
+            "Compliance: the NCA Essential Cybersecurity Controls include patch and vulnerability management, and the Personal Data Protection Law (PDPL) expects appropriate security measures for personal data. An unsupported server holding customer or employee data is hard to justify in an audit or a customer security questionnaire.",
+            "Application support: ERP, accounting and other software vendors gradually stop supporting their products on old operating systems, and new versions of their software may not install on Windows Server 2016.",
+            "Hardware: many 2016 servers are now seven to ten years old, with ageing disks and power supplies and no warranty. Replacing the operating system is often the right moment to replace the hardware as well.",
+          ],
+        },
+        { h2: "Step 1: find every Windows Server 2016 system" },
+        {
+          p: "Before choosing an option, make a complete list. Small businesses are often surprised by how many 2016 systems they have once virtual machines are counted. For each server, record:",
+        },
+        {
+          ul: [
+            "Whether it is physical or a virtual machine, and on which host.",
+            "Its roles: domain controller, DNS and DHCP, file and print, Remote Desktop, Hyper-V host, backup server, or application server.",
+            "The applications and databases it runs, including any SQL Server 2016 instances, and whether each vendor supports Windows Server 2025.",
+            "The hardware model, age, warranty status and whether it meets Windows Server 2025 requirements.",
+            "Who uses it, and when a short outage would be acceptable.",
+          ],
+        },
+        { h2: "Step 2: choose an option for each server" },
+        {
+          ul: [
+            "In-place upgrade to Windows Server 2025: Microsoft supports a direct upgrade from Windows Server 2012 R2 and later, and the edition stays the same (Standard to Standard, Datacenter to Datacenter). It suits newer hardware and simple servers. The processor must support SSE4.2 and the POPCNT instruction, and a TPM 2.0 chip is needed for features such as BitLocker. Back up first, and disable NIC Teaming before the upgrade.",
+            "Migration to a new server: install Windows Server 2025 cleanly on new hardware or a new virtual machine, then move roles, shares and applications. This is usually the cleaner choice for old hardware and for servers that have accumulated years of changes. For domain controllers, add new Windows Server 2025 domain controllers, move the roles across, then retire the old ones. Windows Server 2025 domain controllers require at least the Windows Server 2016 domain and forest functional level.",
+            "Move to Azure or Microsoft 365: file shares can move to SharePoint and OneDrive, and some application servers can run as Azure virtual machines. Check where the data will be hosted against your regulatory and contractual requirements before you move it.",
+            "Extended Security Updates as a bridge: ESU give up to three more years of Critical and Important security updates, until 8 January 2030, bought one year at a time. They add no new features and only limited support, they are priced per core, and through volume licensing each year costs the full license price. Use ESU only for systems that genuinely cannot move in time, such as an application waiting for its vendor's new release.",
+          ],
+        },
+        { h2: "Which version should you move to?" },
+        {
+          p: "For new installations, Windows Server 2025 gives the longest runway: mainstream support until November 2029 and extended support until November 2034. Windows Server 2022 is still supported, but its mainstream support already ended in October 2026, and its extended support ends in October 2031. Unless an application vendor requires an older version, choose Windows Server 2025 and confirm compatibility with each vendor before you start.",
+        },
+        { h2: "Licensing: what to budget" },
+        {
+          ul: [
+            "Windows Server 2025 Standard and Datacenter are licensed per physical core, with a minimum of 8 core licenses per processor and 16 per server.",
+            "Standard covers two virtual machines (or operating system environments) per fully licensed server. Datacenter covers unlimited virtual machines on that server, which is often cheaper on a busy Hyper-V host.",
+            "Each user or device accessing the server needs a Windows Server CAL of the same or a later version, plus Remote Desktop Services CALs where remote desktop sessions are used.",
+            "Microsoft also offers pay-as-you-go Windows Server licensing through Azure Arc for servers you need for a limited time.",
+            "SQL Server, backup software and line-of-business applications have their own licensing and may also need upgrades.",
+          ],
+        },
+        {
+          p: "Our guide to Microsoft licensing types (OEM, volume and CSP) explains how these licenses are bought, and our server sizing guide covers choosing the hardware.",
+        },
+        { h2: "A practical migration plan" },
+        {
+          ul: [
+            "Make sure you have a recent, tested backup of every server before you change anything, and keep a copy offline or immutable.",
+            "Order hardware and licenses early, because delivery times can be longer than the time left before the deadline.",
+            "Test each application on Windows Server 2025 in a test virtual machine or with the vendor before moving production.",
+            "Move in a sensible order: infrastructure first (domain controllers, DNS and DHCP), then file and print, then application servers, agreeing each change window with users.",
+            "Buy ESU for any server that cannot move by 12 January 2027, so it is not left without security updates.",
+            "Retire old servers properly: remove them from the domain, update documentation and monitoring, and wipe the disks securely before disposal.",
+          ],
+        },
+        { h2: "Common mistakes to avoid" },
+        {
+          ul: [
+            "Forgetting hidden systems such as an old backup, print or license server running Windows Server 2016 in a corner of the Hyper-V host.",
+            "Upgrading in place on old hardware, then facing a failed disk on a server that is now running a new operating system.",
+            "Missing the CALs, which only appear as a problem during a licensing review.",
+            "Leaving a 2016 domain controller in place after the migration, which keeps the domain functional level and the risk where they were.",
+          ],
+        },
+        { h2: "How Thoughts House can help" },
+        {
+          p: "Thoughts House helps businesses across Saudi Arabia move off Windows Server 2016: an inventory of your servers and applications, the choice between upgrade, migration, cloud and ESU for each one, supply of servers and Microsoft licenses including Windows Server 2025 and CALs, and the migration itself, scheduled around your working hours. We are based in Dammam, Saudi Arabia, and work on-site or remotely by appointment. Contact sales@thoughtshouse.com or +966 54 102 2995 to plan your migration.",
+        },
+      ],
+      sources: [
+        {
+          label: "Microsoft Learn — Windows Server 2016 lifecycle",
+          url: "https://learn.microsoft.com/lifecycle/products/windows-server-2016",
+        },
+        {
+          label: "Microsoft — Planning ahead for Windows Server 2016 end of support",
+          url: "https://www.microsoft.com/en-us/windows-server/blog/2026/02/25/planning-ahead-for-windows-server-2016-end-of-support/",
+        },
+        {
+          label: "Microsoft Learn — Extended Security Updates FAQ",
+          url: "https://learn.microsoft.com/en-us/lifecycle/faq/extended-security-updates",
+        },
+        {
+          label: "Microsoft Learn — Windows Server upgrade overview",
+          url: "https://learn.microsoft.com/windows-server/get-started/upgrade-overview",
+        },
+        {
+          label: "Microsoft Learn — Windows Server hardware requirements",
+          url: "https://learn.microsoft.com/en-us/windows-server/get-started/hardware-requirements",
+        },
+        {
+          label: "Microsoft Learn — Active Directory functional levels",
+          url: "https://learn.microsoft.com/windows-server/identity/ad-ds/active-directory-functional-levels",
+        },
+        {
+          label: "Microsoft Learn — Windows Server 2025 lifecycle",
+          url: "https://learn.microsoft.com/lifecycle/products/windows-server-2025",
+        },
+        {
+          label: "Microsoft Licensing — Windows Server 2025 licensing guidance",
+          url: "https://www.microsoft.com/licensing/guidance/Windows-Server-2025",
+        },
+        {
+          label: "Microsoft — SQL Server 2016 end of support is here",
+          url: "https://www.microsoft.com/en-us/sql-server/blog/2026/07/14/sql-server-2016-end-of-support-is-here-plan-your-next-steps/",
+        },
+      ],
+    },
+    ar: {
+      summary: [
+        "ينتهي الدعم الممتد لنظام Windows Server 2016 في 12 يناير 2027. تستمر الخوادم في العمل بعد هذا التاريخ، لكن Microsoft تتوقف عن إصدار التحديثات الأمنية والإصلاحات والدعم الفني لها.",
+        "أمامك أربعة خيارات: الترقية المباشرة إلى Windows Server 2025، أو الانتقال إلى خادم جديد، أو النقل إلى Azure أو Microsoft 365، أو شراء التحديثات الأمنية الممتدة (ESU) المدفوعة لمدة تصل إلى ثلاث سنوات كحل مؤقت.",
+        "الخطة العملية لمعظم المنشآت الصغيرة والمتوسطة: حصر كل خوادم 2016، ونقل وحدات التحكم بالنطاق وخوادم الملفات والتطبيقات إلى Windows Server 2025، وشراء ESU فقط للأنظمة التي يتعذر نقلها في الوقت المحدد.",
+      ],
+      faq: [
+        {
+          q: "هل ستتوقف خوادم Windows Server 2016 عن العمل في 12 يناير 2027؟",
+          a: "لا. ستستمر في العمل وخدمة المستخدمين. الذي يتوقف هو دعم Microsoft: لا تحديثات أمنية شهرية ولا إصلاحات ولا دعم فني. وكل ثغرة تُكتشف بعد هذا التاريخ تبقى مفتوحة في خوادمك ما لم تشترِ التحديثات الأمنية الممتدة أو تنتقل إلى إصدار مدعوم.",
+        },
+        {
+          q: "هل يمكن شراء التحديثات الأمنية الممتدة (ESU) لنظام Windows Server 2016؟",
+          a: "نعم. توفر Microsoft تحديثات أمنية ممتدة مدفوعة لإصداري Standard وDatacenter لمدة تصل إلى ثلاث سنوات، حتى 8 يناير 2030. وتُشترى سنة بسنة، إما عبر Azure Arc أو عبر برامج الترخيص المؤسسي مع ضمان البرمجيات (Software Assurance) الساري أو تراخيص الاشتراك بما فيها تراخيص CSP، وتُسعَّر حسب عدد الأنوية. وهي تشمل التحديثات الأمنية الحرجة والمهمة فقط، وعلى خلاف Windows Server 2012 فهي ليست مجانية لخوادم 2016 العاملة في Azure.",
+        },
+        {
+          q: "هل يمكن الترقية مباشرة من Windows Server 2016 إلى Windows Server 2025؟",
+          a: "نعم. تدعم Microsoft الترقية المباشرة (In-place) إلى Windows Server 2025 من الإصدار 2012 R2 وما بعده، ومنها 2016، بشرط أن تستوفي الأجهزة متطلبات الإصدار الجديد. خذ نسخة احتياطية كاملة ومختبرة أولاً، وتأكد أن تطبيقاتك مدعومة على الإصدار الجديد. أما على الأجهزة القديمة فالتثبيت النظيف على خادم جديد هو الطريق الأسلم عادةً.",
+        },
+        {
+          q: "هل نحتاج إلى تراخيص وصول (CAL) جديدة لـ Windows Server 2025؟",
+          a: "غالباً نعم. فترخيص الوصول يسمح بالوصول إلى الخوادم التي تعمل بالإصدار نفسه أو إصدار أقدم، لذا يحتاج المستخدمون أو الأجهزة التي تصل إلى خادم Windows Server 2025 إلى تراخيص وصول من إصدار 2025، إضافة إلى تراخيص خدمات سطح المكتب البعيد (RDS CAL) إن كانوا يستخدمون جلسات سطح المكتب البعيد. راجع ما تتضمنه اتفاقياتك الحالية قبل الشراء.",
+        },
+        {
+          q: "هل ننتقل إلى السحابة بدلاً من شراء خادم جديد؟",
+          a: "لبعض الأحمال نعم. فالبريد ومشاركة الملفات تناسبها Microsoft 365 في الغالب، ويمكن تشغيل بعض خوادم التطبيقات في Azure. أما الأحمال التي تحتاج سرعة محلية، مثل نظام ERP كثيف الاستخدام داخل المكتب أو تسجيل كاميرات المراقبة أو برامج تشغيلية محلية، فكثيراً ما تبرر بقاء خادم داخلي. قرر لكل حمل على حدة بدلاً من نقل كل شيء دفعة واحدة.",
+        },
+      ],
+      blocks: [
+        {
+          p: "ما زالت منشآت كثيرة في المملكة تعتمد على Windows Server 2016 في وحدة التحكم بالنطاق، أو خادم الملفات، أو خادم نظام ERP والمحاسبة، أو مضيف Hyper-V. وقد أدى عمله بثبات، فمن السهل تركه على حاله. لكن دعم Microsoft له ينتهي في 12 يناير 2027، ونظام التشغيل الذي لا يتلقى تحديثات أمنية تزداد مخاطره شهراً بعد شهر. يشرح هذا الدليل ما الذي يتغير، وما الخيارات المتاحة، وكيف تخطط للانتقال دون تعطيل العمل.",
+        },
+        { h2: "ما الذي ينتهي في 12 يناير 2027؟" },
+        {
+          p: "صدر Windows Server 2016 في أكتوبر 2016، وانتهى دعمه الأساسي في يناير 2022، ومنذ ذلك الحين يتلقى التحديثات الأمنية فقط ضمن الدعم الممتد. وهذا الدعم الممتد ينتهي في 12 يناير 2027. بعد هذا التاريخ تتوقف Microsoft عن إصدار التحديثات الأمنية والإصلاحات غير الأمنية والدعم الفني لهذا الإصدار، إلا لمن يشترك في برنامج التحديثات الأمنية الممتدة (ESU) المدفوع.",
+        },
+        {
+          p: "لن تتوقف الخوادم ولن تمنع المستخدمين من الدخول، بل يستمر كل شيء في العمل، ولهذا بالتحديد يسهل أن يفوت الموعد دون انتباه. الفرق أن كل ثغرة تُكتشف بعد هذا التاريخ تبقى مفتوحة. وراجع المنتجات المرتبطة في الوقت نفسه: فقد انتهى دعم SQL Server 2016 في 14 يوليو 2026، وانتهى دعم Exchange Server 2016 في 14 أكتوبر 2025. كما أن الخادم الذي اشتُري في 2016 أو 2017 غالباً ما يكون ضمانه قد انتهى.",
+        },
+        { h2: "لماذا يهم ذلك منشأتك؟" },
+        {
+          ul: [
+            "الأمن: يبحث المهاجمون عن الأنظمة التي لم تعد تتلقى تحديثات. ووحدة تحكم بالنطاق أو خادم ملفات بلا تحديثات يعرّض الشبكة كلها للخطر، ومن ذلك برامج الفدية التي تنتقل من خادم إلى بقية الخوادم.",
+            "الامتثال: تتضمن الضوابط الأساسية للأمن السيبراني الصادرة عن الهيئة الوطنية للأمن السيبراني إدارة التحديثات والثغرات، ويتطلب نظام حماية البيانات الشخصية اتخاذ تدابير أمنية مناسبة لحماية البيانات. ويصعب تبرير خادم غير مدعوم يحفظ بيانات العملاء أو الموظفين أمام المدقق أو في استبيان أمني من أحد العملاء.",
+            "دعم التطبيقات: يتوقف موردو أنظمة ERP والمحاسبة وغيرها تدريجياً عن دعم منتجاتهم على أنظمة التشغيل القديمة، وقد لا تُثبَّت الإصدارات الجديدة من برامجهم على Windows Server 2016 أصلاً.",
+            "الأجهزة: كثير من خوادم 2016 بلغ عمرها اليوم سبع إلى عشر سنوات، بأقراص ومزودات طاقة متقادمة ودون ضمان. وتغيير نظام التشغيل كثيراً ما يكون الوقت المناسب لتغيير الجهاز أيضاً.",
+          ],
+        },
+        { h2: "الخطوة الأولى: احصر كل أنظمة Windows Server 2016" },
+        {
+          p: "قبل اختيار الحل، أعدّ قائمة كاملة. فكثير من المنشآت الصغيرة تتفاجأ بعدد أنظمة 2016 لديها حين تُحسب الأجهزة الافتراضية. سجّل لكل خادم ما يلي:",
+        },
+        {
+          ul: [
+            "هل هو خادم فعلي أم جهاز افتراضي، وعلى أي مضيف يعمل.",
+            "أدواره: وحدة تحكم بالنطاق، أو DNS وDHCP، أو ملفات وطباعة، أو سطح مكتب بعيد، أو مضيف Hyper-V، أو خادم نسخ احتياطي، أو خادم تطبيقات.",
+            "التطبيقات وقواعد البيانات التي يشغّلها، ومنها أي نسخ من SQL Server 2016، وهل يدعم مورّد كل تطبيق Windows Server 2025.",
+            "طراز الجهاز وعمره وحالة الضمان، وهل يستوفي متطلبات Windows Server 2025.",
+            "من يستخدمه، ومتى يمكن قبول توقف قصير.",
+          ],
+        },
+        { h2: "الخطوة الثانية: اختر الحل المناسب لكل خادم" },
+        {
+          ul: [
+            "الترقية المباشرة إلى Windows Server 2025: تدعم Microsoft الترقية المباشرة من الإصدار 2012 R2 وما بعده، ويبقى الإصدار كما هو (Standard إلى Standard وDatacenter إلى Datacenter). وتناسب الأجهزة الأحدث والخوادم البسيطة. ويجب أن يدعم المعالج تعليمات SSE4.2 وPOPCNT، ويلزم وجود شريحة TPM 2.0 لبعض المزايا مثل BitLocker. خذ نسخة احتياطية أولاً، وعطّل NIC Teaming قبل الترقية.",
+            "الانتقال إلى خادم جديد: ثبّت Windows Server 2025 تثبيتاً نظيفاً على جهاز جديد أو جهاز افتراضي جديد، ثم انقل الأدوار والمجلدات المشتركة والتطبيقات. وهو في العادة الخيار الأنظف للأجهزة القديمة وللخوادم التي تراكمت عليها تعديلات سنوات. وبالنسبة لوحدات التحكم بالنطاق، أضف وحدات جديدة بنظام Windows Server 2025، وانقل إليها الأدوار، ثم أخرج القديمة من الخدمة. وتتطلب وحدات التحكم بنظام 2025 أن يكون المستوى الوظيفي للنطاق والغابة (Functional Level) هو Windows Server 2016 على الأقل.",
+            "النقل إلى Azure أو Microsoft 365: يمكن نقل المجلدات المشتركة إلى SharePoint وOneDrive، وتشغيل بعض خوادم التطبيقات أجهزةً افتراضية في Azure. تحقق من موقع استضافة البيانات ومدى توافقه مع متطلباتك التنظيمية والتعاقدية قبل نقلها.",
+            "التحديثات الأمنية الممتدة كحل مؤقت: تمنحك ESU حتى ثلاث سنوات إضافية من التحديثات الأمنية الحرجة والمهمة، حتى 8 يناير 2030، وتُشترى سنة بسنة. ولا تضيف مزايا جديدة ولا تشمل إلا دعماً محدوداً، وتُسعَّر حسب عدد الأنوية، وتعادل تكلفة كل سنة عبر الترخيص المؤسسي سعر الترخيص الكامل. استخدمها فقط للأنظمة التي يتعذر نقلها فعلاً في الوقت المحدد، مثل تطبيق ينتظر إصداراً جديداً من مورّده.",
+          ],
+        },
+        { h2: "إلى أي إصدار تنتقل؟" },
+        {
+          p: "للتثبيتات الجديدة، يمنحك Windows Server 2025 أطول مدة دعم: دعم أساسي حتى نوفمبر 2029 ودعم ممتد حتى نوفمبر 2034. أما Windows Server 2022 فما زال مدعوماً، لكن دعمه الأساسي انتهى في أكتوبر 2026 وينتهي دعمه الممتد في أكتوبر 2031. فما لم يشترط مورّد أحد التطبيقات إصداراً أقدم، اختر Windows Server 2025 وتأكد من التوافق مع كل مورّد قبل البدء.",
+        },
+        { h2: "التراخيص: ما الذي تضعه في الميزانية؟" },
+        {
+          ul: [
+            "يُرخَّص Windows Server 2025 بإصداريه Standard وDatacenter حسب الأنوية الفعلية، بحد أدنى 8 تراخيص أنوية لكل معالج و16 لكل خادم.",
+            "يغطي إصدار Standard جهازين افتراضيين (أو بيئتي تشغيل) لكل خادم مرخّص بالكامل، بينما يغطي Datacenter عدداً غير محدود من الأجهزة الافتراضية على ذلك الخادم، وهو غالباً الأوفر لمضيف Hyper-V المزدحم.",
+            "يحتاج كل مستخدم أو جهاز يصل إلى الخادم إلى ترخيص وصول (CAL) من الإصدار نفسه أو أحدث، إضافة إلى تراخيص خدمات سطح المكتب البعيد حيث تُستخدم جلساته.",
+            "توفر Microsoft أيضاً ترخيص Windows Server بالدفع حسب الاستخدام عبر Azure Arc للخوادم التي تحتاجها لفترة محدودة.",
+            "لـ SQL Server وبرامج النسخ الاحتياطي والتطبيقات التشغيلية تراخيصها الخاصة، وقد تحتاج هي أيضاً إلى ترقية.",
+          ],
+        },
+        {
+          p: "ويشرح دليلنا عن أنواع تراخيص Microsoft (OEM والترخيص المؤسسي وCSP) طرق شراء هذه التراخيص، ويتناول دليلنا لاختيار السيرفر تحديد مواصفات الجهاز المناسب.",
+        },
+        { h2: "خطة انتقال عملية" },
+        {
+          ul: [
+            "تأكد من وجود نسخة احتياطية حديثة ومختبرة لكل خادم قبل أي تغيير، واحتفظ بنسخة غير متصلة أو غير قابلة للتعديل.",
+            "اطلب الأجهزة والتراخيص مبكراً، فمدة التوريد قد تكون أطول من الوقت المتبقي على الموعد.",
+            "اختبر كل تطبيق على Windows Server 2025 في جهاز افتراضي تجريبي أو بالتنسيق مع المورّد قبل نقل بيئة العمل الفعلية.",
+            "انقل بترتيب منطقي: البنية الأساسية أولاً (وحدات التحكم بالنطاق وDNS وDHCP)، ثم الملفات والطباعة، ثم خوادم التطبيقات، مع الاتفاق على موعد كل تغيير مع المستخدمين.",
+            "اشترِ ESU لأي خادم لا يمكن نقله قبل 12 يناير 2027، حتى لا يبقى دون تحديثات أمنية.",
+            "أخرج الخوادم القديمة من الخدمة بطريقة صحيحة: أزلها من النطاق، وحدّث التوثيق وأنظمة المراقبة، وامسح الأقراص مسحاً آمناً قبل التخلص منها.",
+          ],
+        },
+        { h2: "أخطاء شائعة يجب تجنبها" },
+        {
+          ul: [
+            "نسيان الأنظمة المخفية، مثل خادم نسخ احتياطي أو طباعة أو تراخيص قديم يعمل بنظام 2016 في زاوية من مضيف Hyper-V.",
+            "الترقية المباشرة على جهاز قديم، ثم مواجهة عطل في القرص على خادم أصبح يعمل بنظام تشغيل جديد.",
+            "إغفال تراخيص الوصول، وهي مشكلة لا تظهر عادةً إلا عند مراجعة التراخيص.",
+            "إبقاء وحدة تحكم بالنطاق بنظام 2016 بعد الانتقال، فيبقى المستوى الوظيفي للنطاق والمخاطر على حالها.",
+          ],
+        },
+        { h2: "كيف يساعدك بيت الأفكار" },
+        {
+          p: "يساعد بيت الأفكار المنشآت في جميع مناطق المملكة على الانتقال من Windows Server 2016: حصر الخوادم والتطبيقات، والمفاضلة لكل خادم بين الترقية والانتقال والسحابة والتحديثات الممتدة، وتوريد الخوادم وتراخيص Microsoft ومنها Windows Server 2025 وتراخيص الوصول، وتنفيذ الانتقال في أوقات تناسب ساعات عملك. مقرنا في الدمام، ونعمل في الموقع أو عن بُعد بموعد مسبق. تواصل معنا عبر sales@thoughtshouse.com أو على الرقم ⁦+966 54 102 2995⁩ للتخطيط للانتقال.",
+        },
+      ],
+      sources: [
+        {
+          label: "Microsoft Learn — دورة حياة Windows Server 2016",
+          url: "https://learn.microsoft.com/lifecycle/products/windows-server-2016",
+        },
+        {
+          label: "Microsoft — الاستعداد لانتهاء دعم Windows Server 2016",
+          url: "https://www.microsoft.com/en-us/windows-server/blog/2026/02/25/planning-ahead-for-windows-server-2016-end-of-support/",
+        },
+        {
+          label: "Microsoft Learn — الأسئلة الشائعة عن التحديثات الأمنية الممتدة",
+          url: "https://learn.microsoft.com/en-us/lifecycle/faq/extended-security-updates",
+        },
+        {
+          label: "Microsoft Learn — نظرة عامة على ترقية Windows Server",
+          url: "https://learn.microsoft.com/windows-server/get-started/upgrade-overview",
+        },
+        {
+          label: "Microsoft Learn — متطلبات أجهزة Windows Server",
+          url: "https://learn.microsoft.com/en-us/windows-server/get-started/hardware-requirements",
+        },
+        {
+          label: "Microsoft Learn — المستويات الوظيفية في Active Directory",
+          url: "https://learn.microsoft.com/windows-server/identity/ad-ds/active-directory-functional-levels",
+        },
+        {
+          label: "Microsoft Learn — دورة حياة Windows Server 2025",
+          url: "https://learn.microsoft.com/lifecycle/products/windows-server-2025",
+        },
+        {
+          label: "Microsoft Licensing — إرشادات ترخيص Windows Server 2025",
+          url: "https://www.microsoft.com/licensing/guidance/Windows-Server-2025",
+        },
+        {
+          label: "Microsoft — انتهاء دعم SQL Server 2016",
+          url: "https://www.microsoft.com/en-us/sql-server/blog/2026/07/14/sql-server-2016-end-of-support-is-here-plan-your-next-steps/",
+        },
+      ],
+    },
+  },
 };
