@@ -7,6 +7,24 @@ import "./index.css";
 
 async function start() {
   const path = window.location.pathname;
+  if (location.hostname.endsWith(".vercel.app")) {
+    const previewNotice = () =>
+      alert(path.startsWith("/ar/")
+        ? "هذه نسخة معاينة. لم يُرسل أي طلب."
+        : "Preview only. No request was sent.");
+    document.addEventListener("submit", event => {
+      if (!(event.target as Element).closest("#contact")) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      previewNotice();
+    }, true);
+    document.addEventListener("click", event => {
+      if (!(event.target as Element).closest('a[href*="wa.me/"], a[href^="mailto:"], a[href^="tel:"]')) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      previewNotice();
+    }, true);
+  }
   trackContactClicks();
   loadAnalytics();
 

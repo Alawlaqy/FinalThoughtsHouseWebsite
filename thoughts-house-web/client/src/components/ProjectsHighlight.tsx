@@ -3,6 +3,7 @@
  * Short list of completed projects, linking to the Our Work page, About and coverage pages.
  */
 import { useLanguage } from "@/contexts/LanguageContext";
+import { articlePath } from "@/seo";
 import { PROJECTS, PROJECTS_COPY } from "@/content/projects";
 import type { ServiceSlug } from "@/content/services";
 import { aboutPath, coveragePath, projectsPath } from "@/seo";
@@ -16,7 +17,11 @@ export default function ProjectsHighlight({
   const { t, lang } = useLanguage();
   const c = PROJECTS_COPY[lang];
   const projects = service
-    ? PROJECTS.filter(p => p.service === service)
+    ? PROJECTS.filter(
+        p =>
+          p.service === service ||
+          (service === "cloud-backup" && p.brand === "qnap")
+      )
     : PROJECTS.slice(0, 3);
   if (projects.length === 0) return null;
 
@@ -29,7 +34,13 @@ export default function ProjectsHighlight({
         <p className="max-w-3xl text-[#64748B] leading-relaxed mb-8">
           {c.privacyNote}
         </p>
-        <div className="grid md:grid-cols-3 gap-6 mb-8">
+        <div
+          className={
+            projects.length === 1
+              ? "max-w-2xl mb-8"
+              : "grid md:grid-cols-3 gap-6 mb-8"
+          }
+        >
           {projects.slice(0, 3).map(p => {
             const project = p.content[lang];
             return (
@@ -43,6 +54,14 @@ export default function ProjectsHighlight({
                 <h3 className="text-lg font-bold text-[#1E293B]">
                   {project.title}
                 </h3>
+                {p.study && (
+                  <a
+                    className="mt-3 block text-blue-700 font-semibold text-sm hover:underline"
+                    href={articlePath(p.study, lang)}
+                  >
+                    {lang === "ar" ? "تفاصيل المشروع" : "Project details"}
+                  </a>
+                )}
               </article>
             );
           })}

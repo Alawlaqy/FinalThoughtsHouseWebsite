@@ -19,6 +19,208 @@ export const ARTICLE_BODIES: Record<
   ArticleSlug,
   Record<Language, ArticleBody>
 > = {
+
+  "qnap-600tb-cement": {
+    "en": {
+      "summary": [],
+      "faq": [],
+      "blocks": [
+        {
+          "h2": "Project scope"
+        },
+        {
+          "p": "We supplied QNAP network-attached storage (NAS) with SSDs totalling the equivalent of 600 TB."
+        },
+        {
+          "p": "The figure describes the total SSD capacity supplied. Available space depends on disk layout, redundancy and reserved capacity."
+        },
+        {
+          "h2": "Preparing a similar request"
+        },
+        {
+          "ul": [
+            "Ask for separate figures for raw and usable capacity.",
+            "List current data volume, annual growth and backup retention."
+          ]
+        }
+      ]
+    },
+    "ar": {
+      "summary": [],
+      "faq": [],
+      "blocks": [
+        {
+          "h2": "نطاق المشروع"
+        },
+        {
+          "p": "توريد أجهزة تخزين شبكي QNAP مع أقراص SSD بسعة إجمالية تعادل 600 تيرابايت."
+        },
+        {
+          "p": "يشير الرقم إلى مجموع سعات أقراص SSD الموردة. تتأثر المساحة المتاحة للملفات بتوزيع الأقراص والتكرار والمساحة المحجوزة."
+        },
+        {
+          "h2": "كيف تجهّز طلبًا مماثلًا؟"
+        },
+        {
+          "ul": [
+            "اطلب توضيح السعة الإجمالية والسعة المتاحة للملفات كلًّا على حدة.",
+            "حدّد حجم الملفات اليوم ومعدل نموها ومدة الاحتفاظ بالنسخ."
+          ]
+        }
+      ]
+    }
+  },
+  "sophos-edr-finance": {
+    "en": {
+      "summary": [],
+      "faq": [],
+      "blocks": [
+        {
+          "h2": "Project scope"
+        },
+        {
+          "p": "We supplied Sophos EDR to detect and respond to threats on endpoints."
+        },
+        {
+          "p": "This order covered endpoint detection and response software. Deployment, policy reviews and ongoing monitoring are separate items to clarify when comparing offers."
+        },
+        {
+          "h2": "Preparing a similar request"
+        },
+        {
+          "ul": [
+            "Count workstations and servers separately and specify the subscription period.",
+            "Agree who will review alerts and who is responsible for deployment."
+          ]
+        }
+      ]
+    },
+    "ar": {
+      "summary": [],
+      "faq": [],
+      "blocks": [
+        {
+          "h2": "نطاق المشروع"
+        },
+        {
+          "p": "توريد حل Sophos EDR لرصد التهديدات على الأجهزة الطرفية والاستجابة لها."
+        },
+        {
+          "p": "شمل التوريد حل رصد التهديدات والاستجابة لها على الأجهزة الطرفية. عند مقارنة العروض، تحقّق من بنود النشر ومراجعة السياسات والمراقبة المستمرة."
+        },
+        {
+          "h2": "كيف تجهّز طلبًا مماثلًا؟"
+        },
+        {
+          "ul": [
+            "احصر أجهزة الموظفين والخوادم بشكل منفصل وحدّد مدة الاشتراك.",
+            "حدّد الجهة المسؤولة عن النشر ومَن سيتابع التنبيهات."
+          ]
+        }
+      ]
+    }
+  },
+  "dell-training-institute": {
+    "en": {
+      "summary": [],
+      "faq": [],
+      "blocks": [
+        {
+          "h2": "Project scope"
+        },
+        {
+          "p": "We supplied and installed Dell computers, prepared the systems and connected them to the network, and moved user data department by department so that work did not stop. We then securely wiped the old computers, documented the assets and handed over the project."
+        },
+        {
+          "p": "Transferring data one department at a time kept the institute working during the changeover. The final handover included an asset record."
+        },
+        {
+          "h2": "Preparing a similar request"
+        },
+        {
+          "ul": [
+            "Group devices by department and agree on a migration window for each group.",
+            "Confirm that users can access their files before authorizing a secure wipe."
+          ]
+        }
+      ]
+    },
+    "ar": {
+      "summary": [],
+      "faq": [],
+      "blocks": [
+        {
+          "h2": "نطاق المشروع"
+        },
+        {
+          "p": "توريد أجهزة Dell وتركيبها، وتجهيز الأنظمة وربطها بالشبكة، ونقل بيانات المستخدمين قسماً بقسم حتى لا يتوقف العمل. ثم مسح الأجهزة القديمة مسحاً آمناً، وتوثيق الأصول، وتسليم المشروع."
+        },
+        {
+          "p": "استمر العمل في المعهد أثناء الاستبدال بفضل نقل البيانات قسمًا تلو الآخر. وشمل التسليم النهائي توثيق الأصول."
+        },
+        {
+          "h2": "كيف تجهّز طلبًا مماثلًا؟"
+        },
+        {
+          "ul": [
+            "قسّم الأجهزة حسب الإدارات وحدّد موعد النقل لكل إدارة.",
+            "تأكد من وصول المستخدمين إلى ملفاتهم قبل اعتماد مسح البيانات القديمة."
+          ]
+        }
+      ]
+    }
+  },
+  "microsoft-365-technology-company": {
+    "en": {
+      "summary": [],
+      "faq": [],
+      "blocks": [
+        {
+          "h2": "Project scope"
+        },
+        {
+          "p": "We supplied Microsoft 365 E1, E3, E5, E7 and F1 licenses, together with Dynamics 365, Microsoft 365 Copilot, Power BI, Project, Visio, Teams Phone and extra SharePoint storage, plus technical support for Azure and on-premises Microsoft products."
+        },
+        {
+          "p": "The order combined several license tiers with additional applications and storage. Support covered both Azure and on-premises products."
+        },
+        {
+          "h2": "Preparing a similar request"
+        },
+        {
+          "ul": [
+            "Group staff by the applications and features they use.",
+            "Separate add-ons, storage and support in the quotation."
+          ]
+        }
+      ]
+    },
+    "ar": {
+      "summary": [],
+      "faq": [],
+      "blocks": [
+        {
+          "h2": "نطاق المشروع"
+        },
+        {
+          "p": "توريد تراخيص Microsoft 365 من فئات E1 وE3 وE5 وE7 وF1، مع Dynamics 365 وMicrosoft 365 Copilot وPower BI وProject وVisio وTeams Phone ومساحة تخزين إضافية في SharePoint، إضافة إلى الدعم الفني لمنتجات Microsoft على Azure وفي البيئات المحلية."
+        },
+        {
+          "p": "جمع الطلب بين فئات متعددة من التراخيص وتطبيقات إضافية وسعة تخزين. وشمل الدعم بيئة Azure والمنتجات المحلية."
+        },
+        {
+          "h2": "كيف تجهّز طلبًا مماثلًا؟"
+        },
+        {
+          "ul": [
+            "صنّف الموظفين حسب التطبيقات والمزايا التي يستخدمونها.",
+            "اطلب فصل تكاليف الإضافات والتخزين والدعم في العرض."
+          ]
+        }
+      ]
+    }
+  }
+,
   "nca-essential-cybersecurity-controls": {
     en: {
       summary: [

@@ -1,3 +1,4 @@
+import { QuotePlanner } from "@/components/QuotePlanner";
 /*
  * Design: Precision Shield — Corporate-Minimal
  * Brand supply page: what we supply, install and support from one manufacturer.
@@ -132,12 +133,28 @@ export default function BrandPage({ slug }: { slug: BrandSlug }) {
                   {c.summary}
                 </p>
                 <a
-                  href="#contact"
+                  href={
+                    ["sophos", "fortinet", "qnap"].includes(slug)
+                      ? "#plan"
+                      : "#contact"
+                  }
                   className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#2563EB] text-white font-semibold rounded-lg hover:bg-[#1D4ED8] transition-colors"
                 >
-                  {BRANDS_COPY[lang].cta}
+                  {slug === "sophos" || slug === "fortinet"
+                    ? lang === "ar"
+                      ? "جدّد الترخيص"
+                      : "Renew a license"
+                    : BRANDS_COPY[lang].cta}
                   <Arrow className="w-4 h-4" aria-hidden="true" />
                 </a>
+                {(slug === "sophos" || slug === "fortinet") && (
+                  <a
+                    href="#contact"
+                    className="inline-block px-5 py-3 font-semibold text-white underline underline-offset-4"
+                  >
+                    {BRANDS_COPY[lang].cta}
+                  </a>
+                )}
               </div>
               {logo && (
                 <div className="w-48 h-28 bg-white rounded-2xl flex items-center justify-center p-6 flex-shrink-0">
@@ -153,6 +170,7 @@ export default function BrandPage({ slug }: { slug: BrandSlug }) {
             </div>
           </div>
         </section>
+        <QuotePlanner key={slug} slug={slug} />
 
         <section className="py-16 bg-white">
           <div className="container">

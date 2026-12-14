@@ -851,7 +851,7 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     ],
     content: {
       en: {
-        metaTitle: "IT AMC Services in Saudi Arabia | Thoughts House",
+        metaTitle: "IT Annual Maintenance Contracts (AMC) in Saudi Arabia | Thoughts House",
         metaDescription:
           "IT AMC services in Saudi Arabia, from Dammam to Riyadh and Jeddah: annual maintenance contracts for servers, networks, firewalls, backups and devices.",
         name: "IT Support & Maintenance (AMC)",
@@ -1030,16 +1030,16 @@ export const SERVICES: Record<ServiceSlug, Service> = {
   "firewall-installation": {
     slug: "firewall-installation",
     image: "/images/firewall-installation-1280.webp",
-    vendors: ["Sophos", "Palo Alto Networks", "Check Point", "Cisco"],
+    vendors: ["Fortinet", "Sophos", "Palo Alto Networks", "Check Point", "Cisco"],
     content: {
       en: {
         metaTitle: "Firewall Installation & Configuration in Saudi Arabia",
         metaDescription:
-          "Firewall supply, installation and configuration in Saudi Arabia: Sophos, Palo Alto Networks, Check Point and Cisco, with VPN, policies and support.",
+          "Firewall supply, installation and configuration in Saudi Arabia: Fortinet FortiGate, Sophos, Palo Alto Networks, Check Point and Cisco, with VPN, policies and support.",
         name: "Firewall Installation",
         h1: "Firewall Installation & Configuration in Saudi Arabia",
         summary:
-          "Thoughts House supplies, installs and configures next-generation firewalls for organizations across Saudi Arabia, including Sophos, Palo Alto Networks, Check Point and Cisco, covering security policies, VPN, high availability, migration from old firewalls and ongoing support.",
+          "Thoughts House supplies, installs and configures next-generation firewalls for organizations across Saudi Arabia, including Fortinet FortiGate, Sophos, Palo Alto Networks, Check Point and Cisco, covering security policies, VPN, high availability, migration from old firewalls and ongoing support.",
         intro:
           "A firewall protects nothing until it is configured properly. We size the right model for your bandwidth and users, install it with minimal downtime, build a clean security policy and hand it over with documentation your team can follow.",
         offeringsTitle: "What our firewall installation includes",
@@ -1092,11 +1092,11 @@ export const SERVICES: Record<ServiceSlug, Service> = {
       ar: {
         metaTitle: "تركيب وإعداد جدران الحماية في السعودية | بيت الأفكار",
         metaDescription:
-          "توريد وتركيب وإعداد جدران الحماية من الجيل التالي في السعودية: Sophos وPalo Alto Networks وCheck Point وCisco، مع VPN والسياسات الأمنية والدعم.",
+          "توريد وتركيب وإعداد جدران الحماية من الجيل التالي في السعودية: Fortinet FortiGate وSophos وPalo Alto Networks وCheck Point وCisco، مع VPN والسياسات الأمنية والدعم.",
         name: "تركيب جدران الحماية",
         h1: "تركيب وإعداد جدران الحماية في المملكة العربية السعودية",
         summary:
-          "يورّد بيت الأفكار جدران الحماية من الجيل التالي ويركّبها ويُعدّها للمنشآت في جميع مناطق المملكة، ومنها Sophos وPalo Alto Networks وCheck Point وCisco، بما يشمل السياسات الأمنية والشبكات الافتراضية الخاصة والجاهزية العالية والترحيل من الأجهزة القديمة والدعم المستمر.",
+          "يورّد بيت الأفكار جدران الحماية من الجيل التالي ويركّبها ويُعدّها للمنشآت في جميع مناطق المملكة، ومنها Fortinet FortiGate وSophos وPalo Alto Networks وCheck Point وCisco، بما يشمل السياسات الأمنية والشبكات الافتراضية الخاصة والجاهزية العالية والترحيل من الأجهزة القديمة والدعم المستمر.",
         intro:
           "لا يحمي جدار الحماية شيئاً ما لم يُعدّ بشكل صحيح. نختار الطراز المناسب لسرعة الإنترنت وعدد المستخدمين، ونركّبه بأقل توقف ممكن، ونبني سياسة أمنية واضحة، ونسلّمه مع توثيق يستطيع فريقك الرجوع إليه.",
         offeringsTitle: "ماذا يشمل تركيب جدار الحماية",

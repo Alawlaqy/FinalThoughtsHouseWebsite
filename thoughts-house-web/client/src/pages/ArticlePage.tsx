@@ -17,6 +17,7 @@ import {
   INSIGHTS_META,
   insightsPath,
   localPath,
+  brandPagePath,
   servicePath,
 } from "@/seo";
 import {
@@ -206,6 +207,34 @@ export default function ArticlePage({ slug }: { slug: ArticleSlug }) {
               </div>
             )}
 
+            {(slug === "sophos-edr-finance" ||
+              slug === "microsoft-365-technology-company" ||
+              slug === "microsoft-365-e3-vs-e5-vs-e7" ||
+              slug === "qnap-600tb-cement") && (
+              <a
+                className="mt-6 block font-semibold text-blue-700 underline"
+                href={brandPagePath(
+                  slug === "sophos-edr-finance"
+                    ? "sophos"
+                    : slug === "qnap-600tb-cement"
+                      ? "qnap"
+                      : "microsoft",
+                  lang
+                )}
+              >
+                {slug === "sophos-edr-finance"
+                  ? lang === "ar"
+                    ? "تراخيص Sophos وتجديدها"
+                    : "Sophos licenses and renewals"
+                  : slug === "qnap-600tb-cement"
+                    ? lang === "ar"
+                      ? "حلول QNAP للتخزين"
+                      : "QNAP storage solutions"
+                    : lang === "ar"
+                      ? "توريد تراخيص Microsoft 365"
+                      : "Microsoft 365 licensing"}
+              </a>
+            )}
             {/* Related service */}
             <aside className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-gray-100">
               <p className="text-sm font-semibold text-[#2563EB] mb-2">
@@ -215,10 +244,19 @@ export default function ArticlePage({ slug }: { slug: ArticleSlug }) {
                 {service.name}
               </p>
               <a
-                href={servicePath(article.service, lang)}
+                href={
+                  servicePath(article.service, lang) +
+                  (article.service === "it-support-amc" ? "#plan" : "")
+                }
                 className="inline-flex items-center gap-2 px-6 py-3 bg-[#2563EB] text-white font-semibold rounded-lg hover:bg-[#1D4ED8] transition-colors"
               >
-                {lang === "ar" ? "اعرف المزيد" : "Learn more"}
+                {article.service === "it-support-amc"
+                  ? lang === "ar"
+                    ? "جهّز طلب عقد الصيانة"
+                    : "Plan your maintenance contract"
+                  : lang === "ar"
+                    ? "اعرف المزيد"
+                    : "Learn more"}
                 <Arrow className="w-4 h-4" aria-hidden="true" />
               </a>
               {article.linkDammam && (

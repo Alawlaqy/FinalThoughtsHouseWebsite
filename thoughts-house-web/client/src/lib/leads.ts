@@ -24,8 +24,10 @@ function gtag(..._args: unknown[]) {
   (window.dataLayer ??= []).push(arguments);
 }
 
-/** Loads Google Analytics after the page has finished loading, so it does not slow the first paint. */
+// Remember the first path in this tab, excluding query strings and fragments.
 export function loadAnalytics() {
+  landingPath();
+  entryChannel();
   if (window.location.hostname !== "www.thoughtshouse.com") return;
   window.gtag = gtag;
   gtag("js", new Date());
@@ -53,14 +55,63 @@ export function whatsappUrl(lang: Language) {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_TEXT[lang])}`;
 }
 
+export function landingPath() {
+  const path = window.location.pathname;
+  try {
+    const key = "th_entry_path";
+    if (!sessionStorage.getItem(key)) sessionStorage.setItem(key, path);
+    return sessionStorage.getItem(key) || path;
+  } catch {
+    return path;
+  }
+}
+
+// Only persist an allowlisted channel, never the referring URL or search terms.
+export function entryChannel() {
+  try {
+    const key = "th_entry_channel";
+    const saved = sessionStorage.getItem(key);
+    if (saved) return saved;
+    const host = document.referrer ? new URL(document.referrer).hostname : "";
+    const sources = [
+      "chatgpt.com",
+      "chat.openai.com",
+      "gemini.google.com",
+      "perplexity.ai",
+      "claude.ai",
+      "copilot.microsoft.com",
+      "google.com",
+      "google.com.sa",
+      "bing.com",
+      "linkedin.com",
+    ];
+    const channel =
+      sources.find(domain => host === domain || host.endsWith("." + domain)) ||
+      (host ? "other" : "unknown");
+    sessionStorage.setItem(key, channel);
+    return channel;
+  } catch {
+    return "unknown";
+  }
+}
+
 export function trackLead(action: LeadAction, source?: string) {
   const page = window.location.pathname;
-  window.gtag?.("event", "generate_lead", {
-    method: action,
+  window.gtag?.(
+    "event",
+    action === "form" ? "generate_lead" : "contact_click",
+    {
+      method: action,
+      page_path: page,
+      entry_path: landingPath(),
+      entry_channel: entryChannel(),
+      ...(source ? { lead_source: source } : {}),
+    }
+  );
+  window.gtag?.("event", `lead_${action}`, {
     page_path: page,
-    ...(source ? { lead_source: source } : {}),
+    entry_path: landingPath(),
   });
-  window.gtag?.("event", `lead_${action}`, { page_path: page });
   // Same queue the Vercel script reads, so events sent before it loads are kept.
   window.va ??= (...args: unknown[]) => {
     (window.vaq ??= []).push(args);

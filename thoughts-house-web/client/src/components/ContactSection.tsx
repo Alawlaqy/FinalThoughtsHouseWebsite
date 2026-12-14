@@ -3,13 +3,13 @@
  * Contact: Clean form + info cards + embedded Google Map
  * White background with geometric pattern
  */
-import { useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { COMPANY } from "@/content/about";
 import { SERVICES, SERVICE_SLUGS } from "@/content/services";
 import { privacyPath } from "@/seo";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { trackLead, whatsappUrl } from "@/lib/leads";
+import { trackLead, whatsappUrl, landingPath, entryChannel } from "@/lib/leads";
 import {
   Mail,
   Phone,
@@ -46,6 +46,33 @@ export default function ContactSection() {
     source: "",
     message: "",
   });
+  const previousQuote = useRef("");
+  useEffect(() => {
+    function prepare(event: Event) {
+      const { message, service } = (
+        event as CustomEvent<{
+          message: string;
+          service: keyof typeof SERVICES;
+        }>
+      ).detail;
+      const last = previousQuote.current;
+      previousQuote.current = message;
+      setSubmitted(false);
+      setFormData(old => {
+        const extra =
+          last && old.message.startsWith(last)
+            ? old.message.slice(last.length).trimStart()
+            : old.message;
+        return {
+          ...old,
+          service: SERVICES[service].content.en.name,
+          message: message + "\n\n" + extra,
+        };
+      });
+    }
+    window.addEventListener("quote-ready", prepare);
+    return () => window.removeEventListener("quote-ready", prepare);
+  }, []);
   const [submitted, setSubmitted] = useState(false);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState(false);
@@ -76,6 +103,9 @@ export default function ContactSection() {
           service: formData.service || "Not selected",
           source: formData.source || "Not answered",
           message: formData.message,
+          landing_page: landingPath(),
+          referring_channel: entryChannel(),
+          contact_page: window.location.pathname,
           _replyto: formData.email,
           _subject: `New website inquiry from ${formData.name}${formData.company ? ` (${formData.company})` : ""}`,
           _template: "table",
@@ -83,7 +113,7 @@ export default function ContactSection() {
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.success === false || data.success === "false") {
+      if (!res.ok || (data?.success !== true && data?.success !== "true")) {
         throw new Error(data.message || `HTTP ${res.status}`);
       }
       trackLead("form", formData.source);

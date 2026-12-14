@@ -441,7 +441,7 @@ export const BRAND_PAGES: BrandPage[] = [
     content: {
       en: {
         metaTitle:
-          "Sophos in Saudi Arabia: Licensing, Renewals, Firewalls & Support",
+          "Sophos Licensing & License Renewal in Saudi Arabia | Thoughts House",
         metaDescription:
           "Sophos licensing, license renewal, XGS firewalls, Intercept X endpoint protection, MDR and support for businesses in Riyadh, Jeddah, Dammam and across Saudi Arabia.",
         h1: "Sophos Solutions in Saudi Arabia: Licensing, Firewalls and Endpoint Protection",
@@ -505,7 +505,7 @@ export const BRAND_PAGES: BrandPage[] = [
       },
       ar: {
         metaTitle:
-          "Sophos في السعودية: التراخيص والتجديد وجدران الحماية والدعم",
+          "تجديد تراخيص Sophos وحلول الحماية في السعودية | بيت الأفكار",
         metaDescription:
           "تراخيص Sophos وتجديدها، وجدران حماية Sophos XGS، وحماية الأجهزة Intercept X، وخدمة MDR والدعم للشركات في الرياض وجدة والدمام وجميع مناطق المملكة.",
         h1: "حلول Sophos في السعودية: التراخيص وجدران الحماية وحماية الأجهزة",

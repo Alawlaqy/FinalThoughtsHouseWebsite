@@ -17,6 +17,7 @@ interface ProjectCopy {
 export interface Project {
   service: ServiceSlug;
   brand?: BrandSlug;
+  study?: import("./articles").ArticleSlug;
   content: Record<Language, ProjectCopy>;
 }
 
@@ -61,6 +62,7 @@ export const PROJECTS: Project[] = [
   {
     service: "it-supply",
     brand: "dell",
+    study: "dell-training-institute",
     content: {
       en: {
         title:
@@ -76,8 +78,9 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    service: "cloud-backup",
+    service: "nas-storage",
     brand: "qnap",
+    study: "qnap-600tb-cement",
     content: {
       en: {
         title: "600 TB of storage for a Saudi cement company",
@@ -94,6 +97,7 @@ export const PROJECTS: Project[] = [
   {
     service: "it-supply",
     brand: "microsoft",
+    study: "microsoft-365-technology-company",
     content: {
       en: {
         title: "More than 300 Microsoft 365 licenses for a technology company",
@@ -110,6 +114,7 @@ export const PROJECTS: Project[] = [
   {
     service: "cybersecurity",
     brand: "sophos",
+    study: "sophos-edr-finance",
     content: {
       en: {
         title:

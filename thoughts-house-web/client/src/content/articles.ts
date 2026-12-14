@@ -7,6 +7,10 @@ import type { Language } from "@/seo";
 import type { ServiceSlug } from "./services";
 
 export type ArticleSlug =
+  | "qnap-600tb-cement"
+  | "sophos-edr-finance"
+  | "dell-training-institute"
+  | "microsoft-365-technology-company"
   | "nca-essential-cybersecurity-controls"
   | "pdpl-technical-requirements"
   | "how-to-choose-a-firewall"
@@ -55,6 +59,80 @@ export interface Article {
 }
 
 export const ARTICLES: Article[] = [
+
+  {
+    "slug": "qnap-600tb-cement",
+    "published": "2026-12-14",
+    "image": "/images/cloud-backup-1280.webp",
+    "service": "nas-storage",
+    "content": {
+      "en": {
+        "title": "600 TB of QNAP storage for a Saudi cement company",
+        "metaTitle": "600 TB of QNAP storage for a Saudi cement company | Thoughts House",
+        "description": "600 TB of QNAP storage for a Saudi cement company. See the scope of supply from Thoughts House and prepare a similar request for your business."
+      },
+      "ar": {
+        "title": "توريد 600 تيرابايت من وحدات تخزين QNAP لشركة إسمنت سعودية",
+        "metaTitle": "توريد 600 تيرابايت من وحدات تخزين QNAP لشركة إسمنت سعودية | بيت الأفكار",
+        "description": "توريد 600 تيرابايت من وحدات تخزين QNAP لشركة إسمنت سعودية ضمن مشاريع بيت الأفكار. تعرّف على بنود الطلب وكيف تجهّز طلبًا مماثلًا لمنشأتك."
+      }
+    }
+  },
+  {
+    "slug": "sophos-edr-finance",
+    "published": "2026-12-14",
+    "image": "/images/cybersecurity-1280.webp",
+    "service": "cybersecurity",
+    "content": {
+      "en": {
+        "title": "Sophos EDR supply for a Saudi financial institution",
+        "metaTitle": "Sophos EDR supply for a Saudi financial institution | Thoughts House",
+        "description": "Sophos EDR supply for a Saudi financial institution. See the scope of supply from Thoughts House and prepare a similar request for your business."
+      },
+      "ar": {
+        "title": "توريد Sophos EDR لمؤسسة مالية في السعودية",
+        "metaTitle": "توريد Sophos EDR لمؤسسة مالية في السعودية | بيت الأفكار",
+        "description": "توريد Sophos EDR لمؤسسة مالية في السعودية ضمن مشاريع بيت الأفكار. تعرّف على بنود الطلب وكيف تجهّز طلبًا مماثلًا لمنشأتك."
+      }
+    }
+  },
+  {
+    "slug": "dell-training-institute",
+    "published": "2026-12-14",
+    "image": "/images/it-supply-1280.webp",
+    "service": "it-supply",
+    "content": {
+      "en": {
+        "title": "Deploying 230+ Dell computers at a training institute",
+        "metaTitle": "Deploying 230+ Dell computers at a training institute | Thoughts House",
+        "description": "Deploying 230+ Dell computers at a training institute. See the scope of supply from Thoughts House and prepare a similar request for your business."
+      },
+      "ar": {
+        "title": "تركيب أكثر من 230 جهاز Dell لمعهد تدريب في الشرقية",
+        "metaTitle": "تركيب أكثر من 230 جهاز Dell لمعهد تدريب في الشرقية | بيت الأفكار",
+        "description": "تركيب أكثر من 230 جهاز Dell لمعهد تدريب في الشرقية ضمن مشاريع بيت الأفكار. تعرّف على بنود الطلب وكيف تجهّز طلبًا مماثلًا لمنشأتك."
+      }
+    }
+  },
+  {
+    "slug": "microsoft-365-technology-company",
+    "published": "2026-12-14",
+    "image": "/images/it-supply-1280.webp",
+    "service": "it-supply",
+    "content": {
+      "en": {
+        "title": "Supplying 300+ Microsoft 365 licenses to a technology company",
+        "metaTitle": "Supplying 300+ Microsoft 365 licenses to a technology company | Thoughts House",
+        "description": "Supplying 300+ Microsoft 365 licenses to a technology company. See the scope of supply from Thoughts House and prepare a similar request for your business."
+      },
+      "ar": {
+        "title": "توريد أكثر من 300 ترخيص Microsoft 365 لشركة تقنية",
+        "metaTitle": "توريد أكثر من 300 ترخيص Microsoft 365 لشركة تقنية | بيت الأفكار",
+        "description": "توريد أكثر من 300 ترخيص Microsoft 365 لشركة تقنية ضمن مشاريع بيت الأفكار. تعرّف على بنود الطلب وكيف تجهّز طلبًا مماثلًا لمنشأتك."
+      }
+    }
+  }
+,
   {
     slug: "windows-server-2016-end-of-support",
     linkDammam: true,

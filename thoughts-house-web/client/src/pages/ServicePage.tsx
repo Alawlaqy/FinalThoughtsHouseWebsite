@@ -1,8 +1,10 @@
+import { QuotePlanner } from "@/components/QuotePlanner";
 /*
  * Design: Precision Shield — Corporate-Minimal
  * Service page: dedicated, indexable page per service (EN + AR) with offerings,
  * technologies, reasons to choose us, FAQ and the contact form.
  */
+import { PROJECTS } from "@/content/projects";
 import Navbar from "@/components/Navbar";
 import QuickContact from "@/components/QuickContact";
 import ContactSection from "@/components/ContactSection";
@@ -49,12 +51,10 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
   const Chevron = lang === "ar" ? ChevronLeft : ChevronRight;
   const Arrow = lang === "ar" ? ArrowLeft : ArrowRight;
   const others = SERVICE_SLUGS.filter(s => s !== slug);
-  // Guides tagged with this service; the AMC page shares the supply page's guide.
+  // Keep purchase guides separate from project links.
   const brandLinks = BRAND_PAGES.filter(b => service.vendors.includes(b.name));
   const related = ARTICLES.filter(
-    a =>
-      a.service === slug ||
-      (slug === "it-support-amc" && a.service === "it-supply")
+    a => a.service === slug && !PROJECTS.some(p => p.study === a.slug)
   ).slice(0, 3);
   const logos = service.vendors
     .map(name => partners.find(p => p.name === name))
@@ -122,7 +122,15 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               {c.summary}
             </p>
             <a
-              href="#contact"
+              href={
+                [
+                  "nas-storage",
+                  "it-support-amc",
+                  "firewall-installation",
+                ].includes(slug)
+                  ? "#plan"
+                  : "#contact"
+              }
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#2563EB] text-white font-semibold rounded-lg hover:bg-[#1D4ED8] transition duration-300"
             >
               {
@@ -138,6 +146,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
             </a>
           </div>
         </section>
+        <QuotePlanner key={slug} slug={slug} />
 
         {/* Offerings */}
         <section className="py-20 bg-white geometric-pattern">

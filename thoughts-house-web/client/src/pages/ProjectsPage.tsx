@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import WhatsAppWidget from "@/components/WhatsAppWidget";
 import Chatbot from "@/components/Chatbot";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { articlePath } from "@/seo";
 import { PROJECTS, PROJECTS_COPY } from "@/content/projects";
 import { SERVICES } from "@/content/services";
 import { getBrandPage } from "@/content/brandPages";
@@ -57,6 +58,14 @@ export default function ProjectsPage() {
                     </h3>
                     <p className="text-[#64748B] leading-relaxed mb-5">
                       {project.text}
+                      {p.study && (
+                        <a
+                          className="mt-3 block text-blue-700 font-semibold text-sm hover:underline"
+                          href={articlePath(p.study, lang)}
+                        >
+                          {lang === "ar" ? "تفاصيل المشروع" : "Project details"}
+                        </a>
+                      )}
                     </p>
                     <p className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
                       <span className="text-[#64748B]">{c.relatedLabel}:</span>
