@@ -125,6 +125,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               href={
                 [
                   "nas-storage",
+                  "cybersecurity",
                   "it-support-amc",
                   "firewall-installation",
                 ].includes(slug)

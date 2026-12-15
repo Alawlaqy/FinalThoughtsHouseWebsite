@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useSolution, ScopeLinks, ScopeFields } from "./SolutionScope";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Calculator, FileText } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { trackEvent } from "@/lib/leads";
@@ -6,6 +7,9 @@ import { articlePath } from "@/seo";
 import { PROJECTS } from "@/content/projects";
 
 const kinds = {
+  cisco: "cisco",
+  cybersecurity: "security",
+  "cybersecurity-dammam": "security",
   "nas-storage": "nas",
   qnap: "nas",
   "it-support-amc": "amc",
@@ -21,73 +25,103 @@ export function QuotePlanner({ slug }: { slug: string }) {
   const kind = kinds[slug as keyof typeof kinds];
   const [values, setValues] = useState<string[]>(["", "", ""]);
   const [product, setProduct] = useState("");
+  const scope = useSolution(slug);
+  const planner = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const section = planner.current;
+    if (!section || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      section.toggleAttribute("data-in-view", entry.isIntersecting);
+    });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [kind]);
   if (!kind) return null;
   const nas = kind === "nas",
     amc = kind === "amc",
     fw = kind === "firewall";
   const vendor = kind === "sophos" ? "Sophos" : "FortiGate";
-  const title = nas
-    ? tr(
-        "How much NAS storage will you need?",
-        "كم سعة تخزين NAS تحتاج منشأتك؟"
-      )
-    : amc
+  const title = scope?.labels
+    ? scope.title
+    : nas
       ? tr(
-          "Plan your annual IT maintenance contract",
-          "حدّد نطاق عقد الصيانة السنوي"
+          "How much NAS storage will you need?",
+          "كم سعة تخزين NAS تحتاج منشأتك؟"
         )
-      : fw
-        ? tr("Plan a firewall installation", "جهّز طلب تركيب جدار حماية")
-        : tr(
-            "Request a " + vendor + " license renewal",
-            "اطلب تجديد ترخيص " + vendor
-          );
-  const labels = nas
-    ? [
-        tr("Current data (TB)", "البيانات الحالية (تيرابايت)"),
-        tr("Annual growth (%)", "النمو السنوي (%)"),
-        tr("Years (1–15)", "عدد السنوات (1–15)"),
-      ]
-    : amc
+      : amc
+        ? tr(
+            "Plan your annual IT maintenance contract",
+            "حدّد نطاق عقد الصيانة السنوي"
+          )
+        : fw
+          ? tr("Plan a firewall installation", "جهّز طلب تركيب جدار حماية")
+          : tr(
+              "Request a " + vendor + " license renewal",
+              "اطلب تجديد ترخيص " + vendor
+            );
+  const labels =
+    scope?.labels ??
+    (nas
       ? [
-          tr("Sites", "المواقع"),
-          tr("Computers", "أجهزة الكمبيوتر"),
-          tr("Servers", "الخوادم"),
+          tr("Current data (TB)", "البيانات الحالية (تيرابايت)"),
+          tr("Annual growth (%)", "النمو السنوي (%)"),
+          tr("Years (1–15)", "عدد السنوات (1–15)"),
         ]
-      : fw
+      : amc
         ? [
             tr("Sites", "المواقع"),
-            tr("Users", "المستخدمون"),
-            tr("Internet speed (Mbps)", "سرعة الإنترنت (ميجابت/ث)"),
+            tr("Computers", "أجهزة الكمبيوتر"),
+            tr("Servers", "الخوادم"),
           ]
-        : [
-            tr("Devices or users", "الأجهزة أو المستخدمون"),
-            tr("Term (months)", "مدة التجديد (شهر)"),
-          ];
+        : fw
+          ? [
+              tr("Sites", "المواقع"),
+              tr("Users", "المستخدمون"),
+              tr("Internet speed (Mbps)", "سرعة الإنترنت (ميجابت/ث)"),
+            ]
+          : [
+              tr("Devices or users", "الأجهزة أو المستخدمون"),
+              tr("Term (months)", "مدة التجديد (شهر)"),
+            ]);
   const [a, b, c] = values.map(Number);
   const capacity = Math.ceil(a * Math.pow(1 + b / 100, c) * 100 - 1e-9) / 100;
-  const result = nas
-    ? tr(
-        capacity + " TB of data after " + c + " years",
-        "حجم البيانات المتوقع بنهاية المدة " + capacity + " تيرابايت"
-      )
-    : amc
+  const allowZero = scope?.choice === 0 && !!scope.labels;
+  const over =
+    values[1] !== "" && kind === "cisco" && scope?.choice === 0 && c > b;
+  const result = allowZero
+    ? kind === "cisco"
       ? tr(
-          b + c + " computers and servers across " + a + " sites",
-          "إجمالي أجهزة الكمبيوتر والخوادم " + (b + c) + " · عدد المواقع " + a
+          c + " PoE ports and " + (b - c) + " other ports",
+          c + " منافذ PoE و" + (b - c) + " منافذ أخرى"
         )
-      : fw
+      : tr(b + c + " devices in scope", "إجمالي الأجهزة المشمولة " + (b + c))
+    : scope?.labels
+      ? labels.map((label, i) => label + " " + values[i]).join(" · ")
+      : nas
         ? tr(
-            a + " sites · " + b + " users · " + c + " Mbps",
-            "المواقع " +
-              a +
-              " · المستخدمون " +
-              b +
-              " · السرعة " +
-              c +
-              " ميجابت/ث"
+            capacity + " TB of data after " + c + " years",
+            "حجم البيانات المتوقع بنهاية المدة " + capacity + " تيرابايت"
           )
-        : "";
+        : amc
+          ? tr(
+              b + c + " computers and servers across " + a + " sites",
+              "إجمالي أجهزة الكمبيوتر والخوادم " +
+                (b + c) +
+                " · عدد المواقع " +
+                a
+            )
+          : fw
+            ? tr(
+                a + " sites · " + b + " users · " + c + " Mbps",
+                "المواقع " +
+                  a +
+                  " · المستخدمون " +
+                  b +
+                  " · السرعة " +
+                  c +
+                  " ميجابت/ث"
+              )
+            : "";
   const ready =
     labels.every(
       (_, i) =>
@@ -98,36 +132,49 @@ export function QuotePlanner({ slug }: { slug: string }) {
         ((nas && i < 2) || Number.isInteger(+values[i]))
     ) &&
     a > 0 &&
-    (nas || (amc ? b + c > 0 : b > 0 && c > 0));
-  const note = nas
+    !over &&
+    (nas || (amc ? b + c > 0 : b > 0 && (allowZero || c > 0)));
+  const note = scope?.labels
     ? tr(
-        "Compound growth estimate. Allow extra space for snapshots, disk redundancy and backups.",
-        "نقدّر حجم البيانات بالنمو المركّب. أضف مساحة للقطات والتكرار والنسخ الاحتياطية."
+        "Choose a priority, then review your brief before sending. Use counts only. Keep passwords, IP addresses and customer data out of the form.",
+        "اختر الأولوية وراجع ملخص الطلب قبل إرساله. اكتفِ بالأعداد ولا تُدخل كلمات مرور أو عناوين شبكات أو بيانات عملاء."
       )
-    : amc
+    : nas
       ? tr(
-          "Add cities, visit frequency and required response times in the message for a tailored quote.",
-          "أضف في الرسالة المدن وعدد الزيارات وزمن الاستجابة المطلوب لتسعير العقد."
+          "Compound growth estimate. Allow extra space for snapshots, disk redundancy and backups.",
+          "نقدّر حجم البيانات بالنمو المركّب. أضف مساحة للقطات والتكرار والنسخ الاحتياطية."
         )
-      : fw
+      : amc
         ? tr(
-            "Include your current model and preferred installation window in the message. An engineer will review sizing.",
-            "أضف الطراز الحالي وموعد التركيب المناسب في الرسالة ليُراجع المهندس متطلباتك."
+            "Add cities, visit frequency and required response times in the message for a tailored quote.",
+            "أضف في الرسالة المدن وعدد الزيارات وزمن الاستجابة المطلوب لتسعير العقد."
           )
-        : tr(
-            "Use the model or product name only. Never include license keys or passwords.",
-            "اكتب اسم المنتج أو الطراز فقط. لا ترسل مفاتيح التراخيص أو كلمات المرور."
-          );
+        : fw
+          ? tr(
+              "Include your current model and preferred installation window in the message. An engineer will review sizing.",
+              "أضف الطراز الحالي وموعد التركيب المناسب في الرسالة ليُراجع المهندس متطلباتك."
+            )
+          : tr(
+              "Use the model or product name only. Never include license keys or passwords.",
+              "اكتب اسم المنتج أو الطراز فقط. لا ترسل مفاتيح التراخيص أو كلمات المرور."
+            );
   const study = PROJECTS.find(p => p.brand === (nas ? "qnap" : slug));
   return (
     <section
       id="plan"
+      ref={planner}
       className="scroll-mt-20 bg-slate-50 border-b border-slate-200 pt-12 pb-24 md:pb-12"
     >
       <div className="container grid lg:grid-cols-[2fr_3fr] gap-8 items-center">
         <div>
           <div className="flex items-center gap-2 text-blue-700 text-sm font-bold mb-3">
-            {nas ? <Calculator size={19} /> : <FileText size={19} />}
+            {scope ? (
+              <scope.Icon size={20} aria-hidden />
+            ) : nas ? (
+              <Calculator size={19} />
+            ) : (
+              <FileText size={19} />
+            )}
             {tr("Quote planner", "تجهيز عرض السعر")}
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-slate-900 leading-snug">
@@ -142,27 +189,35 @@ export function QuotePlanner({ slug }: { slug: string }) {
               {tr("Project", "من مشاريعنا")} · {study.content[lang].title}
             </a>
           )}
+          {scope && <ScopeLinks scope={scope} />}
         </div>
         <form
           className="bg-white rounded-2xl border border-slate-200 p-5 md:p-7 shadow-sm"
           onSubmit={e => {
             e.preventDefault();
+            if (over) return;
             const message = [
               title,
               slug === "qnap" ? "QNAP" : "",
+              scope?.detail,
               product.trim(),
               ...labels.map((label, i) => label + " = " + values[i]),
-              nas ? result : "",
+              nas || allowZero ? result : "",
             ]
               .filter(Boolean)
               .join("\n");
-            const service = nas
-              ? "nas-storage"
-              : amc
-                ? "it-support-amc"
-                : kind === "sophos"
-                  ? "cybersecurity"
-                  : "firewall-installation";
+            const service =
+              kind === "security"
+                ? "cybersecurity"
+                : kind === "cisco"
+                  ? "network-infrastructure"
+                  : nas
+                    ? "nas-storage"
+                    : amc
+                      ? "it-support-amc"
+                      : kind === "sophos"
+                        ? "cybersecurity"
+                        : "firewall-installation";
             window.dispatchEvent(
               new CustomEvent("quote-ready", { detail: { message, service } })
             );
@@ -173,6 +228,9 @@ export function QuotePlanner({ slug }: { slug: string }) {
             document.getElementById("contact")?.scrollIntoView();
           }}
         >
+          {scope && (
+            <ScopeFields scope={scope} reset={() => setValues(["", "", ""])} />
+          )}
           <div className="grid sm:grid-cols-3 gap-4">
             {labels.length === 2 && (
               <label className="text-sm font-semibold text-slate-800">
@@ -198,24 +256,36 @@ export function QuotePlanner({ slug }: { slug: string }) {
                   type="number"
                   required
                   min={
-                    amc && i === 2 && b === 0
-                      ? 1
-                      : nas && i === 0
-                        ? 0.01
-                        : (amc && i > 0) || (nas && i === 1)
-                          ? 0
-                          : 1
+                    allowZero && i === 2
+                      ? 0
+                      : amc && i === 2 && b === 0
+                        ? 1
+                        : nas && i === 0
+                          ? 0.01
+                          : (amc && i > 0) || (nas && i === 1)
+                            ? 0
+                            : 1
                   }
-                  max={nas && i === 2 ? 15 : nas && i === 1 ? 100 : 1000000}
+                  max={
+                    kind === "cisco" && scope?.choice === 0 && i === 2 && b > 0
+                      ? b
+                      : nas && i === 2
+                        ? 15
+                        : nas && i === 1
+                          ? 100
+                          : 1000000
+                  }
                   step={nas && i < 2 ? 0.01 : 1}
                   placeholder={
-                    (nas
-                      ? ["10", "20", "3"]
-                      : amc
-                        ? ["2", "50", "3"]
-                        : fw
-                          ? ["2", "50", "500"]
-                          : ["25", "12"])[i]
+                    (scope?.labels
+                      ? ["1", "25", "5"]
+                      : nas
+                        ? ["10", "20", "3"]
+                        : amc
+                          ? ["2", "50", "3"]
+                          : fw
+                            ? ["2", "50", "500"]
+                            : ["25", "12"])[i]
                   }
                   value={values[i]}
                   onChange={e => {
@@ -232,13 +302,18 @@ export function QuotePlanner({ slug }: { slug: string }) {
               className="block mt-5 text-blue-800 font-bold"
               aria-live="polite"
             >
-              {ready &&
-              (!nas || (c <= 15 && b <= 100 && b >= 0 && a > 0 && c > 0))
-                ? result
-                : tr(
-                    "Complete the fields for a summary",
-                    "أكمل الحقول لعرض الملخص"
-                  )}
+              {over
+                ? tr(
+                    "PoE ports cannot exceed total ports.",
+                    "عدد منافذ PoE يتجاوز إجمالي المنافذ."
+                  )
+                : ready &&
+                    (!nas || (c <= 15 && b <= 100 && b >= 0 && a > 0 && c > 0))
+                  ? result
+                  : tr(
+                      "Complete the fields for a summary",
+                      "أكمل الحقول لعرض الملخص"
+                    )}
             </output>
           )}
           <button className="mt-5 inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-xl px-5 py-3">

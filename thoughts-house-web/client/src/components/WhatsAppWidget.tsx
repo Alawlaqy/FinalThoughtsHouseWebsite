@@ -38,6 +38,7 @@ export default function WhatsAppWidget() {
 
   return (
     <div
+      data-quote-float=""
       className={`fixed bottom-6 ${lang === "ar" ? "left-6" : "right-6"} z-40 flex flex-col items-end gap-3`}
     >
       {/* Tooltip: desktop only. On a phone it covered the page's own buttons. */}
