@@ -5641,4 +5641,326 @@ export const ARTICLE_BODIES: Record<
       ],
     },
   },
+  "connect-branch-offices-vpn-sd-wan-mpls": {
+    en: {
+      summary: [
+        "There are three main ways to connect branches: site-to-site VPN over ordinary internet lines, SD-WAN, which manages two or more lines per site and picks the best one for each application, and MPLS or IP VPN, a private service from a telecom operator.",
+        "For two to five small sites, a site-to-site VPN between business firewalls is usually enough. SD-WAN is worth it when a branch cannot afford to go offline, when you have many sites, or when most of your applications are in the cloud.",
+        "MPLS still suits sites that need a contracted service level for a critical central system, often alongside an internet line. It is private but not encrypted by default, so sensitive data still needs encryption.",
+      ],
+      faq: [
+        {
+          q: "What is the difference between a site-to-site VPN and SD-WAN?",
+          a: "A site-to-site VPN is an encrypted tunnel between two locations. SD-WAN is a management layer above such tunnels: it monitors every available line, such as fiber, 5G or MPLS, for loss, delay and jitter, and sends each application over the line that suits it. Most SD-WAN designs still use encrypted VPN tunnels underneath.",
+        },
+        {
+          q: "Does SD-WAN need an extra license?",
+          a: "It depends on the vendor. On Fortinet FortiGate and Sophos Firewall, the core SD-WAN features come with the firewall, while some central orchestration and reporting tools are separate subscriptions. Cisco Meraki includes Auto VPN and SD-WAN in all its MX license tiers, but the devices need a valid license to operate. Ask for the license to be a separate line in the quote.",
+        },
+        {
+          q: "Does SD-WAN replace MPLS?",
+          a: "It can, but it does not have to. Many organizations keep MPLS at head office or critical sites and add internet lines managed by SD-WAN. If two good internet lines from different providers meet your needs at a branch, MPLS there may no longer be necessary.",
+        },
+        {
+          q: "Can we connect a branch that only has a 4G or 5G line?",
+          a: "Usually, yes. Mobile and some fixed lines do not give you a fixed public IP address, so the branch should start the tunnel towards a head office that has one. Test the signal and the stability of calls at the actual location before relying on it as the only line.",
+        },
+        {
+          q: "Do we need a VPN if all our applications are in the cloud?",
+          a: "Perhaps not between branches. If staff use only Microsoft 365 and web applications, each branch mainly needs a reliable internet line, a properly configured firewall and multi-factor authentication. You still need a tunnel for anything shared between sites, such as a file server, an ERP at head office, IP telephony or central camera viewing.",
+        },
+      ],
+      blocks: [
+        {
+          p: "A company opens a second office, a warehouse or a chain of shops, and the same questions follow. How will the branch reach the ERP at head office? Will calls between sites be clear? What happens to sales when the line goes down? This guide compares the three common ways to connect branches in Saudi Arabia, and shows how to choose one without paying for more than you need.",
+        },
+        { h2: "Start with what the branch actually uses" },
+        {
+          p: "The right connection depends on your applications more than on the number of branches. Before asking for quotes, write down for each site:",
+        },
+        {
+          ul: [
+            "Which systems it uses, and where they are: on a server at head office, in a data center, or in the cloud.",
+            "How many people and devices work there, including point-of-sale terminals, IP phones and cameras.",
+            "What stops when the connection drops, and how long the branch can work without it.",
+            "Which lines are available at that exact address: fiber, 4G/5G, microwave or satellite.",
+            "Whether the data is covered by regulatory or customer requirements.",
+          ],
+        },
+        { h2: "Option 1: site-to-site VPN" },
+        {
+          p: "Each site has a firewall and an internet line, and the firewalls build an encrypted IPsec tunnel between them. Users at the branch reach head office systems as if they were in the same building. It is the quickest and least expensive option, because it uses lines you already pay for and a function that business firewalls include.",
+        },
+        {
+          p: "Its limits come from the internet line. Nobody guarantees the delay or quality between your two sites, and if a branch has one line and it fails, the tunnel fails with it. Head office also becomes a central point: if its line or firewall is down, every branch is affected. Managing tunnels by hand is easy with three sites and tiring with twenty.",
+        },
+        { h2: "Option 2: SD-WAN" },
+        {
+          p: "SD-WAN (software-defined wide area network) treats all the lines at a site as one pool. It measures packet loss, delay and jitter on each line all the time. You set the rules: voice and ERP go over the best line, backups and updates go over the cheaper one, and traffic moves automatically when a line degrades or fails.",
+        },
+        {
+          p: "Two points are often misunderstood. First, SD-WAN does not make a poor line faster. With only one line, you gain visibility and simpler management, but not continuity. The real benefit starts with two lines, ideally from different providers and by different routes, such as fiber plus 5G. Second, it does not have to be a separate product: many firewalls already include it, so you may only need a second line and the right configuration.",
+        },
+        {
+          p: "Some platforms also let branches connect to each other directly when needed, instead of passing everything through head office. Fortinet calls this ADVPN. It helps when branches call each other or share files often.",
+        },
+        { h2: "Option 3: MPLS or IP VPN from an operator" },
+        {
+          p: "Here the operator links your sites over its own network rather than the public internet. Telecom operators in the Kingdom sell such services to businesses. You get one party responsible for the link and a contracted service level, which matters for a factory, hospital or financial branch running a critical central system.",
+        },
+        {
+          p: "In return, you usually pay more for the same bandwidth, and new sites take longer. Zain KSA, for example, states 30 working days for a standard IP VPN installation once the site survey and technical proposal are complete, so order the line before you fix an opening date. Also remember that private does not mean encrypted: MPLS separates your traffic from other customers, but it does not encrypt it unless you add encryption on top.",
+        },
+        { h2: "Which option fits your company?" },
+        {
+          ul: [
+            "Two to five small offices with a file server or ERP at head office: site-to-site VPN, with a backup 4G/5G line at head office at least.",
+            "Shops, restaurants or clinics that cannot stop selling or serving: SD-WAN with two lines per site, plus point-of-sale software that can keep working offline for a while.",
+            "Ten or more branches: SD-WAN with central management and one standard design for every site.",
+            "Mostly Microsoft 365 and cloud applications: good local internet at every branch, SD-WAN if you have two lines, and a small tunnel for what is still shared.",
+            "A critical central system with strict uptime requirements: MPLS or a dedicated line as the main path, with an encrypted internet tunnel as backup.",
+            "Remote sites with no fiber: 4G/5G or satellite, with light applications and a local copy of important data.",
+          ],
+        },
+        {
+          p: "These are starting points rather than fixed rules. Mixing them is normal: head office may have MPLS and fiber while small branches have fiber and 5G.",
+        },
+        { h2: "Send cloud traffic directly to the internet" },
+        {
+          p: "A common cause of slow Microsoft 365 at branches is a design that sends all traffic to head office first, then out to the internet. Microsoft advises the opposite: let its traffic leave from the nearest internet connection and avoid detours through a VPN or a central site. Keep the tunnel for internal systems, and let trusted cloud services go out locally. Each branch then needs its own protection, so apply the same web filtering, intrusion prevention and logging policy everywhere.",
+        },
+        { h2: "Security between branches" },
+        {
+          ul: [
+            "Do not open everything to everyone. Allow each branch to reach only the systems it needs, so that ransomware in one shop does not spread to every site.",
+            "Separate networks inside the branch: staff, point of sale, cameras and guest Wi-Fi.",
+            "Use strong, current encryption settings on every tunnel, and replace old shared keys.",
+            "Keep firewalls updated and their subscriptions active, and never expose their management page to the internet.",
+            "Protect remote access for staff with multi-factor authentication. If you use FortiGate SSL VPN, plan a move to IPsec, because Fortinet removed SSL VPN tunnel mode starting with FortiOS 7.6.3.",
+          ],
+        },
+        {
+          p: "For organizations subject to the NCA Essential Cybersecurity Controls, network segmentation, encryption of data in transit according to its classification, and multi-factor authentication for remote access are explicit requirements. They are good practice for everyone else.",
+        },
+        { h2: "A practical rollout plan" },
+        {
+          ul: [
+            "Give every site its own IP address range. Two branches using the same 192.168.1.0 range is the most common obstacle to connecting them.",
+            "Order lines early, and ask for a fixed public IP address at head office.",
+            "Size the head office firewall for all the tunnels together with protection features enabled, not for its own users only.",
+            "Start with one pilot branch. Test the ERP, calls, printing and file access during busy hours.",
+            "Unplug the main line and confirm that the backup takes over. A backup line that has never been tested is only an assumption.",
+            "Copy the approved design to the other branches, and document addresses, lines, account numbers and provider contacts.",
+            "Monitor line quality and receive alerts, so you hear about a failure before the branch calls.",
+          ],
+        },
+        { h2: "What to compare in quotes" },
+        {
+          p: "Ask each supplier to separate the one-time cost (firewalls, installation, configuration) from the recurring cost (lines, licenses, support), and calculate the total over three years. Check who owns the devices, what happens when the license expires, who you call when a branch is offline, and how quickly a failed device is replaced outside the main cities. A managed service from an operator can be convenient, but make sure you can change your line provider without rebuilding the whole network.",
+        },
+        { h2: "How Thoughts House can help" },
+        {
+          p: "Thoughts House designs and connects branch networks across Saudi Arabia: a review of your sites, applications and lines, a clear choice between VPN, SD-WAN and MPLS, supply of firewalls and switches, configuration, failover testing and support after go-live. We are based in Dammam, Saudi Arabia, and work on-site or remotely by appointment. Send the number of branches and the main applications to sales@thoughtshouse.com or +966 54 102 2995, and we will propose a suitable design.",
+        },
+      ],
+      sources: [
+        {
+          label: "Cisco — What is the difference between SD-WAN and MPLS?",
+          url: "https://www.cisco.com/site/us/en/learn/topics/networking/what-is-the-difference-between-sd-wan-and-mpls.html",
+        },
+        {
+          label: "Microsoft Learn — Microsoft 365 network connectivity principles",
+          url: "https://learn.microsoft.com/en-us/microsoft-365/networking/microsoft-365-network-connectivity-principles",
+        },
+        {
+          label: "NCA — Essential Cybersecurity Controls (ECC-2:2024)",
+          url: "https://cdn.nca.gov.sa/api/files/public/upload/86e09090-44e4-481f-bc28-355673607654_ECC--2024-EN.pdf",
+        },
+        {
+          label: "Fortinet — Secure SD-WAN",
+          url: "https://www.fortinet.com/products/sd-wan.html",
+        },
+        {
+          label: "Fortinet Community — Auto Discovery VPN (ADVPN)",
+          url: "https://community.fortinet.com/t5/FortiGate/Technical-Tip-Fortinet-Auto-Discovery-VPN-ADVPN/ta-p/195698",
+        },
+        {
+          label: "Fortinet Community — SSL VPN changes from FortiOS 7.6.3",
+          url: "https://community.fortinet.com/fortigate-3/technical-tip-changes-on-ssl-vpn-modes-starting-from-v7-6-3-204117",
+        },
+        {
+          label: "Sophos — Sophos Firewall feature list (PDF)",
+          url: "https://assets.sophos.com/X24WTUEQ/at/wqcgnwbmth9vsqggg8bnh5f/sophos-firewall-feature-list.pdf",
+        },
+        {
+          label: "Cisco Meraki — MX security and SD-WAN licensing",
+          url: "https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Co-Termination_Licensing/Meraki_MX%2F%2FZ_Security_and_SD-WAN_Licensing",
+        },
+        {
+          label: "Zain KSA — IP VPN for business",
+          url: "https://sa.zain.com/en/business/fixed-connectivity/ip-vpn",
+        },
+      ],
+    },
+    ar: {
+      summary: [
+        "هناك ثلاث طرق رئيسية لربط الفروع: نفق VPN مشفّر بين المواقع عبر خطوط الإنترنت العادية، أو تقنية SD-WAN التي تدير خطين أو أكثر في كل موقع وتختار الأنسب لكل تطبيق، أو خدمة MPLS أو IP VPN الخاصة من مشغّل الاتصالات.",
+        "لربط موقعين إلى خمسة مواقع صغيرة، يكفي غالباً نفق VPN بين جدران حماية مخصصة للأعمال. وتستحق SD-WAN الاستثمار حين لا يحتمل الفرع الانقطاع، أو حين تكثر الفروع، أو حين تكون معظم تطبيقاتك سحابية.",
+        "ما زالت MPLS مناسبة للمواقع التي تحتاج مستوى خدمة متعاقداً عليه لنظام مركزي حرج، وكثيراً ما يصاحبها خط إنترنت. وهي شبكة خاصة لكنها غير مشفّرة تلقائياً، فتبقى البيانات الحساسة بحاجة إلى تشفير.",
+      ],
+      faq: [
+        {
+          q: "ما الفرق بين VPN بين المواقع وSD-WAN؟",
+          a: "نفق VPN بين المواقع هو اتصال مشفّر بين موقعين. أما SD-WAN فهي طبقة إدارة فوق هذه الأنفاق: تراقب كل خط متاح، من ألياف بصرية أو 5G أو MPLS، من حيث فقدان الحزم والتأخير وتذبذبه، وترسل كل تطبيق عبر الخط الأنسب له. ومعظم تصاميم SD-WAN تعتمد على أنفاق VPN مشفّرة في الأساس.",
+        },
+        {
+          q: "هل تحتاج SD-WAN إلى ترخيص إضافي؟",
+          a: "يختلف ذلك بحسب الشركة المصنّعة. ففي جدران Fortinet FortiGate وSophos Firewall تأتي وظائف SD-WAN الأساسية مع الجهاز، بينما تُباع بعض أدوات الإدارة المركزية والتقارير باشتراك منفصل. وتشمل جميع فئات تراخيص MX من Cisco Meraki خاصيتي Auto VPN وSD-WAN، لكن الأجهزة لا تعمل دون ترخيص سارٍ. اطلب أن يظهر الترخيص بنداً مستقلاً في عرض السعر.",
+        },
+        {
+          q: "هل تغني SD-WAN عن MPLS؟",
+          a: "قد تغني عنها، وليس ذلك شرطاً. فكثير من المنشآت تُبقي MPLS في المقر الرئيسي أو المواقع الحرجة، وتضيف خطوط إنترنت تديرها SD-WAN. وإذا كان خطا إنترنت جيدان من مزوّدين مختلفين يلبيان حاجة الفرع، فقد لا تبقى حاجة إلى MPLS فيه.",
+        },
+        {
+          q: "هل يمكن ربط فرع لا يتوفر فيه سوى خط 4G أو 5G؟",
+          a: "نعم في الغالب. فخطوط الجوال وبعض الخطوط الثابتة لا تمنحك عنوان IP عاماً ثابتاً، لذا يُفضّل أن يبدأ الفرع الاتصال بالمقر الرئيسي الذي يملك عنواناً ثابتاً. واختبر قوة الإشارة وثبات المكالمات في الموقع نفسه قبل الاعتماد عليه خطاً وحيداً.",
+        },
+        {
+          q: "هل نحتاج إلى VPN إذا كانت جميع تطبيقاتنا سحابية؟",
+          a: "قد لا تحتاج إليه بين الفروع. فإذا كان الموظفون يستخدمون Microsoft 365 وتطبيقات الويب فقط، فأهم ما يحتاجه الفرع خط إنترنت موثوق وجدار حماية مضبوط وتحقق متعدد العوامل. لكنك تحتاج إلى نفق لكل ما هو مشترك بين المواقع، مثل خادم ملفات أو نظام ERP في المقر أو هواتف IP أو المشاهدة المركزية للكاميرات.",
+        },
+      ],
+      blocks: [
+        {
+          p: "تفتتح الشركة مكتباً ثانياً أو مستودعاً أو سلسلة محلات، فتبدأ الأسئلة نفسها: كيف يصل الفرع إلى نظام ERP في المقر الرئيسي؟ هل ستكون المكالمات بين المواقع واضحة؟ وماذا يحدث للمبيعات إذا انقطع الخط؟ يقارن هذا الدليل بين الطرق الثلاث الشائعة لربط الفروع في المملكة، ويوضح كيف تختار منها ما يناسبك دون أن تدفع أكثر من حاجتك.",
+        },
+        { h2: "ابدأ بما يستخدمه الفرع فعلاً" },
+        {
+          p: "يعتمد الاتصال المناسب على تطبيقاتك أكثر من اعتماده على عدد الفروع. قبل طلب عروض الأسعار، دوّن لكل موقع ما يلي:",
+        },
+        {
+          ul: [
+            "الأنظمة التي يستخدمها ومكانها: على خادم في المقر الرئيسي، أو في مركز بيانات، أو في السحابة.",
+            "عدد الموظفين والأجهزة فيه، بما فيها نقاط البيع وهواتف IP والكاميرات.",
+            "ما الذي يتوقف عند انقطاع الاتصال، وكم من الوقت يستطيع الفرع العمل دونه.",
+            "الخطوط المتاحة في هذا العنوان تحديداً: ألياف بصرية، أو 4G/5G، أو ميكروويف، أو أقمار صناعية.",
+            "هل تخضع البيانات لمتطلبات تنظيمية أو لاشتراطات من العملاء.",
+          ],
+        },
+        { h2: "الخيار الأول: VPN بين المواقع" },
+        {
+          p: "يكون في كل موقع جدار حماية وخط إنترنت، وتنشئ الجدران بينها نفق IPsec مشفّراً. فيصل موظفو الفرع إلى أنظمة المقر الرئيسي كأنهم في المبنى نفسه. وهو الخيار الأسرع تنفيذاً والأقل تكلفة، لأنه يستفيد من خطوط تدفع قيمتها أصلاً ومن وظيفة متوفرة في جدران الحماية المخصصة للأعمال.",
+        },
+        {
+          p: "أما حدوده فمصدرها خط الإنترنت. فلا أحد يضمن لك زمن التأخير أو الجودة بين الموقعين، وإذا كان للفرع خط واحد وتعطل، تعطل النفق معه. كما يصبح المقر الرئيسي نقطة مركزية: فإن توقف خطه أو جداره تأثرت كل الفروع. وإدارة الأنفاق يدوياً سهلة مع ثلاثة مواقع، ومرهقة مع عشرين.",
+        },
+        { h2: "الخيار الثاني: SD-WAN" },
+        {
+          p: "تتعامل SD-WAN (الشبكة الواسعة المعرّفة بالبرمجيات) مع كل خطوط الموقع كمجموعة واحدة. فهي تقيس باستمرار فقدان الحزم والتأخير وتذبذبه في كل خط، وأنت تحدد القواعد: المكالمات ونظام ERP عبر أفضل خط، والنسخ الاحتياطي والتحديثات عبر الخط الأقل تكلفة، مع انتقال الحركة تلقائياً عند تراجع أداء أحد الخطوط أو انقطاعه.",
+        },
+        {
+          p: "وهناك نقطتان يكثر فيهما سوء الفهم. الأولى أن SD-WAN لا تجعل الخط الضعيف أسرع. فمع خط واحد تكسب وضوحاً أكبر وإدارة أسهل، لكنك لا تكسب استمرارية. والفائدة الحقيقية تبدأ مع خطين، ويُفضّل أن يكونا من مزوّدين مختلفين وبمسارين مختلفين، مثل الألياف البصرية مع 5G. والثانية أنها ليست بالضرورة منتجاً منفصلاً: فكثير من جدران الحماية تتضمنها، وقد لا ينقصك سوى خط ثانٍ وإعداد صحيح.",
+        },
+        {
+          p: "وتتيح بعض المنصات للفروع أن تتصل ببعضها مباشرة عند الحاجة بدلاً من مرور كل شيء بالمقر الرئيسي، وتسمي Fortinet هذه الخاصية ADVPN. وهي مفيدة حين تكثر المكالمات أو مشاركة الملفات بين الفروع.",
+        },
+        { h2: "الخيار الثالث: MPLS أو IP VPN من مشغّل الاتصالات" },
+        {
+          p: "هنا يربط المشغّل مواقعك عبر شبكته الخاصة لا عبر الإنترنت العام. ويقدم مشغّلو الاتصالات في المملكة هذه الخدمات لقطاع الأعمال. وميزتها وجود جهة واحدة مسؤولة عن الربط ومستوى خدمة متعاقد عليه، وهذا مهم لمصنع أو مستشفى أو فرع مالي يعتمد على نظام مركزي حرج.",
+        },
+        {
+          p: "في المقابل، تدفع عادةً أكثر مقابل السعة نفسها، ويستغرق ربط المواقع الجديدة وقتاً أطول. فزين السعودية مثلاً تذكر مدة 30 يوم عمل للتركيب الاعتيادي لخدمة IP VPN بعد اكتمال المسح الميداني والعرض الفني، لذا اطلب الخط قبل تحديد موعد الافتتاح. وتذكّر أيضاً أن الشبكة الخاصة ليست مشفّرة بالضرورة: فخدمة MPLS تعزل بياناتك عن بيانات العملاء الآخرين، لكنها لا تشفّرها ما لم تضف التشفير بنفسك.",
+        },
+        { h2: "أي خيار يناسب شركتك؟" },
+        {
+          ul: [
+            "من مكتبين إلى خمسة مكاتب صغيرة مع خادم ملفات أو نظام ERP في المقر: نفق VPN بين المواقع، مع خط 4G/5G احتياطي في المقر الرئيسي على الأقل.",
+            "محلات أو مطاعم أو عيادات لا يمكن أن يتوقف فيها البيع أو الخدمة: SD-WAN بخطين في كل موقع، مع برنامج نقاط بيع يستطيع العمل مؤقتاً دون اتصال.",
+            "عشرة فروع أو أكثر: SD-WAN بإدارة مركزية وتصميم موحد لكل المواقع.",
+            "الاعتماد الأكبر على Microsoft 365 والتطبيقات السحابية: إنترنت محلي جيد في كل فرع، وSD-WAN إن توفر خطان، ونفق محدود لما بقي مشتركاً بين المواقع.",
+            "نظام مركزي حرج بمتطلبات صارمة لاستمرارية الخدمة: MPLS أو خط مخصص كمسار أساسي، مع نفق مشفّر عبر الإنترنت كمسار احتياطي.",
+            "مواقع نائية دون ألياف بصرية: 4G/5G أو أقمار صناعية، مع تطبيقات خفيفة ونسخة محلية من البيانات المهمة.",
+          ],
+        },
+        {
+          p: "هذه نقاط انطلاق وليست قواعد ثابتة، والجمع بين الخيارات أمر معتاد: فقد يعتمد المقر الرئيسي على MPLS والألياف البصرية، بينما تعتمد الفروع الصغيرة على الألياف و5G.",
+        },
+        { h2: "اجعل الخدمات السحابية تخرج إلى الإنترنت مباشرة" },
+        {
+          p: "من الأسباب الشائعة لبطء Microsoft 365 في الفروع تصميمٌ يرسل كل الحركة إلى المقر الرئيسي أولاً ثم إلى الإنترنت. وتنصح Microsoft بالعكس: أن تخرج حركة خدماتها من أقرب اتصال بالإنترنت، دون المرور بنفق VPN أو موقع مركزي. فاجعل النفق للأنظمة الداخلية، ودع الخدمات السحابية الموثوقة تخرج من الفرع مباشرة. وعندها يحتاج كل فرع إلى حمايته الخاصة، فطبّق سياسة واحدة لتصفية الويب ومنع الاختراق وحفظ السجلات في كل المواقع.",
+        },
+        { h2: "الأمن بين الفروع" },
+        {
+          ul: [
+            "لا تفتح كل شيء للجميع. اسمح لكل فرع بالوصول إلى الأنظمة التي يحتاجها فقط، حتى لا تنتقل برامج الفدية من محل واحد إلى جميع المواقع.",
+            "افصل الشبكات داخل الفرع: الموظفون، ونقاط البيع، والكاميرات، وشبكة Wi-Fi للزوار.",
+            "استخدم إعدادات تشفير قوية وحديثة في كل نفق، واستبدل المفاتيح المشتركة القديمة.",
+            "حدّث جدران الحماية وأبقِ اشتراكاتها سارية، ولا تجعل صفحة إدارتها متاحة من الإنترنت أبداً.",
+            "احمِ دخول الموظفين عن بُعد بالتحقق متعدد العوامل. وإن كنت تستخدم SSL VPN في FortiGate فخطط للانتقال إلى IPsec، لأن Fortinet أزالت وضع النفق في SSL VPN ابتداءً من إصدار FortiOS 7.6.3.",
+          ],
+        },
+        {
+          p: "وبالنسبة للجهات الخاضعة للضوابط الأساسية للأمن السيبراني الصادرة عن الهيئة الوطنية للأمن السيبراني، فإن تقسيم الشبكات، وتشفير البيانات أثناء نقلها بحسب تصنيفها، والتحقق متعدد العوامل للدخول عن بُعد متطلبات صريحة. وهي ممارسات جيدة لبقية المنشآت أيضاً.",
+        },
+        { h2: "خطة تنفيذ عملية" },
+        {
+          ul: [
+            "خصص لكل موقع نطاق عناوين IP مختلفاً. فاستخدام فرعين للنطاق نفسه 192.168.1.0 هو أكثر ما يعيق الربط بينهما.",
+            "اطلب الخطوط مبكراً، واطلب عنوان IP عاماً ثابتاً للمقر الرئيسي.",
+            "اختر سعة جدار الحماية في المقر بما يكفي لكل الأنفاق مجتمعة مع تفعيل خصائص الحماية، لا لموظفي المقر وحدهم.",
+            "ابدأ بفرع تجريبي واحد، واختبر نظام ERP والمكالمات والطباعة والوصول إلى الملفات في ساعات الذروة.",
+            "افصل الخط الأساسي وتأكد أن الاحتياطي يعمل مكانه. فالخط الاحتياطي الذي لم يُختبر مجرد افتراض.",
+            "طبّق التصميم المعتمد على بقية الفروع، ووثّق العناوين والخطوط وأرقام الحسابات وجهات الاتصال لدى المزوّدين.",
+            "راقب جودة الخطوط وفعّل التنبيهات، لتعرف بالعطل قبل أن يتصل بك الفرع.",
+          ],
+        },
+        { h2: "ما الذي تقارنه في عروض الأسعار؟" },
+        {
+          p: "اطلب من كل مورّد أن يفصل التكلفة لمرة واحدة (جدران الحماية والتركيب والإعداد) عن التكلفة المتكررة (الخطوط والتراخيص والدعم)، واحسب الإجمالي على ثلاث سنوات. وتحقق من ملكية الأجهزة، وما يحدث عند انتهاء الترخيص، ومن تتصل به حين ينقطع أحد الفروع، ومدة استبدال الجهاز المعطل خارج المدن الرئيسية. وقد تكون الخدمة المُدارة من المشغّل مريحة، لكن تأكد من إمكانية تغيير مزوّد الخط دون إعادة بناء الشبكة كلها.",
+        },
+        { h2: "كيف يساعدك بيت الأفكار" },
+        {
+          p: "يصمم بيت الأفكار شبكات الفروع ويربطها في جميع مناطق المملكة: مراجعة مواقعك وتطبيقاتك وخطوطك، واختيار واضح بين VPN وSD-WAN وMPLS، وتوريد جدران الحماية والسويتشات، والإعداد، واختبار التحويل إلى الخط الاحتياطي، والدعم بعد التشغيل. مقرنا في الدمام، ونعمل في الموقع أو عن بُعد بموعد مسبق. أرسل عدد الفروع وأهم التطبيقات إلى sales@thoughtshouse.com أو على الرقم ⁦+966 54 102 2995⁩ وسنقترح عليك التصميم المناسب.",
+        },
+      ],
+      sources: [
+        {
+          label: "Cisco — الفرق بين SD-WAN وMPLS",
+          url: "https://www.cisco.com/site/us/en/learn/topics/networking/what-is-the-difference-between-sd-wan-and-mpls.html",
+        },
+        {
+          label: "Microsoft Learn — مبادئ اتصال الشبكة لخدمات Microsoft 365",
+          url: "https://learn.microsoft.com/en-us/microsoft-365/networking/microsoft-365-network-connectivity-principles",
+        },
+        {
+          label: "الهيئة الوطنية للأمن السيبراني — الضوابط الأساسية للأمن السيبراني (ECC-2:2024)",
+          url: "https://cdn.nca.gov.sa/api/files/public/upload/86e09090-44e4-481f-bc28-355673607654_ECC--2024-EN.pdf",
+        },
+        {
+          label: "Fortinet — حل Secure SD-WAN",
+          url: "https://www.fortinet.com/products/sd-wan.html",
+        },
+        {
+          label: "Fortinet Community — تقنية ADVPN",
+          url: "https://community.fortinet.com/t5/FortiGate/Technical-Tip-Fortinet-Auto-Discovery-VPN-ADVPN/ta-p/195698",
+        },
+        {
+          label: "Fortinet Community — تغييرات SSL VPN ابتداءً من FortiOS 7.6.3",
+          url: "https://community.fortinet.com/fortigate-3/technical-tip-changes-on-ssl-vpn-modes-starting-from-v7-6-3-204117",
+        },
+        {
+          label: "Sophos — قائمة مزايا Sophos Firewall (PDF)",
+          url: "https://assets.sophos.com/X24WTUEQ/at/wqcgnwbmth9vsqggg8bnh5f/sophos-firewall-feature-list.pdf",
+        },
+        {
+          label: "Cisco Meraki — تراخيص MX للأمن وSD-WAN",
+          url: "https://documentation.meraki.com/Platform_Management/Product_Information/Meraki_Licensing/Co-Termination_Licensing/Meraki_MX%2F%2FZ_Security_and_SD-WAN_Licensing",
+        },
+        {
+          label: "زين السعودية — خدمة IP VPN للأعمال",
+          url: "https://sa.zain.com/en/business/fixed-connectivity/ip-vpn",
+        },
+      ],
+    },
+  },
 };

@@ -39,7 +39,8 @@ export type ArticleSlug =
   | "protect-business-email-phishing-bec"
   | "business-cctv-saudi-arabia"
   | "wifi-6-vs-6e-vs-7-business"
-  | "windows-server-2016-end-of-support";
+  | "windows-server-2016-end-of-support"
+  | "connect-branch-offices-vpn-sd-wan-mpls";
 
 interface LocalizedArticle {
   title: string;
@@ -59,6 +60,28 @@ export interface Article {
 }
 
 export const ARTICLES: Article[] = [
+  {
+    slug: "connect-branch-offices-vpn-sd-wan-mpls",
+    linkDammam: true,
+    published: "2026-12-20",
+    image: "/images/network-infrastructure-1280.webp",
+    service: "network-infrastructure",
+    content: {
+      en: {
+        title:
+          "How to Connect Branch Offices in Saudi Arabia: VPN vs SD-WAN vs MPLS",
+        metaTitle: "Branch Connectivity in Saudi Arabia: VPN, SD-WAN or MPLS",
+        description:
+          "Site-to-site VPN, SD-WAN or MPLS for your branches in Saudi Arabia? Compare cost, continuity, security and licensing, with a practical rollout plan.",
+      },
+      ar: {
+        title: "كيف تربط فروع شركتك في السعودية: VPN أم SD-WAN أم MPLS؟",
+        metaTitle: "ربط الفروع في السعودية: VPN أم SD-WAN أم MPLS؟",
+        description:
+          "هل تختار VPN أو SD-WAN أو MPLS لربط فروع شركتك في السعودية؟ مقارنة عملية للتكلفة والاستمرارية والأمن والتراخيص، مع خطة تنفيذ واضحة.",
+      },
+    },
+  },
 
   {
     "slug": "qnap-600tb-cement",
