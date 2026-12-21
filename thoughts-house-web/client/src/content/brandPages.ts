@@ -968,13 +968,13 @@ export const BRAND_PAGES: BrandPage[] = [
   {
     slug: "qnap",
     name: "QNAP",
-    services: ["cloud-backup", "it-supply"],
+    services: ["nas-storage", "cloud-backup", "it-supply"],
     content: {
       en: {
         metaTitle: "QNAP NAS Supplier in Saudi Arabia | Thoughts House",
         metaDescription:
           "QNAP NAS systems and SSD storage supplied across Saudi Arabia for backup, file sharing and large capacity projects, with supply-only or installation options.",
-        h1: "QNAP NAS Supply in Saudi Arabia",
+        h1: "QNAP NAS Storage for Businesses in Saudi Arabia",
         summary:
           "Thoughts House supplies QNAP network-attached storage (NAS) and SSD drives to organizations in Saudi Arabia, including a supply project equal to 600 TB of SSD storage for a Saudi cement company.",
         intro:
@@ -1014,10 +1014,10 @@ export const BRAND_PAGES: BrandPage[] = [
         ],
       },
       ar: {
-        metaTitle: "مورد أجهزة QNAP NAS في السعودية | بيت الأفكار",
+        metaTitle: "حلول التخزين الشبكي QNAP NAS للشركات في السعودية | بيت الأفكار",
         metaDescription:
           "توريد أجهزة QNAP NAS وأقراص SSD في جميع مناطق المملكة للنسخ الاحتياطي ومشاركة الملفات والمشاريع كبيرة السعة، توريداً فقط أو مع التركيب.",
-        h1: "توريد أجهزة QNAP NAS في السعودية",
+        h1: "توريد حلول التخزين الشبكي QNAP NAS للشركات في السعودية",
         summary:
           "يورّد بيت الأفكار أجهزة التخزين الشبكي QNAP NAS وأقراص SSD للمنشآت في المملكة، ومن ذلك مشروع توريد بسعة تعادل 600 تيرابايت من أقراص SSD لشركة إسمنت سعودية.",
         intro:

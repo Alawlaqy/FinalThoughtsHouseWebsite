@@ -20,7 +20,7 @@ import {
 } from "@/content/local";
 import { SERVICES, imageSrcSet } from "@/content/services";
 import { COMPANY } from "@/content/about";
-import { localPath, projectsPath, servicePath } from "@/seo";
+import { brandPagePath, localPath, projectsPath, servicePath } from "@/seo";
 import {
   CheckCircle2,
   ChevronLeft,
@@ -275,6 +275,23 @@ export default function LocalPage({ slug }: { slug: LocalSlug }) {
           </div>
         </section>
 
+        {["it-hardware-supplier-dammam", "it-company-dammam", "it-company-khobar"].includes(slug) && (
+          <section className="container py-12 max-w-4xl">
+            <h2 className="text-2xl font-bold text-slate-800 mb-5">
+              {lang === "ar" ? "تجهيز طلب توريد الشبكات والتخزين" : "Prepare a network and storage quotation"}
+            </h2>
+            <div className="grid sm:grid-cols-2 gap-5">
+              <a className="rounded-xl border border-slate-200 p-5 hover:border-blue-600" href={brandPagePath("cisco", lang) + "#plan"}>
+                <strong className="block mb-2 text-blue-700">{lang === "ar" ? "توريد وتركيب سويتشات سيسكو" : "Cisco switch supply and installation"}</strong>
+                {lang === "ar" ? "احسب المنافذ لكل موقع وحدّد عدد الكاميرات ونقاط الوصول التي تحتاج تغذية عبر الشبكة." : "Count ports per site and identify cameras and access points that need power over Ethernet."}
+              </a>
+              <a className="rounded-xl border border-slate-200 p-5 hover:border-blue-600" href={brandPagePath("qnap", lang) + "#plan"}>
+                <strong className="block mb-2 text-blue-700">{lang === "ar" ? "حلول التخزين الشبكي QNAP للشركات" : "QNAP network storage for businesses"}</strong>
+                {lang === "ar" ? "قدّر السعة المطلوبة من حجم الملفات الحالي ومعدل نموها ومدة الاحتفاظ بالنسخ." : "Estimate capacity from your current data volume, expected growth and backup retention period."}
+              </a>
+            </div>
+          </section>
+        )}
         {page.group === "dammam" && <ProjectsHighlight />}
 
         <QuickContact />
