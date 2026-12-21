@@ -342,7 +342,7 @@ export const BRAND_PAGES: BrandPage[] = [
     content: {
       en: {
         metaTitle:
-          "Cisco Switches, Routers & Wireless Supplier in Saudi Arabia",
+          "Cisco Networks in Saudi Arabia | Catalyst & Meraki",
         metaDescription:
           "Supply, installation and configuration of Cisco Catalyst switches, routers, wireless access points, Meraki and Secure Firewall in Saudi Arabia, with support.",
         h1: "Cisco Switches, Routers & Wireless Supplier in Saudi Arabia",
@@ -385,7 +385,7 @@ export const BRAND_PAGES: BrandPage[] = [
         ],
       },
       ar: {
-        metaTitle: "توريد مبدّلات وموجّهات Cisco في السعودية | بيت الأفكار",
+        metaTitle: "شبكات سيسكو Cisco في السعودية | Catalyst وMeraki",
         metaDescription:
           "توريد وتركيب وإعداد مبدّلات Cisco Catalyst والموجّهات ونقاط الوصول اللاسلكية وMeraki وCisco Secure Firewall في السعودية، مع الدعم.",
         h1: "توريد مبدّلات وموجّهات وشبكات Cisco اللاسلكية في السعودية",

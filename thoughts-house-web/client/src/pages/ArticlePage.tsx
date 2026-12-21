@@ -235,6 +235,31 @@ export default function ArticlePage({ slug }: { slug: ArticleSlug }) {
                       : "Microsoft 365 licensing"}
               </a>
             )}
+            {["connect-branch-offices-vpn-sd-wan-mpls", "wifi-6-vs-6e-vs-7-business", "office-wifi-planning"].includes(slug) && (
+              <a className="block mt-6 font-semibold text-[#1D4ED8] underline underline-offset-4" href={brandPagePath("cisco", lang) + "#plan"}>
+                {lang === "ar" ? "حدّد احتياجات فروعك من سويتشات سيسكو ونقاط الوصول" : "Plan Cisco switches and wireless access points for your sites"}
+              </a>
+            )}
+            {["immutable-backup", "3-2-1-backup-ransomware", "cloud-disaster-recovery-saudi-arabia"].includes(slug) && (
+              <a className="block mt-6 font-semibold text-[#1D4ED8] underline underline-offset-4" href={servicePath("nas-storage", lang) + "#plan"}>
+                {lang === "ar" ? "قدّر سعة التخزين الشبكي NAS لأرشيف النسخ الاحتياطية" : "Estimate NAS capacity for your backup archive"}
+              </a>
+            )}
+            {["how-to-choose-a-firewall", "connect-branch-offices-vpn-sd-wan-mpls"].includes(slug) && (
+              <a className="block mt-6 font-semibold text-[#1D4ED8] underline underline-offset-4" href={servicePath("firewall-installation", lang) + "#plan"}>
+                {lang === "ar" ? "حدّد متطلبات تركيب جدار الحماية وربط الفروع" : "Scope firewall installation and branch connectivity"}
+              </a>
+            )}
+            {["how-to-choose-a-nas-for-business", "nas-vs-san-vs-cloud-storage"].includes(slug) && (
+              <a className="block mt-6 font-semibold text-[#1D4ED8] underline underline-offset-4" href={brandPagePath("qnap", lang) + "#plan"}>
+                {lang === "ar" ? "احسب السعة المطلوبة لنظام تخزين QNAP" : "Estimate capacity for a QNAP storage system"}
+              </a>
+            )}
+            {["edr-vs-xdr-vs-mdr", "sme-cybersecurity-checklist-saudi-arabia", "protect-business-email-phishing-bec"].includes(slug) && (
+              <a className="block mt-6 font-semibold text-[#1D4ED8] underline underline-offset-4" href={servicePath("cybersecurity", lang) + "#plan"}>
+                {lang === "ar" ? "حدّد نطاق حماية الأجهزة والبريد الإلكتروني" : "Plan endpoint and email protection"}
+              </a>
+            )}
             {/* Related service */}
             <aside className="mt-12 p-6 sm:p-8 rounded-2xl bg-[#F8FAFC] border border-gray-100">
               <p className="text-sm font-semibold text-[#2563EB] mb-2">

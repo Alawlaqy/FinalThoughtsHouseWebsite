@@ -3,6 +3,7 @@
  * City landing page (Dammam and other cities): local services, how we serve the city,
  * office details and links to the nationwide service pages.
  */
+import { QuotePlanner } from "@/components/QuotePlanner";
 import Navbar from "@/components/Navbar";
 import QuickContact from "@/components/QuickContact";
 import ContactSection from "@/components/ContactSection";
@@ -84,7 +85,7 @@ export default function LocalPage({ slug }: { slug: LocalSlug }) {
               {c.summary}
             </p>
             <a
-              href="#contact"
+              href={slug === "cybersecurity-dammam" ? "#plan" : "#contact"}
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#2563EB] text-white font-semibold rounded-lg hover:bg-[#1D4ED8] transition-colors"
             >
               {lang === "ar" ? "اطلب عرض سعر" : "Request a quotation"}
@@ -92,6 +93,9 @@ export default function LocalPage({ slug }: { slug: LocalSlug }) {
             </a>
           </div>
         </section>
+        {slug === "cybersecurity-dammam" && (
+          <QuotePlanner key={slug} slug={slug} />
+        )}
 
         <section className="py-16 bg-white">
           <div className="container">

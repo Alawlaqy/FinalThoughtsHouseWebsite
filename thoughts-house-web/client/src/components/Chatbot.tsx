@@ -112,6 +112,7 @@ export default function Chatbot() {
 
   return (
     <div
+      data-quote-float={!isOpen ? "" : undefined}
       className={`fixed bottom-6 ${lang === "ar" ? "right-6" : "left-6"} z-40`}
     >
       {/* Chat Window */}

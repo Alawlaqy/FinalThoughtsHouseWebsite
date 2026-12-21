@@ -110,7 +110,7 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     ],
     content: {
       en: {
-        metaTitle: "Cybersecurity Company in Saudi Arabia | Thoughts House",
+        metaTitle: "Business Cybersecurity in Saudi Arabia | EDR & Email Security",
         metaDescription:
           "Cybersecurity company serving Dammam and all of Saudi Arabia: firewalls, endpoint security and EDR, network protection, MDR and security assessments.",
         name: "Cybersecurity",
@@ -183,7 +183,7 @@ export const SERVICES: Record<ServiceSlug, Service> = {
           "Tell us about your environment and we will get back to you with a recommendation.",
       },
       ar: {
-        metaTitle: "شركة أمن سيبراني في السعودية | بيت الأفكار",
+        metaTitle: "شركة أمن سيبراني في السعودية لحماية الأجهزة والبريد | بيت الأفكار",
         metaDescription:
           "حماية نقاط النهاية وجدران الحماية من الجيل التالي ومراقبة أمن الشبكات وكشف التهديدات وتقييم الأمان للشركات في الدمام وجميع مناطق المملكة.",
         name: "الأمن السيبراني",
@@ -568,7 +568,7 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     vendors: ["Synology", "QNAP", "Dell"],
     content: {
       en: {
-        metaTitle: "NAS Storage Solutions in Saudi Arabia | Thoughts House",
+        metaTitle: "NAS Storage in Saudi Arabia | QNAP, Synology & Dell",
         metaDescription:
           "NAS storage supply, installation and setup in Saudi Arabia: Synology, QNAP and Dell, with RAID, user permissions, snapshots, backup and support.",
         name: "NAS Storage",
@@ -629,7 +629,7 @@ export const SERVICES: Record<ServiceSlug, Service> = {
           "Tell us how many users you have and how much data you store, and we will recommend the right NAS and send a quote.",
       },
       ar: {
-        metaTitle: "حلول التخزين الشبكي NAS في السعودية | بيت الأفكار",
+        metaTitle: "حلول التخزين الشبكي NAS وQNAP في السعودية | بيت الأفكار",
         metaDescription:
           "توريد وتركيب وإعداد أجهزة التخزين الشبكي NAS في السعودية: Synology وQNAP وDell، مع RAID والصلاحيات واللقطات والنسخ الاحتياطي والدعم.",
         name: "التخزين الشبكي NAS",
@@ -1033,7 +1033,7 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     vendors: ["Fortinet", "Sophos", "Palo Alto Networks", "Check Point", "Cisco"],
     content: {
       en: {
-        metaTitle: "Firewall Installation & Configuration in Saudi Arabia",
+        metaTitle: "Firewall Installation in Saudi Arabia | Fortinet & Sophos",
         metaDescription:
           "Firewall supply, installation and configuration in Saudi Arabia: Fortinet FortiGate, Sophos, Palo Alto Networks, Check Point and Cisco, with VPN, policies and support.",
         name: "Firewall Installation",
@@ -1090,7 +1090,7 @@ export const SERVICES: Record<ServiceSlug, Service> = {
           "Tell us about your sites, users and internet links and we will recommend and quote the right firewall.",
       },
       ar: {
-        metaTitle: "تركيب وإعداد جدران الحماية في السعودية | بيت الأفكار",
+        metaTitle: "تركيب جدران حماية Fortinet وSophos في السعودية | بيت الأفكار",
         metaDescription:
           "توريد وتركيب وإعداد جدران الحماية من الجيل التالي في السعودية: Fortinet FortiGate وSophos وPalo Alto Networks وCheck Point وCisco، مع VPN والسياسات الأمنية والدعم.",
         name: "تركيب جدران الحماية",

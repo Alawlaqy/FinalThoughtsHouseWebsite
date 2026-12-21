@@ -134,7 +134,7 @@ export default function BrandPage({ slug }: { slug: BrandSlug }) {
                 </p>
                 <a
                   href={
-                    ["sophos", "fortinet", "qnap"].includes(slug)
+                    ["sophos", "fortinet", "qnap", "cisco"].includes(slug)
                       ? "#plan"
                       : "#contact"
                   }
@@ -144,7 +144,11 @@ export default function BrandPage({ slug }: { slug: BrandSlug }) {
                     ? lang === "ar"
                       ? "جدّد الترخيص"
                       : "Renew a license"
-                    : BRANDS_COPY[lang].cta}
+                    : slug === "cisco"
+                      ? lang === "ar"
+                        ? "خطّط لشبكتك"
+                        : "Plan your network"
+                      : BRANDS_COPY[lang].cta}
                   <Arrow className="w-4 h-4" aria-hidden="true" />
                 </a>
                 {(slug === "sophos" || slug === "fortinet") && (
