@@ -1,8 +1,11 @@
+import Fabric from "./pages/Fabric";
+import type { ReactNode } from "react";
 import NotFound from "@/pages/NotFound";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import Home from "./pages/Home";
+import "./pages/glass.css";
 import ServicePage from "./pages/ServicePage";
 import InsightsPage from "./pages/InsightsPage";
 import AboutPage from "./pages/AboutPage";
@@ -20,6 +23,24 @@ import BrandPage from "./pages/BrandPage";
 import ArticlePage from "./pages/ArticlePage";
 import LocalPage from "./pages/LocalPage";
 import { alternatePath, HOME_PATHS, langFromPath, resolveRoute } from "./seo";
+
+function PageSurface({
+  home,
+  ar,
+  children,
+}: {
+  home: boolean;
+  ar: boolean;
+  children: ReactNode;
+}) {
+  if (home) return <>{children}</>;
+  return (
+    <div className="networkSite" dir={ar ? "rtl" : "ltr"}>
+      <Fabric ar={ar} />
+      {children}
+    </div>
+  );
+}
 
 /** `path` is the request path — passed explicitly during prerendering, read from the URL in the browser. */
 function App({ path }: { path: string }) {
@@ -39,43 +60,45 @@ function App({ path }: { path: string }) {
               : HOME_PATHS[lang === "en" ? "ar" : "en"]
           }
         >
-          {!route ? (
-            <NotFound />
-          ) : route.page === "home" ? (
-            <Home />
-          ) : route.page === "service" ? (
-            <ServicePage slug={route.slug} />
-          ) : route.page === "about" ? (
-            <AboutPage />
-          ) : route.page === "coverage" ? (
-            <CoveragePage />
-          ) : route.page === "brands" ? (
-            <BrandsPage />
-          ) : route.page === "projects" ? (
-            <ProjectsPage />
-          ) : route.page === "servicesHub" ? (
-            <ServicesHubPage />
-          ) : route.page === "contact" ? (
-            <ContactPage />
-          ) : route.page === "quiz" ? (
-            <QuizPage />
-          ) : route.page === "tests" ? (
-            <TestsPage />
-          ) : route.page === "assessment" ? (
-            <AssessmentPage slug={route.slug} />
-          ) : route.page === "privacy" ? (
-            <PrivacyPage />
-          ) : route.page === "industry" ? (
-            <IndustryPage slug={route.slug} />
-          ) : route.page === "brand" ? (
-            <BrandPage slug={route.slug} />
-          ) : route.page === "local" ? (
-            <LocalPage slug={route.slug} />
-          ) : route.page === "insights" ? (
-            <InsightsPage />
-          ) : (
-            <ArticlePage slug={route.slug} />
-          )}
+          <PageSurface home={route?.page === "home"} ar={lang === "ar"}>
+            {!route ? (
+              <NotFound />
+            ) : route.page === "home" ? (
+              <Home />
+            ) : route.page === "service" ? (
+              <ServicePage slug={route.slug} />
+            ) : route.page === "about" ? (
+              <AboutPage />
+            ) : route.page === "coverage" ? (
+              <CoveragePage />
+            ) : route.page === "brands" ? (
+              <BrandsPage />
+            ) : route.page === "projects" ? (
+              <ProjectsPage />
+            ) : route.page === "servicesHub" ? (
+              <ServicesHubPage />
+            ) : route.page === "contact" ? (
+              <ContactPage />
+            ) : route.page === "quiz" ? (
+              <QuizPage />
+            ) : route.page === "tests" ? (
+              <TestsPage />
+            ) : route.page === "assessment" ? (
+              <AssessmentPage slug={route.slug} />
+            ) : route.page === "privacy" ? (
+              <PrivacyPage />
+            ) : route.page === "industry" ? (
+              <IndustryPage slug={route.slug} />
+            ) : route.page === "brand" ? (
+              <BrandPage slug={route.slug} />
+            ) : route.page === "local" ? (
+              <LocalPage slug={route.slug} />
+            ) : route.page === "insights" ? (
+              <InsightsPage />
+            ) : (
+              <ArticlePage slug={route.slug} />
+            )}
+          </PageSurface>
         </LanguageProvider>
       </ThemeProvider>
     </ErrorBoundary>

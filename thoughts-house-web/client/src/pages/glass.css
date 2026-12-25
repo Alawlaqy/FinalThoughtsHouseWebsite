@@ -1,0 +1,296 @@
+.siteMast.th {
+  position: sticky;
+  top: 0;
+  z-index: 48;
+  background: transparent;
+}
+.siteMast.th .mast {
+  background: rgba(255, 255, 255, 0.91);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 4px 22px #164e8008;
+}
+.atlas,
+.networkSite {
+  --glass: linear-gradient(120deg, #ffffffa6, #f1faff57 55%, #ffffff8a);
+  --edge: 1px solid #ffffffed;
+  --depth: 0 1px 0 #ffffffcc inset, 0 0 0 1px #3874a531, 0 10px 28px #19446914;
+  --read: #112f48;
+}
+.atlas .network .pin,
+.atlas .branches details:not([open]),
+.atlas .findTH {
+  background: var(--glass);
+  border: var(--edge);
+  box-shadow: var(--depth);
+  backdrop-filter: blur(1.25px) saturate(130%);
+  color: #082941;
+  text-shadow:
+    0 0 6px white,
+    0 1px 2px white;
+  transition:
+    background 0.22s,
+    box-shadow 0.22s,
+    transform 0.22s;
+}
+.atlas .network .pin:is(:hover, :focus-visible) {
+  background: #073763ed;
+  text-shadow: none;
+  color: white;
+}
+.atlas .branches summary:hover {
+  background: #e6f5ff8a;
+}
+.atlas .findTH {
+  background: #ffffffb5;
+}
+.atlas .findTH:focus-within {
+  background: white;
+  outline: 2px solid #0178bf;
+}
+.atlas .branches details[open] {
+  box-shadow: var(--depth);
+}
+.atlas .stories {
+  background: #062745c9;
+}
+.atlas .stories article {
+  background: linear-gradient(130deg, #0d385ba8, #0d385b73);
+  backdrop-filter: blur(2px);
+  border-color: #b9e1ff69;
+  box-shadow: inset 0 1px #ffffff36;
+}
+.atlas .chapters button {
+  padding-inline: 12px;
+  border-radius: 10px;
+  margin-top: 4px;
+}
+.atlas .chapters button:is(:hover, [aria-pressed="true"]) {
+  background: #ffffff17;
+  border: 1px solid #dbf4ff66;
+  backdrop-filter: blur(2px);
+}
+.networkSite {
+  isolation: isolate;
+  background: linear-gradient(123deg, #ebf7ff, #fff 72%) fixed;
+  color: var(--read);
+  min-height: 100vh;
+}
+.networkSite > .threads {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.networkSite > .freeze {
+  position: fixed;
+  z-index: 34;
+  top: 94px;
+  left: 1%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffffc9;
+  color: #064771;
+  box-shadow: var(--depth);
+  cursor: pointer;
+}
+.networkSite :is(section, [id]) {
+  scroll-margin-top: 96px;
+}
+.networkSite main #home {
+  background: linear-gradient(90deg, #f4fbff16 0%, #f8fcffb8 46%, #fff9);
+  border-bottom: 1px solid #9bc5e25c;
+}
+.networkSite[dir="ltr"] main #home {
+  background: linear-gradient(270deg, #f4fbff16, #f8fcffb8 46%, #fff9);
+}
+.networkSite main #home > .absolute {
+  opacity: 0.34;
+  mask-image: linear-gradient(90deg, black, transparent 60%);
+  pointer-events: none;
+}
+.networkSite[dir="ltr"] main #home > .absolute {
+  mask-image: linear-gradient(270deg, black, transparent 60%);
+}
+.networkSite main #home > .absolute > div {
+  background: #cceaff4f;
+}
+.networkSite #home .container {
+  padding-block: clamp(42px, 5vw, 86px);
+  position: relative;
+}
+.networkSite main #home h1 {
+  color: #102d46;
+  font-size: clamp(30px, 3.35vw, 58px);
+  line-height: 1.36;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.networkSite[dir="rtl"] main #home h1 {
+  letter-spacing: 0;
+  line-height: 1.52;
+  font-family: Cairo, Tahoma, sans-serif;
+}
+.networkSite main #home :is(p, ol, li, span, time) {
+  color: #284962;
+  text-wrap: pretty;
+}
+.networkSite main #home :is(nav a, a.underline) {
+  color: #005e9e;
+}
+.networkSite main #home nav a:hover {
+  text-decoration: underline;
+}
+.networkSite main #home :is(p, h1, ol) {
+  text-shadow:
+    0 0 9px white,
+    0 1px 2px white;
+}
+.networkSite main #home .bg-white {
+  background: #ffffffd6;
+  border: var(--edge);
+  box-shadow: var(--depth);
+  backdrop-filter: blur(5px);
+}
+.networkSite main :is(a, button)[class*="bg-[#2563EB]"] {
+  background: linear-gradient(115deg, #0581ce, #005999);
+  border-radius: 10px;
+  color: white;
+  box-shadow: 0 6px 18px #08639e24;
+}
+.networkSite main :is(a, button)[class*="bg-[#2563EB]"]:hover {
+  filter: brightness(1.1);
+}
+.networkSite main :is([class^="text-[#2563EB]"], [class*=" text-[#2563EB]"]) {
+  color: #0066ac;
+}
+.networkSite main [class*="text-[#64748B]"] {
+  color: #3d566b;
+}
+.networkSite main > section:not(#home):is(.bg-white, [class*="bg-[#F8FAFC]"]) {
+  background: #fafdffb5;
+}
+.networkSite main > section:not(#home)[class*="bg-[#F8FAFC]"] {
+  background: #edf7ffad;
+}
+.networkSite main > section:not(#home):has(.grid) {
+  background: #f4faff6e;
+}
+.networkSite
+  main
+  > section
+  .grid
+  > :is(article, a, div):is(
+    .bg-white,
+    [class*="bg-[#F8FAFC]"],
+    .border-gray-100
+  ),
+.networkSite main > section .container.grid > :is(article, a),
+.networkSite main > section details {
+  background: linear-gradient(130deg, #ffffffd6, #f6fcff7a);
+  backdrop-filter: blur(2px) saturate(118%);
+  border: var(--edge);
+  border-radius: 16px;
+  box-shadow: var(--depth);
+  transition:
+    box-shadow 0.2s,
+    background 0.2s;
+}
+.networkSite main > section .grid > :is(a, article):is(:hover, :focus-within) {
+  background-color: #fff;
+  box-shadow:
+    0 8px 24px #00539224,
+    0 0 0 1px #61b7e8;
+}
+.networkSite main > article.bg-white {
+  background: #f2faff8c;
+}
+.networkSite main > article > .container,
+.networkSite main > section form {
+  background: #ffffffef;
+  border: var(--edge);
+  box-shadow: var(--depth);
+  border-radius: 18px;
+  padding: clamp(19px, 3.4vw, 52px);
+}
+.networkSite main > article > .container {
+  width: min(92%, 860px);
+}
+.networkSite main > article h2 {
+  line-height: 1.52;
+}
+.networkSite main :is(input, textarea, select) {
+  background-color: #fff;
+  color: #16344c;
+}
+.networkSite footer {
+  background: #0c263c;
+}
+.networkSite footer > div:first-child {
+  background: #0d84ce;
+}
+.networkSite > main.min-h-screen {
+  background: #092c49bb;
+}
+.networkSite > main.min-h-screen > div {
+  background: #093354a6;
+  backdrop-filter: blur(4px);
+  border: 1px solid #ffffff50;
+  border-radius: 22px;
+  padding: 28px;
+}
+@media (max-width: 760px) {
+  .networkSite > .freeze {
+    top: 75px;
+    width: 32px;
+    height: 32px;
+  }
+  .networkSite main #home > .absolute {
+    opacity: 0.14;
+  }
+  .networkSite main #home .container {
+    padding-block: 52px 40px;
+  }
+  .networkSite main #home h1 {
+    font-size: 28px;
+  }
+  .networkSite main #home p {
+    font-size: 16px;
+    line-height: 1.85;
+  }
+  .networkSite main #home {
+    background-color: #ffffffa3 !important;
+  }
+  .networkSite main > section .grid > :is(a, article) {
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .atlas .network .pin,
+  .atlas .branches details:not([open]),
+  .networkSite main > section .grid > :is(article, a) {
+    background: white;
+  }
+}
+@media print {
+  .siteMast,
+  .threads,
+  .freeze {
+    display: none !important;
+  }
+}
+
+.networkSite > button.freeze:hover {
+  background: white;
+}
+.networkSite main > section form button[type="submit"],
+.networkSite .min-h-screen > button.fixed {
+  background: #066db8;
+}
+.atlas .branches details:not([open]):focus-within {
+  outline: 2px solid #006db6;
+}

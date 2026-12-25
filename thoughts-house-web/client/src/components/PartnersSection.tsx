@@ -15,10 +15,10 @@ interface Partner {
 export const partners: Partner[] = [
   { name: "Sophos", logo: "/images/partners/sophos.webp" },
   { name: "Dell", logo: "/images/partners/dell.webp" },
-  { name: "HP", logo: "/images/partners/hp.webp" },
-  { name: "Lenovo", logo: "/images/partners/lenovo.webp" },
-  { name: "AWS", logo: "/images/partners/aws.webp" },
-  { name: "Cisco", logo: "/images/partners/cisco.webp" },
+  { name: "HP", logo: "/images/partners/hp.svg" },
+  { name: "Lenovo", logo: "/images/partners/lenovo.svg" },
+  { name: "AWS", logo: "/images/partners/aws.svg" },
+  { name: "Cisco", logo: "/images/partners/cisco.svg" },
   { name: "Palo Alto Networks", logo: "/images/partners/paloalto.webp" },
   { name: "CrowdStrike", logo: "/images/partners/crowdstrike.webp" },
   { name: "Check Point", logo: "/images/partners/checkpoint.webp" },
@@ -26,18 +26,22 @@ export const partners: Partner[] = [
   { name: "Apple", logo: "/images/partners/apple.webp" },
   { name: "Microsoft", logo: "/images/partners/microsoft.webp" },
   { name: "Supermicro", logo: "/images/partners/supermicro.webp" },
-  { name: "ASUS", logo: "/images/partners/asus.webp" },
+  { name: "ASUS", logo: "/images/partners/asus.svg" },
   { name: "NVIDIA", logo: "/images/partners/nvidia.webp" },
-  { name: "Veeam", logo: "/images/partners/veeam.webp" },
+  { name: "Veeam", logo: "/images/partners/veeam.svg" },
   { name: "Microsoft Azure", logo: "/images/partners/azure.webp" },
   { name: "Veritas", logo: "/images/partners/veritas.webp" },
   { name: "Acronis", logo: "/images/partners/acronis.webp" },
-  { name: "Backblaze", logo: "/images/partners/backblaze.webp" },
+  { name: "Backblaze", logo: "/images/partners/backblaze.svg" },
   { name: "NetApp", logo: "/images/partners/netapp.webp" },
   { name: "Western Digital", logo: "/images/partners/westerndigital.webp" },
   { name: "Seagate", logo: "/images/partners/seagate.webp" },
   { name: "Pure Storage", logo: "/images/partners/purestorage.webp" },
   { name: "Buffalo", logo: "/images/partners/buffalo.webp" },
+  { name: "Fortinet", logo: "/images/partners/fortinet.svg" },
+  { name: "QNAP", logo: "/images/partners/qnap.svg" },
+  { name: "Avaya", logo: "/images/partners/avaya.svg" },
+  { name: "Huawei", logo: "/images/partners/huawei.png" },
 ];
 
 // The marquee repeats the list twice (animated by -50%) for a seamless loop; only the first copy is exposed
@@ -60,7 +64,7 @@ function PartnerCard({
         width={120}
         height={44}
         decoding="async"
-        className="max-h-[44px] max-w-[120px] object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition duration-300"
+        className="max-h-[44px] max-w-[120px] object-contain  transition duration-300"
         loading="lazy"
       />
     </div>
