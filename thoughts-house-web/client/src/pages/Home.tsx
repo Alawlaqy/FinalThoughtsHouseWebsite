@@ -14,7 +14,8 @@ import Chatbot from '@/components/Chatbot'
 import './concept.css'
 
 const paths=['services/nas-storage/','services/firewall-installation/','brands/cisco/','services/cybersecurity/','services/cloud-backup/','services/it-support-amc/']
-const logoNames=['Cisco','Dell','Palo Alto Networks','Sophos','HP','Veritas']
+const color=new Set(["cisco","hp","aws","lenovo","asus","backblaze","veeam"])
+const logos=[...partners.map(p=>color.has(p.name.toLowerCase())?{...p,logo:'/images/partners/'+p.name.toLowerCase()+'.svg'}:p),...['Fortinet','QNAP','Avaya','Huawei'].map(name=>({name,logo:'/images/partners/'+name.toLowerCase()+(name==='Huawei'?'.png':'.svg')}))]
 const studies=PROJECTS.filter(p=>p.study).sort((p,q)=>Number(q.brand==='qnap')-Number(p.brand==='qnap'))
 export default function Home(){
 const {lang,altHref,homeHref:h,dir}=useLanguage(), ar=lang==='ar'
@@ -57,8 +58,8 @@ return <div dir={dir} className="th sa atlas" id="home">
 <button className="hamb" aria-label={t('القائمة','Menu')} aria-expanded={menu} onClick={()=>{toggle(!menu);expand(false)}}>{menu?<X/>:<Menu/>}</button>
 </div></header>
 <main onClick={close}>
-<section className="kinetic">
 <Fabric ar={ar}/>
+<section className="kinetic">
 <div className="statement">
 <div className="origin"><svg width="24" height="13" viewBox="0 0 24 13" fill="currentColor" aria-hidden="true"><path d="M0 6.5L5 1v11zm24 0L19 1v11zM12 0l6 6.5-6 6.5-6-6.5zm0 3L9 6.5l3 3.5 3-3.5z" fillRule="evenodd"/></svg>{t('من الدمام، المملكة العربية السعودية','Dammam, Saudi Arabia')}</div>
 <h1>{t('نبني ونحمي','We build and protect')} <span>{t('شبكتك','your network')}</span></h1>
@@ -72,7 +73,11 @@ return <div dir={dir} className="th sa atlas" id="home">
 <a className="action" href={h+paths[solution]+'#plan'}>{tools[solution]} <Next size={17}/></a><a className="workLink" href={h+paths[solution]}>{t('تفاصيل الحل','Solution details')} <Out size={16}/></a>
 </div></dialog>
 </section>
-<div id="partners" className="makers"><div className="wrap"><a href={h+'brands/'}>{t('علامات نورّدها','Brands we supply')}<Out size={15}/></a>{logoNames.map(n=><a aria-label={n} key={n} href={h+'brands/'+n.toLowerCase().replaceAll(' ','-')+'/'}><img width="110" height="45" src={partners.find(p=>p.name===n)?.logo} alt={n}/></a>)}</div></div>
+<div id="partners" className="makers"><div className="wrap"><a href={h+'brands/'}>{t('علامات نورّدها','Brands we supply')}<Out size={15}/></a><div className="rail" dir="ltr"><div className="train">{[0,1].map(copy=><div className="fleet" key={copy} aria-hidden={copy===1||undefined}>{logos.map(({name,logo})=>{
+const slug=name.toLowerCase().replaceAll(' ','-')
+const url=h+'brands/'+slug+'/'
+return <a href={pages.some(p=>p.path===url)?url:h+'brands/'} key={name} tabIndex={copy?-1:0}><img width="116" height="52" src={logo} alt={copy?'':name}/></a>
+})}</div>)}</div></div></div></div>
 <section className="directory" id="directory"><div className="wrap">
 <div className="dirHead"><div><h2>{t('خريطة الموقع','Site map')}</h2><p>{t('اختر قسمًا أو ابحث عن خدمة أو منتج أو مقال.','Choose a section or search for a service, product or guide.')}</p></div>
 <label className="findTH"><Search size={19}/><input type="search" aria-label={t('بحث في الموقع','Search the site')} placeholder={t('ابحث عن سيسكو، تخزين، حماية…','Search Cisco, storage, security…')} value={filter} onChange={e=>search(e.target.value)}/><span aria-live="polite">{shown.length}</span></label></div>

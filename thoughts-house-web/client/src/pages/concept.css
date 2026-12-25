@@ -24,7 +24,7 @@
 .th .makers{border-bottom:1px solid #8695ad36}
 .th .makers>.wrap{display:flex;align-items:center;justify-content:space-between;gap:3vw;min-height:118px}
 .th .makers a:first-child{font-weight:700;white-space:nowrap;font-size:15px}
-.th .makers img{height:48px;width:clamp(72px,7vw,112px);object-fit:contain;filter:grayscale(1);opacity:.72;transition:.25s}
+.th .makers img{height:48px;width:clamp(72px,7vw,112px);object-fit:contain;opacity:.72;transition:.25s}
 .th .makers a:hover img{filter:none;opacity:1}
 
 .th.sa{--ink:#122b40;--paper:#ffffff;--blue:#066db8;--sand:#9bdcff;--line:#122b4026}
@@ -43,7 +43,7 @@
 .sa .stories .signature{color:var(--sand)}
 .sa .makers{border-color:var(--line)}
 .sa .makers>.wrap{min-height:126px}
-.sa .makers img{opacity:.9;filter:grayscale(1) contrast(1.3);mix-blend-mode:multiply}
+.sa .makers img{opacity:.9;mix-blend-mode:multiply}
 .sa .makers a:is([aria-label=Sophos],[aria-label=Veritas]) img{width:9vw;height:70px}
 .sa .showroom{padding-block:88px}
 .sa .split{justify-content:space-between;margin:12px 0 34px}
@@ -241,3 +241,57 @@
 .atlas[dir=rtl] .pin{direction:rtl}
 @media(min-width:761px) and (max-width:960px){.atlas[dir=ltr] h1{font-size:4.9vw}.atlas h1{font-size:6.7vw}}
 @media(max-width:760px){.atlas h1{line-height:1.34}.atlas .threads{height:50%}.atlas .statement p{font-size:14px}.atlas .kinetic{height:660px}}
+
+.atlas main{isolation:isolate;background:linear-gradient(115deg,#eef8ff,#fff 70%)}
+.atlas main .threads{position:fixed;inset:0;width:100%;height:100%;mask-image:none;z-index:-1}
+.atlas .kinetic{background:transparent;height:clamp(536px,43vw,740px);display:flex;align-items:center;padding-bottom:8%}
+.atlas .statement{width:46%;margin:0;margin-inline-start:6%;padding:0;text-align:start}
+.atlas .origin,.atlas .buttons{justify-content:flex-start}
+.atlas .statement h1{font-size:clamp(36px,4.45vw,76px);line-height:1.43}
+.atlas[dir=ltr] .statement h1{font-size:clamp(32px,3.85vw,68px);line-height:1.09}
+.atlas[dir=ltr] h1 span{display:block}
+.atlas .statement p{margin:0;max-width:29em}
+.atlas .network{inset:auto 6% 6%;height:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw}
+.atlas .network .pin{position:relative;inset:auto;transform:none;padding:20px 1.45vw;border-radius:13px;background:#ffffffde;backdrop-filter:blur(9px);box-shadow:0 6px 26px #113d6c12,0 0 0 1px #b0d4ef;transition:transform .25s,background .25s}
+.atlas .network .pin:before,.atlas .network .pin:after{display:none}
+.atlas .network .pin svg:last-child{margin-inline-start:auto}
+.atlas .network .pin:is(:hover,:focus-visible){background:#073763;transform:translateY(-4px)}
+.atlas .freeze{position:fixed;z-index:35;inset:94px auto auto 1%;opacity:.87}
+.atlas .makers{background:white;overflow:hidden}
+.atlas .makers>.wrap{display:flex;width:92%;padding:0;min-height:108px}
+.atlas .rail{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);flex:1}
+.atlas .train,.atlas .fleet{display:flex;width:max-content}
+.atlas .fleet a{width:158px;height:84px;justify-content:center}
+.atlas .fleet img{width:110px;height:58px;opacity:1;mix-blend-mode:normal}
+.atlas .train{animation:brandRun 64s linear infinite}
+@keyframes brandRun{to{transform:translateX(-50%)}}
+.atlas .rail:hover .train{animation-play-state:paused}
+.atlas .rail:focus-within,.atlas main:has(.freeze .lucide-play) .rail{overflow-x:auto;mask-image:none}
+.atlas .rail:focus-within .train,.atlas main:has(.freeze .lucide-play) .train{animation:none}
+.atlas .rail:focus-within .fleet[aria-hidden],.atlas main:has(.freeze .lucide-play) .fleet[aria-hidden]{display:none}
+.atlas .directory{background:#f5faff77}
+.atlas details{background:#ffffffed;box-shadow:0 6px 22px #0037610a}
+.atlas .stories{background:#052745e0}
+.atlas .stories article{background:#10324edd}
+.atlas .tailTH :is(#faq,#contact){background:#ffffffad}
+@media(max-width:960px){.atlas .statement{width:48%;margin-inline-start:4%}.atlas .network{inset-inline:4%}.atlas .buttons{gap:13px}.atlas .buttons a{font-size:13px}.atlas .statement p{font-size:15px}}
+@media(max-width:760px){
+.atlas .kinetic{display:block;height:710px;padding:0}
+.atlas .statement{width:94%;margin:auto;text-align:center;padding-top:28px}
+.atlas .origin,.atlas .buttons{justify-content:center}
+.atlas .statement h1{font-size:clamp(28px,8.55vw,42px);margin:8px auto}
+.atlas .statement h1 span{display:inline}
+.atlas[dir=ltr] .statement h1{font-size:clamp(24px,6.7vw,34px)}
+.atlas .statement p{font-size:14px;margin:auto;max-width:27em}
+.atlas .buttons{margin-top:14px}
+.atlas .network{grid-template-columns:1fr 1fr;gap:12px;bottom:22px}
+.atlas .network .pin{padding:15px 9px;font-size:clamp(11px,3.1vw,15px);gap:5px}
+.atlas .freeze{top:80px}
+.atlas .makers>.wrap{display:block;padding-top:15px}
+.atlas .fleet a{width:124px}.atlas .fleet img{width:92px;height:46px}
+.atlas .train{animation-duration:52s}
+}
+@media(prefers-reduced-motion:reduce){.atlas .rail{overflow-x:auto;mask-image:none}.atlas .fleet[aria-hidden]{display:none}}
+
+.atlas .fleet img[alt=Veeam],.atlas .fleet img[src$="veeam.svg"]{width:104px;height:78px}
+.atlas .fleet img[src$="lenovo.svg"]{width:90px}
