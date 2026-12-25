@@ -27,6 +27,17 @@ async function start() {
   }
   trackContactClicks();
   loadAnalytics();
+  // Reuse production GA4 only. Do not send DOM text, selectors or visitor identifiers.
+  if (location.hostname === "www.thoughtshouse.com" && window.gtag) {
+    void import("./lib/web-vitals.js").then(({onCLS,onLCP,onINP})=>{
+      for (const observe of [onCLS,onLCP,onINP]) {
+        observe(({name,value,rating})=>window.gtag?.("event","web_vital",{
+          metric_name:name,metric_value:Number(value.toFixed(4)),metric_rating:rating,
+          page_path:path.split(/[?#]/)[0],non_interaction:true
+        }))
+      }
+    }).catch(()=>{})
+  }
 
   // Article text is a separate chunk, only fetched on article pages (before hydrating, so the
   // client render matches the prerendered HTML).

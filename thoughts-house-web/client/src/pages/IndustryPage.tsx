@@ -42,7 +42,7 @@ export default function IndustryPage({ slug }: { slug: IndustrySlug }) {
             <img
               src={industry.image}
               srcSet={imageSrcSet(industry.image)}
-              sizes="100vw"
+              sizes="(max-width: 760px) 50vw, 65vw" decoding="async"
               alt=""
               width={1280}
               height={715}

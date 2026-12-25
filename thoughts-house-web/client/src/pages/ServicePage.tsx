@@ -70,7 +70,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
             <img
               src={service.image}
               srcSet={imageSrcSet(service.image)}
-              sizes="100vw"
+              sizes="(max-width: 760px) 50vw, 65vw" decoding="async"
               alt=""
               width={1920}
               height={1072}

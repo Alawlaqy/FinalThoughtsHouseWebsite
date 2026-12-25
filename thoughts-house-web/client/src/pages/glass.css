@@ -294,3 +294,11 @@
 .atlas .branches details:not([open]):focus-within {
   outline: 2px solid #006db6;
 }
+
+@media (max-width:760px),(update:slow){
+ .siteMast.th .mast{backdrop-filter:none;background:#fffffff5}
+ .atlas .network .pin,.atlas .branches details:not([open]),.atlas .findTH,.atlas .stories article,.atlas .chapters button[aria-pressed=true],.networkSite main>section .grid>:is(article,a,div):is(.bg-white,[class*="bg-[#F8FAFC]"],.border-gray-100),.networkSite main>section .container.grid>:is(article,a){backdrop-filter:none}
+ .atlas .network .pin,.atlas .branches details:not([open]){background:linear-gradient(120deg,#ffffffcc,#eefaff91 56%,#ffffffc0)}
+ .atlas .network .pin:is(:hover,:focus-visible){background:#073763ed}
+ .atlas .statement p{line-height:1.65}
+}

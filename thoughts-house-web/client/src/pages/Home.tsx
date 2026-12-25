@@ -163,8 +163,8 @@ export default function Home() {
             </h1>
             <p>
               {t(
-                "حلول الشبكات والتخزين والأمن السيبراني للشركات، من التصميم والتوريد إلى التشغيل والدعم.",
-                "Business networks, storage and cybersecurity, from design and supply to installation and support.",
+                "شركة تقنية معلومات في الدمام نخدم الشركات في أنحاء السعودية. نصمّم شبكات سيسكو ونوفّر حلول التخزين وجدران الحماية والأمن السيبراني.",
+                "Based in Dammam, we provide Cisco networking, storage, firewalls and cybersecurity for businesses across Saudi Arabia.",
               )}
             </p>
             <div className="buttons">
@@ -237,7 +237,7 @@ export default function Home() {
                     key={copy}
                     aria-hidden={copy === 1 || undefined}
                   >
-                    {logos.map(({ name, logo }) => {
+                    {logos.map(({ name, logo }, index) => {
                       const slug = name.toLowerCase().replaceAll(" ", "-");
                       const url = h + "brands/" + slug + "/";
                       return (
@@ -253,7 +253,7 @@ export default function Home() {
                           <img
                             width="116"
                             height="52"
-                            src={logo}
+                            decoding="async" loading={copy || index>7 ? "lazy":"eager"} fetchPriority="low" src={logo}
                             alt={copy ? "" : name}
                           />
                         </a>
