@@ -85,7 +85,7 @@ return <div dir={dir} className={'th '+variant} id="home">
 </div>}
 
 function Rig({active}:{active:number}){
-return <svg viewBox="0 0 650 480" aria-hidden="true" dir="ltr">
+return <svg viewBox="0 0 650 480" aria-hidden="true" direction="ltr">
 <defs>
 <linearGradient id="cap" x2="1" y2="1"><stop stopColor="#1465ba"/><stop offset=".42" stopColor="#053c80"/><stop offset="1" stopColor="#07172e"/></linearGradient>
 <linearGradient id="wall" x2="0" y2="1"><stop stopColor="#184883"/><stop offset="1" stopColor="#020b20"/></linearGradient>
