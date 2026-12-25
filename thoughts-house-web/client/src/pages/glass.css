@@ -306,7 +306,7 @@
 /* Contain layout and paint below the opening sections. Leave hash navigation
    and open forms at their true positions. */
 @media screen and (max-width:760px) {
-  html:not(:has(:target)) .networkSite main>section:nth-of-type(n+3):not(:focus-within),
+  html:not(:has(:target)) .networkSite main>section:nth-of-type(n+2):not(:has([data-quote-float])):not(:focus-within),
   html:not(:has(:target)) .atlas main>.stories,
   html:not(:has(:target)) .atlas main>.tailTH:not(:focus-within) {
     content-visibility:auto;
@@ -314,4 +314,12 @@
   }
   .networkSite main #home :is(p,h1,ol) {text-shadow:0 1px 2px #fff}
   .networkSite main #home>.absolute {mask-image:none;opacity:.095}
+}
+
+@media screen and (max-width:760px){
+  .networkSite main #home>.absolute{mask-image:linear-gradient(90deg,black,transparent 60%);opacity:.14}
+  .networkSite[dir=ltr] main #home>.absolute{mask-image:linear-gradient(270deg,black,transparent 60%)}
+  .networkSite main #home>.absolute img{object-fit:cover}
+  .networkSite main #home .container{contain:layout}
+  html:not(:has(:target)) :is(.networkSite,.atlas) footer{content-visibility:auto;contain-intrinsic-block-size:auto 920px}
 }

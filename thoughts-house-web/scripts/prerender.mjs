@@ -35,7 +35,7 @@ const template = built
       return '<style>' + css + '</style>';
     })
   .replace(/<script type="module" crossorigin src="(\/assets\/[\w.-]+\.js)"><\/script>/,
-    (_, url) => `<link rel="modulepreload" crossorigin href="${url}">
+    (_, url) => `<link rel="preload" as="script" fetchpriority="low" crossorigin href="${url}">
     <script type="module">
       let loaded = false;
       function boot() {
@@ -48,8 +48,17 @@ const template = built
         addEventListener(event, boot, {once:true, capture:true});
       if (document.hidden) boot();
       else {
-        requestAnimationFrame(() => requestAnimationFrame(boot));
-        setTimeout(boot, 350);
+        if (window.PerformanceObserver?.supportedEntryTypes?.includes("paint")) {
+          const observer = new PerformanceObserver(list => {
+            if (!list.getEntriesByName("first-contentful-paint").length) return;
+            observer.disconnect();
+            boot();
+          });
+          observer.observe({type:"paint", buffered:true});
+        } else {
+          requestAnimationFrame(() => requestAnimationFrame(boot));
+        }
+        setTimeout(boot, 1200);
       }
     </script>`);
 const datesFile = path.join(root, "scripts", "page-dates.json");
