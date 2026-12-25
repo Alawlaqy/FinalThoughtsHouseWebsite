@@ -302,3 +302,16 @@
  .atlas .network .pin:is(:hover,:focus-visible){background:#073763ed}
  .atlas .statement p{line-height:1.65}
 }
+
+/* Contain layout and paint below the opening sections. Leave hash navigation
+   and open forms at their true positions. */
+@media screen and (max-width:760px) {
+  html:not(:has(:target)) .networkSite main>section:nth-of-type(n+3):not(:focus-within),
+  html:not(:has(:target)) .atlas main>.stories,
+  html:not(:has(:target)) .atlas main>.tailTH:not(:focus-within) {
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 700px;
+  }
+  .networkSite main #home :is(p,h1,ol) {text-shadow:0 1px 2px #fff}
+  .networkSite main #home>.absolute {mask-image:none;opacity:.095}
+}
