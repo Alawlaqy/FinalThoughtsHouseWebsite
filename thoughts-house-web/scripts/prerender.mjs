@@ -73,8 +73,10 @@ for (const route of ROUTES) {
 
   const hero = body.match(/<img [^>]*srcSet="([^"]+)" sizes="([^"]+)"[^>]*fetchPriority="high"/i);
   const imageHint = hero ? `<link rel="preload" as="image" imagesrcset="${hero[1]}" imagesizes="${hero[2]}" fetchpriority="high">` : "";
+  const fonts = route.lang === 'ar' ? ['cairo-arabic','cairo-latin'] : ['montserrat-latin'];
+  const fontHints = fonts.map(name => `<link rel="preload" as="font" href="/fonts/${name}-wght-normal.woff2" type="font/woff2" crossorigin>`).join("");
   const html = template
-    .replace('<!--seo-head-->', () => imageHint + '<!--seo-head-->')
+    .replace('<!--seo-head-->', () => fontHints + imageHint + '<!--seo-head-->')
     .replace(/<html lang="en" dir="ltr">/, `<html lang="${route.lang}" dir="${route.lang === "ar" ? "rtl" : "ltr"}">`)
     // function replacers so "$" in content is never treated as a replacement pattern
     .replace(/<!--seo-head-->[\s\S]*?<!--\/seo-head-->/, () => head)
