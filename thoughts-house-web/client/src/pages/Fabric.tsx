@@ -1,22 +1,7 @@
 import {useEffect,useRef,useState} from 'react'
 import {Pause,Play} from 'lucide-react'
 
-type Point={x:number,y:number,z:number}
-const pi=Math.PI, tau=2*pi, {cos,sin,sqrt}=Math
-function mesh(n:number){
- const nodes=Array.from({length:n},(_,i)=>{
-  const y=1-(2*i+1)/n,r=sqrt(1-y*y),a=i*2.399963+.03*sin(i*13)
-  return {x:r*cos(a),y,z:r*sin(a)}
- })
- const edges:number[][]=[]
- nodes.forEach((p,i)=>{
-  for(let j=0;j<i;j++){
-   const q=nodes[j]
-   if((p.x-q.x)**2+(p.y-q.y)**2+(p.z-q.z)**2<18/n)edges.push([i,j])
-  }
- })
- return {nodes,edges}
-}
+const {sin,cos,PI}=Math
 export default function Fabric({ar}:{ar:boolean}){
  const ref=useRef<HTMLCanvasElement>(null)
  const [stop,pause]=useState(false)
@@ -32,85 +17,103 @@ export default function Fabric({ar}:{ar:boolean}){
   if(!ctx)return
   const g=ctx,s=state.current, hero=el.parentElement!.querySelector<HTMLElement>('.kinetic')!
   let w=0,h=0,mobile=false,frame=0,last=0,tx=0,ty=0
-  let net=mesh(innerWidth<761?200:420)
+  let height=0,hover=0,presence=0
   const halo=document.createElement('canvas')
   halo.width=halo.height=64
   const c=halo.getContext('2d')!,light=c.createRadialGradient(32,32,0,32,32,32)
   light.addColorStop(0,'white');light.addColorStop(.14,'#dcfbff');light.addColorStop(.24,'#00bcff');light.addColorStop(1,'#0094ff00')
   c.fillStyle=light;c.fillRect(0,0,64,64)
   function draw(){
-   const t=s.time,scroll=s.scroll,blend=Math.min(1,scroll/550)
-   const side=ar?1:-1
-   const X=w*(.5-(mobile?0:side*(.225-.32*blend))+s.x*.022)
-   const Y=(mobile?461:82+hero.offsetHeight*.405)*(1-blend)+blend*h*.54+s.y*15
-   const R=(mobile?Math.min(w*.295,122):Math.min(w*.158,hero.offsetHeight*.335))*(1+blend*.76)
-   const yaw=t*.112+s.x*.57+scroll*.0019, tilt=-.32+s.y*.4+.14*sin(t*.35+scroll*.002)
-   const a=cos(yaw),b=sin(yaw),d=cos(tilt),e=sin(tilt)
-   function project({x,y,z}:Point){
-    const u=x*a-z*b,v=x*b+z*a,depth=v*d+y*e,k=R*4/(4-depth)
-    return {x:X+u*k,y:Y+(y*d-v*e)*k,z:depth}
-   }
-   function dot(x:number,y:number,r:number){g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
-   function glow(x:number,y:number,r:number){g.drawImage(halo,x-r,y-r,r*2,r*2)}
+   const t=s.time, travel=s.scroll, mix=Math.min(1,travel/530)
+   const speed=Math.min(1,Math.abs(scrollY-travel)/120)
+   const phase=t*.53+travel*.004, side=ar?1:-1
+   const cols=mobile?23:48, rows=mobile?16:23
+   const range=height*(1-mix)+h*mix
+   const origin=(mobile?68:82)*(1-mix)
+   const mx=w*(s.x+1)*.5,my=h*(s.y+1)*.5
+   function spark(x:number,y:number,r:number){g.drawImage(halo,x-r,y-r,r*2,r*2)}
+   function dot(x:number,y:number,r:number){g.beginPath();g.arc(x,y,r,0,PI*2);g.fill()}
    g.clearRect(0,0,w,h)
-   g.save();g.globalAlpha=1-blend*.56
-   const wash=g.createRadialGradient(X,Y,0,X,Y,R*1.75)
-   wash.addColorStop(0,'#86daff80');wash.addColorStop(.58,'#59bfff64');wash.addColorStop(1,'#a4dfff00')
-   g.fillStyle=wash;dot(X,Y,R*1.75)
-   // Fibre paths radiate from the same hub toward the four service controls.
-   for(let i=0;i<42;i++){
-    const u=i/41, end=w*(ar?u:1-u), drift=sin(u*5+t*.5+scroll*.003)*R*.21
-    const y=mobile?634:82+hero.offsetHeight*.91
-    const ey=y+drift+blend*(h*.77-y)
-    g.beginPath();g.moveTo(X,Y)
-    g.bezierCurveTo(X+side*R*(u-.6)*4,Y+R*1.65,end-side*R*.7,ey-R*.62,end+side*R*.7,ey+R*.87)
-    g.lineWidth=.85;g.strokeStyle=i%4?'#168fe534':'#0274cc69';g.stroke()
-   }
-   const points=net.nodes.map(project)
-   for(const front of [false,true]){
-    if(front){
-     const skin=g.createRadialGradient(X-R*.42,Y-R*.54,R*.04,X,Y,R*1.033)
-     skin.addColorStop(0,'#faffffb8');skin.addColorStop(.57,'#73d5ff80');skin.addColorStop(.92,'#0878d4ad');skin.addColorStop(1,'#003975cc')
-     g.fillStyle=skin;dot(X,Y,R*1.033)
-    }
-    g.lineWidth=front?.93:.55;g.strokeStyle=front?'#005591a6':'#298cd85e'
-    g.beginPath()
-    for(const [i,j] of net.edges){
-     const p=points[i],q=points[j]
-     if((p.z+q.z>0)!==front)continue
-     g.moveTo(p.x,p.y);g.lineTo(q.x,q.y)
-    }
-    g.stroke()
-    points.forEach((p,i)=>{
-     if((p.z>0)!==front)return
-     g.fillStyle=front?'#064779':'#41afff';dot(p.x,p.y,front?1.4+p.z:1)
-     if(i%13===0&&front)glow(p.x,p.y,10+5*sin(t*2+i))
+   // The perspective grid widens toward the viewer. Scroll advances the wave and its light pulses.
+   const grid=Array.from({length:rows+1},(_,j)=>{
+    const z=j/rows,k=1/(1-.57*z)
+    return Array.from({length:cols+1},(_,i)=>{
+     const u=(i/cols-.5)*1.24
+     const x=.5+u*k+.034*sin(z*5+phase)+.06*s.x*(z-.4)
+     const ridge=sin(u*9+z*3.4-phase*.65)*.13+cos(u*5-z*6+phase*.8)*.074
+     const lift=(mobile?.42:.24+.31*u)*(1-mix)+.14*mix
+     const y=lift+.34*z*k+ridge*(mobile?.63:1)+s.y*.09*z
+     const px=(.5+(x-.5)*side)*w,py=origin+range*y
+     const near=presence*Math.exp(-((px-mx)**2+(py-my)**2)/15500)
+     return {x:px,y:py-24*near,z,near}
     })
-    for(let j=0;j<5;j++){
-     const axis=-.84+j*.42+.16*s.y+.12*sin(t*.25+j),k=1.16+j*.094
-     const orbit=(u:number)=>{
-      const x=k*cos(u),y=k*sin(u)*(.21+.09*cos(j+t*.23+s.x)),z=k*sin(u)*.94,f=R*5/(5-z)
-      return [X+f*(x*cos(axis)-y*sin(axis)),Y+f*(x*sin(axis)+y*cos(axis))]
+   })
+   for(let j=0;j<=rows;j++){
+    const line=grid[j],z=j/rows
+    const alpha=.18+.33*sin(z*PI)+.19*speed
+    g.strokeStyle='rgba(0,112,198,'+alpha+')';g.lineWidth=.6+z*.95
+    g.beginPath()
+    line.forEach((p,i)=>{
+     if(i){g.moveTo(line[i-1].x,line[i-1].y);g.lineTo(p.x,p.y)}
+     if(j){
+      g.moveTo(p.x,p.y);g.lineTo(grid[j-1][i].x,grid[j-1][i].y)
+      if(i){g.lineTo(line[i-1].x,line[i-1].y)}
      }
+    })
+    g.stroke()
+    if(j){
+     g.fillStyle='rgba(14,154,237,'+(.035+.068*sin(phase+z*5)**2)+')'
      g.beginPath()
-     for(let i=0;i<=84;i++){
-      const [x,y]=orbit(pi*(i/84+(front?0:1)))
-      if(i)g.lineTo(x,y);else g.moveTo(x,y)
+     for(let i=1;i<cols;i++){
+      if((i*7+j*3)%5>1)continue
+      g.moveTo(line[i-1].x,line[i-1].y);g.lineTo(line[i].x,line[i].y);g.lineTo(grid[j-1][i].x,grid[j-1][i].y)
      }
-     g.strokeStyle=front?'#0076cfac':'#0b88d95c';g.lineWidth=front?1.28:.9;g.stroke()
-     const u=(t*(.56+j*.097)+j*2.45+scroll*.004)%tau
-     if((u<pi)===front){
-      const [x,y]=orbit(u)
-      g.fillStyle='#00539a';dot(x,y,5);glow(x,y,15)
-      for(let i=1;i<20;i++){const [px,py]=orbit(u-i*.015);g.fillStyle='#00a9ff';dot(px,py,2-i*.096)}
-     }
+     g.fill()
+    }
+    line.forEach((p,i)=>{
+     if(p.x< -30||p.x>w+30||p.y<0||p.y>h+30)return
+     const hub=(i*13+j*7)%31===0
+     g.fillStyle=hub?'#005596':'#0874bfc4'
+     dot(p.x,p.y,(hub?4:.95)+z+p.near*1.9)
+     if(hub||p.near>.8)spark(p.x,p.y,12+6*sin(phase*2+i)+7*p.near)
+    })
+    if(j%2===0){
+     const a=((t*.096+travel*.00042+j*.313)%1)*cols
+     const index=Math.floor(a),p=line[index],q=line[index+1]
+     const x=p.x+(q.x-p.x)*(a-index),y=p.y+(q.y-p.y)*(a-index)
+     spark(x,y,17+speed*10)
     }
    }
-   g.restore()
+   // Elevated routes carry packets between distant junctions.
+   for(let i=0;i<7;i++){
+    const p=grid[3+i%5][Math.floor(cols*(.04+i*.079))]
+    const q=grid[6+(i*3)%8][Math.floor(cols*(.35+i*.1))]
+    const arch=range*(.17+.065*cos(i+phase))
+    const at=(v:number)=>[p.x+(q.x-p.x)*v,p.y+(q.y-p.y)*v-4*arch*v*(1-v)]
+    g.beginPath();g.moveTo(p.x,p.y);g.quadraticCurveTo((p.x+q.x)/2,(p.y+q.y)/2-2*arch,q.x,q.y)
+    g.strokeStyle='#007bcc85';g.lineWidth=1.25;g.stroke()
+    for(const point of [p,q]){
+     g.fillStyle='#005795';dot(point.x,point.y,5);spark(point.x,point.y,mobile?10:15)
+    }
+    const v=(t*.18+travel*.00065+i*.38)%1
+    const [x,y]=at(v)
+    g.fillStyle='#0097ea'
+    for(let n=1;n<14&&n*.006<v;n++){const [a,b]=at(v-n*.006);dot(a,b,2.6-n*.16)}
+    spark(x,y,19)
+   }
+   // Fade only the reading area of the opening frame.
+   if(mix<1){
+    g.save()
+    g.translate(mobile?w*.5:w*(ar?.75:.25),mobile?184:origin+height*.39)
+    g.scale(w*(mobile?.86:.43),height*(mobile?.33:.55))
+    const fog=g.createRadialGradient(0,0,0,0,0,1)
+    fog.addColorStop(0,'#fff');fog.addColorStop(.57,'#ffffffe5');fog.addColorStop(1,'#ffffff00')
+    g.globalAlpha=.93*(1-mix);g.fillStyle=fog;g.fillRect(-1,-1,2,2);g.restore()
+   }
   }
   function size(){
    w=el.clientWidth;h=el.clientHeight
-   if(mobile!==(w<761)){mobile=w<761;net=mesh(mobile?200:420)}
+   mobile=w<761;height=hero.offsetHeight
    const ratio=Math.min(devicePixelRatio,mobile?1.5:1.6)
    el.width=w*ratio;el.height=h*ratio;g.setTransform(ratio,0,0,ratio,0,0);draw()
   }
@@ -118,11 +121,11 @@ export default function Fabric({ar}:{ar:boolean}){
    frame=requestAnimationFrame(loop)
    if(now-last<(mobile?32:22))return
    const dt=Math.min(.06,(now-last)/1000),ease=1-Math.exp(-dt*6)
-   last=now;s.time+=dt;s.x+=(tx-s.x)*ease;s.y+=(ty-s.y)*ease;s.scroll+=(Math.max(scrollY,0)-s.scroll)*ease
+   presence+=(hover-presence)*ease;last=now;s.time+=dt;s.x+=(tx-s.x)*ease;s.y+=(ty-s.y)*ease;s.scroll+=(Math.max(scrollY,0)-s.scroll)*ease
    draw()
   }
-  function move(ev:PointerEvent){if(ev.pointerType==='mouse'){tx=ev.clientX/w*2-1;ty=ev.clientY/h*2-1}}
-  function reset(){tx=ty=0}
+  function move(ev:PointerEvent){if(ev.pointerType==='mouse'){hover=1;tx=ev.clientX/w*2-1;ty=ev.clientY/h*2-1}}
+  function reset(){hover=0;tx=ty=0}
   size()
   if(!stop)frame=requestAnimationFrame(loop)
   window.addEventListener('resize',size);window.addEventListener('pointermove',move);document.addEventListener('pointerleave',reset)

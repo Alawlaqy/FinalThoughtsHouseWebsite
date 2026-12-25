@@ -252,7 +252,7 @@
 .atlas[dir=ltr] h1 span{display:block}
 .atlas .statement p{margin:0;max-width:29em}
 .atlas .network{inset:auto 6% 6%;height:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4vw}
-.atlas .network .pin{position:relative;inset:auto;transform:none;padding:20px 1.45vw;border-radius:13px;background:#ffffffde;backdrop-filter:blur(9px);box-shadow:0 6px 26px #113d6c12,0 0 0 1px #b0d4ef;transition:transform .25s,background .25s}
+.atlas .network .pin{position:relative;inset:auto;transform:none;padding:20px 1.45vw;border-radius:13px;background:#ffffffbf;backdrop-filter:blur(2px);box-shadow:0 6px 26px #113d6c12,0 0 0 1px #b0d4ef;transition:transform .25s,background .25s}
 .atlas .network .pin:before,.atlas .network .pin:after{display:none}
 .atlas .network .pin svg:last-child{margin-inline-start:auto}
 .atlas .network .pin:is(:hover,:focus-visible){background:#073763;transform:translateY(-4px)}
@@ -269,11 +269,11 @@
 .atlas .rail:focus-within,.atlas main:has(.freeze .lucide-play) .rail{overflow-x:auto;mask-image:none}
 .atlas .rail:focus-within .train,.atlas main:has(.freeze .lucide-play) .train{animation:none}
 .atlas .rail:focus-within .fleet[aria-hidden],.atlas main:has(.freeze .lucide-play) .fleet[aria-hidden]{display:none}
-.atlas .directory{background:#f5faff77}
-.atlas details{background:#ffffffed;box-shadow:0 6px 22px #0037610a}
-.atlas .stories{background:#052745e0}
+.atlas .directory{background:#f5faff35}
+.atlas details{background:#ffffffcc;box-shadow:0 6px 22px #0037610a}
+.atlas .stories{background:#052745cd}
 .atlas .stories article{background:#10324edd}
-.atlas .tailTH :is(#faq,#contact){background:#ffffffad}
+.atlas .tailTH :is(#faq,#contact){background:#ffffff97}
 @media(max-width:960px){.atlas .statement{width:48%;margin-inline-start:4%}.atlas .network{inset-inline:4%}.atlas .buttons{gap:13px}.atlas .buttons a{font-size:13px}.atlas .statement p{font-size:15px}}
 @media(max-width:760px){
 .atlas .kinetic{display:block;height:710px;padding:0}
@@ -295,3 +295,11 @@
 
 .atlas .fleet img[alt=Veeam],.atlas .fleet img[src$="veeam.svg"]{width:104px;height:78px}
 .atlas .fleet img[src$="lenovo.svg"]{width:90px}
+
+.atlas .branches details[open]{background:#fffffff7}
+.atlas .dirHead>div{text-shadow:0 1px 4px white,0 0 12px white}
+.atlas .network .pin{border:1px solid #8ebedd96;box-shadow:0 7px 20px #003d7417,inset 0 1px white}
+.atlas summary{box-shadow:inset 0 1px white;border-radius:12px}
+.atlas summary:hover{background:#e3f4ffdc}
+.atlas .branches{gap:20px}
+.atlas .chapters button[aria-pressed=true]{background:#0c375d99}
