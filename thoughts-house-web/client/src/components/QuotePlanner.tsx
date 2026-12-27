@@ -25,6 +25,8 @@ export function QuotePlanner({ slug }: { slug: string }) {
   const kind = kinds[slug as keyof typeof kinds];
   const [values, setValues] = useState<string[]>(["", "", ""]);
   const [product, setProduct] = useState("");
+  const [growth, setGrowth] = useState(20);
+  const [priority, setPriority] = useState(0);
   const [reserve, setReserve] = useState(20);
   const [inspection, setInspection] = useState(false);
   const [failover, setFailover] = useState(false);
@@ -91,7 +93,35 @@ export function QuotePlanner({ slug }: { slug: string }) {
   const capacity = Math.ceil(a * Math.pow(1 + b / 100, c) * 100 - 1e-9) / 100;
   const localNAS = slug === "nas-storage";
   const target = Math.ceil(capacity * 10000 / (100 - reserve) - 1e-8) / 100;
-  const plan = localNAS
+  const cisco = kind === "cisco";
+  const security = kind === "security";
+  const switching = cisco && scope?.choice === 0;
+  const choice = scope?.choice ?? 0;
+  const options = security ? [
+    [tr("Endpoint detection (EDR)", "الكشف والاستجابة EDR"), tr("Cross-system detection (XDR)", "ربط تنبيهات الأنظمة XDR"), tr("Managed response (MDR)", "استجابة مُدارة MDR")],
+    ["Microsoft 365", "Google Workspace", tr("Other platform", "منصة أخرى")],
+    [tr("Recovery readiness", "جاهزية الاستعادة"), tr("Network security", "أمن الشبكة"), tr("Access review", "مراجعة الصلاحيات")]
+  ][choice] : cisco && !switching ? [
+    tr("New deployment", "تأسيس جديد"), tr("Expansion", "توسعة"), tr("Replacement", "استبدال")
+  ] : [];
+  const extra = Math.ceil(b * growth / 100);
+  const ports = b + extra;
+  const plan = switching
+    ? tr(
+        `${ports} access ports including ${extra} spare (+${growth}%). Check PoE wattage, uplinks and cabinet layout separately.`,
+        `${ports} منفذ وصول، منها ${extra} للتوسّع (+${growth}%). راجع قدرة PoE ووصلات الربط وتوزيع الخزائن بشكل مستقل.`
+      )
+    : cisco || security ? [
+        options[priority],
+        ...(security ? [
+          [tr("Separate server and workstation licences.", "افصل تراخيص الخوادم عن أجهزة الموظفين."), tr("Identify email and firewall integrations.", "حدّد تكامل البريد وجدار الحماية."), tr("Specify monitoring hours and escalation contacts.", "حدّد ساعات المراقبة ومسؤولي التصعيد.")][priority],
+          tr("Check shared mailbox coverage and phishing protection.", "راجع تغطية الصناديق المشتركة والحماية من التصيّد."),
+          [tr("Include a restore test.", "أدرج اختبار استعادة."), tr("Include a firewall policy review.", "أدرج مراجعة سياسات جدار الحماية."), tr("Review administrator roles.", "راجع صلاحيات المسؤولين.")][priority]
+        ].slice(choice, choice+1) : [choice === 1
+          ? tr("Confirm coverage with a floor plan and site survey.", "تحقق من التغطية بمخطط الأدوار والمعاينة الميدانية.")
+          : tr("Check failover and encrypted link capacity.", "راجع الاتصال الاحتياطي وسعة الربط المشفّر.")])
+      ].join(" · ")
+    : localNAS
     ? tr(`Plan for ${target} TB usable with ${reserve}% free, before snapshots and separate backups.`,
          `السعة القابلة للاستخدام ${target} تيرابايت لإبقاء ${reserve}% فارغة، قبل اللقطات والنسخ المستقلة.`)
     : fw ? [
@@ -247,7 +277,7 @@ export function QuotePlanner({ slug }: { slug: string }) {
           }}
         >
           {scope && (
-            <ScopeFields scope={scope} reset={() => setValues(["", "", ""])} />
+            <ScopeFields scope={scope} reset={() => { setValues(["", "", ""]); setPriority(0); }} />
           )}
           <div className="grid sm:grid-cols-3 gap-4">
             {labels.length === 2 && (
@@ -315,17 +345,27 @@ export function QuotePlanner({ slug }: { slug: string }) {
               </label>
             ))}
           </div>
-          {(localNAS || fw) && (
+          {(localNAS || fw || cisco || security) && (
             <div className="mt-5 border-t border-slate-200 pt-4 grid sm:grid-cols-2 gap-4 text-sm text-slate-800">
               <label className="font-semibold">
                 {tr("Service area", "منطقة الخدمة")}
                 <select className="mt-2 block w-full rounded-lg bg-white border border-slate-300 p-3 text-base" value={city} onChange={e => setCity(e.target.value)}>
                   <option value="">{tr("Optional", "اختياري")}</option>
                   {["Dammam", "Al Khobar", "Dhahran", "Jubail", "Other"].map((name,i) =>
-                    <option value={name} key={name}>{tr(name, ["الدمام","الخبر","الظهران","الجبيل","أخرى"][i])}</option>)}
+                    <option value={ar && (security || cisco) ? ["الدمام","الخبر","الظهران","الجبيل","أخرى"][i] : name} key={name}>{tr(name, ["الدمام","الخبر","الظهران","الجبيل","أخرى"][i])}</option>)}
                 </select>
               </label>
-              {localNAS ? <label className="font-semibold">
+              {switching ? <label className="font-semibold">
+                {tr("Extra ports for growth", "منافذ إضافية للتوسّع")}
+                <select className="mt-2 block w-full rounded-lg bg-white border border-slate-300 p-3 text-base" value={growth} onChange={e => setGrowth(Number(e.target.value))}>
+                  {[0,10,20,30].map(n => <option key={n} value={n}>{n}%</option>)}
+                </select>
+              </label> : (security || cisco) ? <label className="font-semibold min-w-0">
+                {security ? [tr("Coverage", "نوع الحماية"), tr("Mail platform", "منصة البريد"), tr("Review priority", "أولوية المراجعة")][choice] : tr("Project type", "نوع المشروع")}
+                <select className="mt-2 block w-full rounded-lg bg-white border border-slate-300 p-3 text-base" value={priority} onChange={e => setPriority(Number(e.target.value))}>
+                  {options.map((name,i) => <option key={i} value={i}>{name}</option>)}
+                </select>
+              </label> : localNAS ? <label className="font-semibold">
                 {tr("Free space after growth", "المساحة الفارغة بعد النمو")}
                 <select className="mt-2 block w-full rounded-lg bg-white border border-slate-300 p-3 text-base" value={reserve} onChange={e => setReserve(Number(e.target.value))}>
                   {[10,20,30].map(n => <option key={n} value={n}>{n}%</option>)}

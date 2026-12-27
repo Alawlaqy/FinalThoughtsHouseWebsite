@@ -136,6 +136,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
             >
               {slug === "nas-storage" ? (lang === "ar" ? "احسب السعة واطلب عرضًا" : "Calculate storage and get a quote")
                 : slug === "firewall-installation" ? (lang === "ar" ? "حدّد متطلبات جدار الحماية" : "Plan your firewall")
+                : slug === "cybersecurity" ? (lang === "ar" ? "حدّد نطاق الحماية" : "Plan your protection")
                 : CTA_LABELS[
                   slug === "it-supply"
                     ? "quote"

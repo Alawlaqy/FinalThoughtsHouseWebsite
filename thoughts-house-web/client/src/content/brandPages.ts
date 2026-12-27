@@ -342,19 +342,19 @@ export const BRAND_PAGES: BrandPage[] = [
     content: {
       en: {
         metaTitle:
-          "Cisco Networks in Saudi Arabia | Catalyst & Meraki",
+          "Cisco Switch Supplier in Saudi Arabia | Catalyst & Meraki",
         metaDescription:
-          "Supply, installation and configuration of Cisco Catalyst switches, routers, wireless access points, Meraki and Secure Firewall in Saudi Arabia, with support.",
-        h1: "Cisco Switches, Routers & Wireless Supplier in Saudi Arabia",
+          "Plan Cisco switches, Wi-Fi and branch routers in Dammam and Al Khobar. Estimate ports and get a quote covering hardware, licences and installation.",
+        h1: "Cisco switches and branch networks in Saudi Arabia",
         summary:
-          "Thoughts House supplies, installs and configures Cisco Catalyst switches, routers, Catalyst and Meraki wireless and Cisco Secure Firewall for organizations across Saudi Arabia, and supports them after go-live.",
+          "Count the ports your team uses today and reserve room for new desks, phones and access points. We supply and configure Cisco networks from Dammam for businesses across Saudi Arabia.",
         intro:
-          "We design Cisco networks around your sites and users, supply the right models, configure them properly and keep them maintained.",
+          "For an office in Al Khobar, we start with a floor plan and the devices in each cabinet. For a multi-site rollout, we also review how each branch connects, who manages changes and when support renews.",
         linesTitle: EN_LINES_TITLE("Cisco"),
         lines: [
           {
             title: "Catalyst switches",
-            text: "Access, distribution and core switching with PoE for phones, cameras and access points.",
+            text: "Compare 24 and 48 access ports per cabinet. Check uplink capacity separately and match the switch power budget to the combined demand of phones, cameras and access points.",
           },
           {
             title: "Routers",
@@ -372,8 +372,20 @@ export const BRAND_PAGES: BrandPage[] = [
             title: "Cisco Secure Firewall",
             text: "Next-generation firewalls for perimeter and branch security.",
           },
+          {
+            title: "Licensing and support",
+            text: "Request separate prices for equipment, installation and recurring subscriptions. For renewals, share the product family, quantity and desired term without sending licence keys.",
+          },
         ],
         faq: [
+          {
+            q: "How many switches do I need for 40 devices?",
+            a: "With one port per device and 20% extra capacity, plan for 48 access ports. One 48-port switch may fit a single cabinet. Separate floors, redundancy, uplinks and PoE demand can change the design.",
+          },
+          {
+            q: "Should we choose Catalyst or Meraki?",
+            a: "If you need specific switching features, start with the Catalyst model and its management options. If one team runs several branches, compare Meraki dashboard workflows and subscription costs. Some Catalyst models also support cloud management.",
+          },
           {
             q: "Do you supply and configure Cisco switches in Saudi Arabia?",
             a: "Yes. We supply Cisco Catalyst and Meraki switches across Saudi Arabia and configure VLANs, routing, PoE and security to your design.",
@@ -385,19 +397,19 @@ export const BRAND_PAGES: BrandPage[] = [
         ],
       },
       ar: {
-        metaTitle: "شبكات سيسكو Cisco في السعودية | Catalyst وMeraki",
+        metaTitle: "توريد سويتشات سيسكو في السعودية | Catalyst وMeraki",
         metaDescription:
-          "توريد وتركيب وإعداد مبدّلات Cisco Catalyst والموجّهات ونقاط الوصول اللاسلكية وMeraki وCisco Secure Firewall في السعودية، مع الدعم.",
-        h1: "توريد مبدّلات وموجّهات وشبكات Cisco اللاسلكية في السعودية",
+          "خطّط لشبكة شركتك في الدمام والخبر، واحسب منافذ سويتشات Cisco واحتياج PoE. اطلب عرضًا يفصل تكلفة الأجهزة والتركيب والتراخيص والدعم.",
+        h1: "توريد وتركيب سويتشات سيسكو وشبكات الفروع في السعودية",
         summary:
-          "يورّد بيت الأفكار مبدّلات Cisco Catalyst والموجّهات وشبكات Catalyst وMeraki اللاسلكية وجدران Cisco Secure Firewall ويركّبها ويُعدّها للمنشآت في جميع مناطق المملكة، ويدعمها بعد التشغيل.",
+          "احسب منافذ الشبكة التي تحتاجها اليوم واترك مجالًا لمكاتب وهواتف ونقاط وصول جديدة. من الدمام نورّد أجهزة Cisco للشركات في أنحاء المملكة ونتولى إعدادها ودعمها.",
         intro:
-          "نصمم شبكات Cisco حسب مواقعك ومستخدميك، ونورّد الطرازات المناسبة، ونُعدّها بشكل صحيح ونحافظ على صيانتها.",
+          "في مكتب بالخبر، نبدأ بمخطط الأدوار والأجهزة المتصلة بكل خزانة شبكة. وإذا كان المشروع يشمل عدة فروع، نراجع خطوط الربط وطريقة إدارة الشبكة وتواريخ تجديد الدعم.",
         linesTitle: AR_LINES_TITLE("Cisco"),
         lines: [
           {
             title: "مبدّلات Catalyst",
-            text: "مبدّلات للطبقات الطرفية والتوزيع والأساسية مع PoE للهواتف والكاميرات ونقاط الوصول.",
+            text: "قارن بين 24 و48 منفذًا لكل خزانة. احسب وصلات الربط الرئيسية بشكل مستقل، وتأكد أن قدرة السويتش الكهربائية تكفي لتشغيل الهواتف والكاميرات ونقاط الوصول معًا.",
           },
           {
             title: "الموجّهات",
@@ -415,8 +427,20 @@ export const BRAND_PAGES: BrandPage[] = [
             title: "Cisco Secure Firewall",
             text: "جدران حماية من الجيل التالي لحماية حدود الشبكة والفروع.",
           },
+          {
+            title: "التراخيص والدعم",
+            text: "اطلب تسعير الأجهزة والتركيب والاشتراكات الدورية في بنود منفصلة. للتجديد يكفي ذكر عائلة المنتج والعدد والمدة المطلوبة دون إرسال مفاتيح الترخيص.",
+          },
         ],
         faq: [
+          {
+            q: "كم سويتش أحتاج لتوصيل 40 جهازًا؟",
+            a: "إذا احتاج كل جهاز منفذًا واحدًا وأضفت 20% للتوسع، فستحتاج إلى 48 منفذ وصول. قد يكفي سويتش واحد في خزانة واحدة. يتغير الاختيار حسب توزيع الأدوار ومتطلبات الاستمرارية ووصلات الربط وقدرة PoE.",
+          },
+          {
+            q: "كيف أختار بين Catalyst وMeraki؟",
+            a: "ابدأ بمواصفات طراز Catalyst وخيارات إدارته إذا احتجت خصائص تحويل محددة. إذا كان فريق واحد يدير فروعًا متعددة، فقارن سهولة الإدارة في لوحة Meraki وتكلفة الاشتراك. بعض طرازات Catalyst تدعم الإدارة السحابية أيضًا.",
+          },
           {
             q: "هل تورّدون مبدّلات Cisco وتُعدّونها في السعودية؟",
             a: "نعم. نورّد مبدّلات Cisco Catalyst وMeraki في جميع مناطق المملكة ونُعدّ الشبكات الافتراضية والتوجيه وPoE والحماية حسب التصميم.",

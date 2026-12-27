@@ -636,15 +636,15 @@ const DAMMAM_PAGES: LocalPage[] = [
     areaServed: DAMMAM_AREA,
     content: {
       en: {
-        metaTitle: "Cybersecurity Company in Dammam | Thoughts House",
+        metaTitle: "Cybersecurity in Dammam | On-site & Remote Support",
         metaDescription:
-          "Cybersecurity company in Dammam: firewalls, endpoint protection and EDR, email security, security assessments and NCA ECC and PDPL support for local businesses.",
+          "Plan a cybersecurity review in Dammam, Al Khobar or Dhahran. Scope on-site firewall checks, endpoint protection and recovery testing for your branches.",
         name: "Cybersecurity in Dammam",
         h1: "Cybersecurity Company in Dammam",
         summary:
-          "Thoughts House is a cybersecurity company in Dammam that protects businesses in the Eastern Province with firewalls, endpoint protection and EDR, email security, security assessments and support for NCA ECC and PDPL requirements.",
+          "Plan a site visit in Dammam or a remote review with your IT team. We scope firewall rules, endpoint protection and recovery tests around the hours your business can allow for maintenance.",
         intro:
-          "Ransomware and phishing affect companies of every size in the Eastern Province, from offices in Khobar to plants in Jubail. We help you put the right controls in place, configure them properly and keep them up to date.",
+          "For a head office in Dammam and a branch in Al Khobar, start by listing the services each site relies on. Agree who can approve changes and test access from both locations before reopening to staff.",
         offersTitle: "Cybersecurity services in Dammam",
         offers: [
           {
@@ -682,6 +682,10 @@ const DAMMAM_PAGES: LocalPage[] = [
         ],
         faq: [
           {
+            q: "What do we need before a site visit in Dammam?",
+            a: "Prepare counts of sites, devices and critical applications, a maintenance window and a local contact. For sites with restricted access, confirm entry requirements before scheduling. Keep passwords out of the enquiry.",
+          },
+          {
             q: "Which firewall brands do you install in Dammam?",
             a: "We supply and configure firewalls from Sophos, Palo Alto Networks, Check Point and Cisco, and recommend a model based on your users, internet bandwidth and features needed.",
           },
@@ -696,15 +700,15 @@ const DAMMAM_PAGES: LocalPage[] = [
         ],
       },
       ar: {
-        metaTitle: "شركة أمن سيبراني في الدمام | بيت الأفكار",
+        metaTitle: "شركة أمن سيبراني في الدمام | دعم ميداني وعن بُعد",
         metaDescription:
-          "شركة أمن سيبراني في الدمام: جدران الحماية، وحماية الأجهزة وEDR، وحماية البريد، وتقييم الأمن، ودعم الامتثال لضوابط الهيئة الوطنية ونظام حماية البيانات.",
+          "خطّط لمراجعة أمنية في الدمام والخبر والظهران. حدّد نطاق فحص جدران الحماية وأجهزة الفروع واختبار الاستعادة بما يناسب ساعات العمل.",
         name: "الأمن السيبراني في الدمام",
         h1: "شركة أمن سيبراني في الدمام",
         summary:
-          "بيت الأفكار شركة أمن سيبراني في الدمام تحمي الشركات في المنطقة الشرقية بجدران الحماية، وحماية الأجهزة وEDR، وحماية البريد الإلكتروني، وتقييم الأمن، ودعم متطلبات الضوابط الأساسية للأمن السيبراني ونظام حماية البيانات الشخصية.",
+          "اختر زيارة ميدانية في الدمام أو مراجعة عن بُعد مع فريق التقنية. نحدد نطاق مراجعة جدران الحماية وأجهزة الموظفين واختبارات الاستعادة حسب أوقات الصيانة المتاحة.",
         intro:
-          "تطال برامج الفدية والتصيد الشركات بمختلف أحجامها في المنطقة الشرقية، من المكاتب في الخبر إلى المصانع في الجبيل. نساعدك على تطبيق الضوابط المناسبة وإعدادها بشكل صحيح وإبقائها محدّثة.",
+          "إذا كان مقرك في الدمام ولديك فرع في الخبر، نبدأ بحصر الخدمات التي يعتمد عليها كل موقع. نتفق على مسؤول اعتماد التغييرات ونختبر الوصول من الموقعين قبل عودة الموظفين للعمل.",
         offersTitle: "خدمات الأمن السيبراني في الدمام",
         offers: [
           {
@@ -741,6 +745,10 @@ const DAMMAM_PAGES: LocalPage[] = [
           "توصيات عملية مرتبة حسب الأولوية وتناسب ميزانيتك.",
         ],
         faq: [
+          {
+            q: "كيف أجهّز لزيارة أمنية في الدمام؟",
+            a: "جهّز عدد المواقع والأجهزة والتطبيقات الأساسية وحدد وقت الصيانة ومسؤول التنسيق في الموقع. إذا كان الدخول يتطلب تصريحًا فنسّق متطلباته قبل الموعد. لا تضع كلمات مرور في طلبك.",
+          },
           {
             q: "ما علامات جدران الحماية التي تركّبونها في الدمام؟",
             a: "نورّد ونعدّ جدران حماية Sophos وPalo Alto Networks وCheck Point وCisco، ونوصي بالطراز المناسب حسب عدد المستخدمين وسرعة الإنترنت والمزايا المطلوبة.",

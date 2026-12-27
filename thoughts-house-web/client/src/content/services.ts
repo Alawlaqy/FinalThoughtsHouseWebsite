@@ -110,15 +110,15 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     ],
     content: {
       en: {
-        metaTitle: "Business Cybersecurity in Saudi Arabia | EDR & Email Security",
+        metaTitle: "Cybersecurity Services in Saudi Arabia | EDR & Microsoft 365",
         metaDescription:
-          "Cybersecurity company serving Dammam and all of Saudi Arabia: firewalls, endpoint security and EDR, network protection, MDR and security assessments.",
+          "Compare endpoint protection, EDR, Microsoft 365 email security and ransomware recovery for Saudi businesses. Prepare a quote by site, device or mailbox.",
         name: "Cybersecurity",
-        h1: "Cybersecurity Company & Solutions in Saudi Arabia",
+        h1: "Cybersecurity services for businesses in Saudi Arabia",
         summary:
-          "Thoughts House designs, supplies and supports layered cybersecurity for organizations in Saudi Arabia: endpoint protection and EDR, next-generation firewalls, network security monitoring, threat detection and response, and security assessments — working with vendors such as Sophos, Palo Alto Networks, CrowdStrike, Check Point, Trend Micro and Microsoft.",
+          "Our Dammam team helps businesses across Saudi Arabia protect Microsoft 365 email, detect suspicious activity on devices and plan recovery from ransomware.",
         intro:
-          "Cyber threats keep evolving, and a single weak point can disrupt your whole business. Thoughts House designs, deploys and supports layered cybersecurity solutions that protect your users, devices, network and data — from the endpoint to the perimeter.",
+          "Choose what you want to protect first. Count workstations and servers for an EDR rollout, mailboxes for email protection or critical systems for a security review.",
         offeringsTitle: "What we deliver",
         offerings: [
           {
@@ -162,6 +162,14 @@ export const SERVICES: Record<ServiceSlug, Service> = {
         faqTitle: "Frequently asked questions",
         faq: [
           {
+            q: "What should a Microsoft 365 email security review cover?",
+            a: "Check how staff sign in, how the organisation handles impersonation and suspicious links, and who receives alerts. Include shared mailboxes and check how deleted messages can be restored.",
+          },
+          {
+            q: "Does EDR replace backups?",
+            a: "EDR helps a team detect and respond to suspicious device activity. Recovery also needs a separate copy of critical data and a tested restore process. Agree how much data loss and downtime each system can tolerate.",
+          },
+          {
             q: "Which companies provide cybersecurity solutions in Saudi Arabia?",
             a: "Saudi providers range from NCA-licensed security operations companies to IT integrators and resellers. Thoughts House supplies and supports firewalls, endpoint protection and EDR for organizations in Saudi Arabia, and has supplied Sophos EDR to a financial institution.",
           },
@@ -183,15 +191,15 @@ export const SERVICES: Record<ServiceSlug, Service> = {
           "Tell us about your environment and we will get back to you with a recommendation.",
       },
       ar: {
-        metaTitle: "شركة أمن سيبراني في السعودية لحماية الأجهزة والبريد | بيت الأفكار",
+        metaTitle: "خدمات الأمن السيبراني في السعودية | حماية الأجهزة وMicrosoft 365",
         metaDescription:
-          "حماية نقاط النهاية وجدران الحماية من الجيل التالي ومراقبة أمن الشبكات وكشف التهديدات وتقييم الأمان للشركات في الدمام وجميع مناطق المملكة.",
+          "حدّد نطاق حماية أجهزة شركتك وبريد Microsoft 365، وقارن بين EDR وXDR والمراقبة المُدارة. جهّز طلب عرض سعر حسب عدد الأجهزة والفروع.",
         name: "الأمن السيبراني",
-        h1: "شركة أمن سيبراني في السعودية وحلول حماية الشركات",
+        h1: "خدمات الأمن السيبراني للشركات في السعودية",
         summary:
-          "يصمم بيت الأفكار حلول أمن سيبراني متعددة الطبقات للمنشآت في المملكة ويورّدها ويدعمها: حماية نقاط النهاية وEDR، وجدران الحماية من الجيل التالي، ومراقبة أمن الشبكات، وكشف التهديدات والاستجابة لها، وتقييم الأمان، بالتعاون مع شركات مثل Sophos وPalo Alto Networks وCrowdStrike وCheck Point وTrend Micro وMicrosoft.",
+          "يساعد فريقنا في الدمام الشركات في أنحاء المملكة على حماية بريد Microsoft 365 ورصد النشاط المشبوه على الأجهزة والتخطيط لاستعادة البيانات بعد هجمات الفدية.",
         intro:
-          "تتطور التهديدات السيبرانية باستمرار، ونقطة ضعف واحدة قد تعطّل أعمالك بالكامل. في بيت الأفكار نصمم وننفذ وندعم حلول أمن سيبراني متعددة الطبقات تحمي المستخدمين والأجهزة والشبكة والبيانات، من نقاط النهاية وحتى حدود الشبكة.",
+          "ابدأ بما تريد حمايته. احسب أجهزة الموظفين والخوادم لحلول الكشف والاستجابة EDR، أو صناديق البريد لحماية المراسلات، أو الأنظمة الأساسية لتحديد نطاق التقييم الأمني.",
         offeringsTitle: "ماذا نقدّم",
         offerings: [
           {
@@ -234,6 +242,14 @@ export const SERVICES: Record<ServiceSlug, Service> = {
         ],
         faqTitle: "الأسئلة الشائعة",
         faq: [
+          {
+            q: "ماذا تشمل مراجعة أمان بريد Microsoft 365؟",
+            a: "نراجع طريقة تسجيل الدخول والحماية من انتحال الهوية والروابط المشبوهة، ونحدد من يتلقى التنبيهات. تشمل المراجعة الصناديق المشتركة وإمكانية استعادة الرسائل المحذوفة.",
+          },
+          {
+            q: "هل تغني حماية EDR عن النسخ الاحتياطي؟",
+            a: "تساعد EDR على اكتشاف النشاط المشبوه والاستجابة له على الأجهزة. أما استعادة العمل فتحتاج إلى نسخة مستقلة من البيانات واختبار استعادتها. نحدد لكل نظام مدة التوقف وحجم البيانات التي يمكن تحمّل فقدانها.",
+          },
           {
             q: "ما الشركات التي تقدم حلول الأمن السيبراني في السعودية؟",
             a: "تتنوع الجهات بين شركات مرخصة من الهيئة الوطنية للأمن السيبراني لمراكز العمليات الأمنية، وشركات تكامل الأنظمة والتوريد. يورّد بيت الأفكار جدران الحماية وحلول حماية الأجهزة وEDR ويدعمها للمنشآت في المملكة، ومن ذلك توريد Sophos EDR لمؤسسة مالية.",
