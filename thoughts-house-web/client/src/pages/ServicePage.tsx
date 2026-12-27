@@ -134,8 +134,9 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               }
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#2563EB] text-white font-semibold rounded-lg hover:bg-[#1D4ED8] transition duration-300"
             >
-              {
-                CTA_LABELS[
+              {slug === "nas-storage" ? (lang === "ar" ? "احسب السعة واطلب عرضًا" : "Calculate storage and get a quote")
+                : slug === "firewall-installation" ? (lang === "ar" ? "حدّد متطلبات جدار الحماية" : "Plan your firewall")
+                : CTA_LABELS[
                   slug === "it-supply"
                     ? "quote"
                     : slug === "it-support-amc"

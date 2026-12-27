@@ -25,6 +25,10 @@ export function QuotePlanner({ slug }: { slug: string }) {
   const kind = kinds[slug as keyof typeof kinds];
   const [values, setValues] = useState<string[]>(["", "", ""]);
   const [product, setProduct] = useState("");
+  const [reserve, setReserve] = useState(20);
+  const [inspection, setInspection] = useState(false);
+  const [failover, setFailover] = useState(false);
+  const [city, setCity] = useState("");
   const scope = useSolution(slug);
   const planner = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -85,6 +89,18 @@ export function QuotePlanner({ slug }: { slug: string }) {
             ]);
   const [a, b, c] = values.map(Number);
   const capacity = Math.ceil(a * Math.pow(1 + b / 100, c) * 100 - 1e-9) / 100;
+  const localNAS = slug === "nas-storage";
+  const target = Math.ceil(capacity * 10000 / (100 - reserve) - 1e-8) / 100;
+  const plan = localNAS
+    ? tr(`Plan for ${target} TB usable with ${reserve}% free, before snapshots and separate backups.`,
+         `السعة القابلة للاستخدام ${target} تيرابايت لإبقاء ${reserve}% فارغة، قبل اللقطات والنسخ المستقلة.`)
+    : fw ? [
+        tr(`Check protection throughput at ${c} Mbps on the busiest link.`,
+           `نراجع أداء الحماية عند سرعة ${c} ميجابت/ث على الخط الأكثر استخدامًا.`),
+        inspection && tr("Include encrypted traffic inspection in sizing.", "يشمل التقدير فحص حركة البيانات المشفّرة."),
+        failover && tr("Quote a standby firewall separately.", "أضف تكلفة جهاز احتياطي في بند مستقل."),
+        a > 1 && tr("Review VPN capacity per branch.", "راجع سعة اتصال VPN لكل فرع.")
+      ].filter(Boolean).join(" ") : "";
   const allowZero = scope?.choice === 0 && !!scope.labels;
   const over =
     values[1] !== "" && kind === "cisco" && scope?.choice === 0 && c > b;
@@ -203,6 +219,8 @@ export function QuotePlanner({ slug }: { slug: string }) {
               product.trim(),
               ...labels.map((label, i) => label + " = " + values[i]),
               nas || allowZero ? result : "",
+              plan,
+              city && tr("Location · ", "الموقع · ") + city,
             ]
               .filter(Boolean)
               .join("\n");
@@ -297,6 +315,28 @@ export function QuotePlanner({ slug }: { slug: string }) {
               </label>
             ))}
           </div>
+          {(localNAS || fw) && (
+            <div className="mt-5 border-t border-slate-200 pt-4 grid sm:grid-cols-2 gap-4 text-sm text-slate-800">
+              <label className="font-semibold">
+                {tr("Service area", "منطقة الخدمة")}
+                <select className="mt-2 block w-full rounded-lg bg-white border border-slate-300 p-3 text-base" value={city} onChange={e => setCity(e.target.value)}>
+                  <option value="">{tr("Optional", "اختياري")}</option>
+                  {["Dammam", "Al Khobar", "Dhahran", "Jubail", "Other"].map((name,i) =>
+                    <option value={name} key={name}>{tr(name, ["الدمام","الخبر","الظهران","الجبيل","أخرى"][i])}</option>)}
+                </select>
+              </label>
+              {localNAS ? <label className="font-semibold">
+                {tr("Free space after growth", "المساحة الفارغة بعد النمو")}
+                <select className="mt-2 block w-full rounded-lg bg-white border border-slate-300 p-3 text-base" value={reserve} onChange={e => setReserve(Number(e.target.value))}>
+                  {[10,20,30].map(n => <option key={n} value={n}>{n}%</option>)}
+                </select>
+              </label> : <fieldset className="space-y-2">
+                <legend className="font-semibold">{tr("Optional requirements", "متطلبات إضافية")}</legend>
+                <label className="flex gap-2 items-center"><input className="size-4 accent-blue-600" type="checkbox" checked={inspection} onChange={e=>setInspection(e.target.checked)} />{tr("TLS inspection", "فحص الاتصال المشفّر")}</label>
+                <label className="flex gap-2 items-center"><input className="size-4 accent-blue-600" type="checkbox" checked={failover} onChange={e=>setFailover(e.target.checked)} />{tr("Standby firewall", "جهاز احتياطي")}</label>
+              </fieldset>}
+            </div>
+          )}
           {result && (
             <output
               className="block mt-5 text-blue-800 font-bold"
@@ -309,7 +349,7 @@ export function QuotePlanner({ slug }: { slug: string }) {
                   )
                 : ready &&
                     (!nas || (c <= 15 && b <= 100 && b >= 0 && a > 0 && c > 0))
-                  ? result
+                  ? <>{result}{plan && <span className="block mt-2 rounded-xl bg-blue-50 p-4 text-sm leading-6 text-blue-900">{plan}</span>}</>
                   : tr(
                       "Complete the fields for a summary",
                       "أكمل الحقول لعرض الملخص"

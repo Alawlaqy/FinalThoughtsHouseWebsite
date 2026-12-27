@@ -568,15 +568,12 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     vendors: ["Synology", "QNAP", "Dell"],
     content: {
       en: {
-        metaTitle: "NAS Storage in Saudi Arabia | QNAP, Synology & Dell",
-        metaDescription:
-          "NAS storage supply, installation and setup in Saudi Arabia: Synology, QNAP and Dell, with RAID, user permissions, snapshots, backup and support.",
+        metaTitle: "Business NAS Storage in Saudi Arabia | QNAP & Synology",
+        metaDescription: "Size your NAS, compare QNAP and Synology, and request installation in Dammam or Al Khobar. Plan file migration, permissions and independent backups.",
         name: "NAS Storage",
-        h1: "NAS Storage Solutions in Saudi Arabia",
-        summary:
-          "Thoughts House supplies, installs and configures NAS storage for businesses across Saudi Arabia, using Synology, QNAP and Dell. We size the capacity, set up RAID, shared folders and user permissions, turn on snapshots and backup, and support the system after handover.",
-        intro:
-          "A NAS gives your team one place for shared files instead of documents scattered across laptops and USB drives. Choosing one is the easy part. Getting the disks, RAID level, permissions and backup right is what decides whether your files survive a failed disk, a deleted folder or ransomware.",
+        h1: "NAS storage for businesses in Saudi Arabia",
+        summary: "Based in Dammam, we supply and configure QNAP, Synology and Dell storage. For an office in Al Khobar or a site elsewhere in Saudi Arabia, we plan the migration and test file access with your team.",
+        intro: "How much usable space will your team need in three years? Start with the data you have today, then allow for growth and recovery copies.",
         offeringsTitle: "What our NAS storage service includes",
         offerings: [
           {
@@ -608,6 +605,14 @@ export const SERVICES: Record<ServiceSlug, Service> = {
         faqTitle: "Frequently asked questions",
         faq: [
           {
+            q: "Should we choose NAS or SAN?",
+            a: "Choose NAS for shared folders and file permissions. If a virtualisation cluster needs shared block storage, compare SAN options against the latency and availability requirements of the applications.",
+          },
+          {
+            q: "How much space should we request for 10 TB today?",
+            a: "With 20% annual growth, 10 TB becomes 17.28 TB in three years. Keeping 20% free calls for 21.6 TB of usable space before snapshots. Disk redundancy and a separate backup need their own allowance.",
+          },
+          {
             q: "Is a NAS a backup?",
             a: "Not on its own. RAID keeps the NAS running when a disk fails, but it does not protect against deleted files, ransomware, fire or theft. You still need snapshots and a second copy somewhere else, which we set up as part of the installation.",
           },
@@ -629,15 +634,12 @@ export const SERVICES: Record<ServiceSlug, Service> = {
           "Tell us how many users you have and how much data you store, and we will recommend the right NAS and send a quote.",
       },
       ar: {
-        metaTitle: "حلول التخزين الشبكي NAS وQNAP في السعودية | بيت الأفكار",
-        metaDescription:
-          "توريد وتركيب وإعداد أجهزة التخزين الشبكي NAS في السعودية: Synology وQNAP وDell، مع RAID والصلاحيات واللقطات والنسخ الاحتياطي والدعم.",
+        metaTitle: "تخزين NAS للشركات في السعودية | توريد وتركيب QNAP وSynology",
+        metaDescription: "احسب سعة التخزين المطلوبة لشركتك واطلب عرض توريد وتركيب NAS في الدمام والخبر. نخطط لنقل الملفات وضبط الصلاحيات واختبار الاستعادة.",
         name: "التخزين الشبكي NAS",
-        h1: "حلول التخزين الشبكي NAS في المملكة العربية السعودية",
-        summary:
-          "يورّد بيت الأفكار أجهزة التخزين الشبكي NAS ويركّبها ويُعدّها للمنشآت في جميع مناطق المملكة، من Synology وQNAP وDell. نحدد السعة، ونُعدّ RAID والمجلدات المشتركة وصلاحيات المستخدمين، ونفعّل اللقطات والنسخ الاحتياطي، وندعم النظام بعد التسليم.",
-        intro:
-          "يمنح جهاز NAS فريقك مكاناً واحداً للملفات المشتركة بدل أن تبقى موزعة بين الأجهزة المحمولة ووحدات USB. اختيار الجهاز هو الجزء الأسهل؛ أما الأقراص ومستوى RAID والصلاحيات والنسخ الاحتياطي فهي التي تحدد هل تنجو ملفاتك من تعطل قرص أو حذف مجلد أو هجوم فدية.",
+        h1: "حلول تخزين NAS للشركات في السعودية",
+        summary: "من الدمام نساعد الشركات في الخبر ومناطق المملكة على اختيار أجهزة QNAP وSynology وDell. ننقل الملفات ونضبط صلاحيات الأقسام ونختبر استعادة نسخة من بياناتك.",
+        intro: "كم مساحة تحتاج ملفات شركتك بعد ثلاث سنوات؟ ابدأ بحجم بياناتك اليوم، وحدد نموها السنوي لتحسب السعة المطلوبة قبل شراء الأقراص.",
         offeringsTitle: "ماذا تشمل خدمة التخزين الشبكي",
         offerings: [
           {
@@ -668,6 +670,14 @@ export const SERVICES: Record<ServiceSlug, Service> = {
         why: WHY_AR,
         faqTitle: "الأسئلة الشائعة",
         faq: [
+          {
+            q: "متى أختار NAS ومتى أحتاج إلى SAN؟",
+            a: "يناسب NAS مشاركة ملفات الأقسام وإدارة صلاحياتها. إذا كانت خوادم المحاكاة الافتراضية تحتاج تخزينًا مشتركًا على مستوى الكتل، نقارن خيارات SAN بحسب زمن الاستجابة المطلوب وتحمّل الأعطال.",
+          },
+          {
+            q: "لدينا 10 تيرابايت اليوم، فما السعة التي نطلبها؟",
+            a: "مع نمو سنوي قدره 20% تصل البيانات إلى 17.28 تيرابايت بعد ثلاث سنوات. لإبقاء 20% من السعة فارغة تحتاج إلى 21.6 تيرابايت قابلة للاستخدام قبل اللقطات. نحسب مساحة حماية الأقراص والنسخة الاحتياطية المستقلة بشكل منفصل.",
+          },
           {
             q: "هل جهاز NAS يُعدّ نسخة احتياطية؟",
             a: "ليس وحده. يحافظ RAID على عمل الجهاز عند تعطل قرص، لكنه لا يحمي من حذف الملفات أو هجمات الفدية أو الحريق أو السرقة. لذلك تحتاج إلى لقطات ونسخة ثانية في مكان آخر، ونُعدّها ضمن التركيب.",
@@ -1033,15 +1043,12 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     vendors: ["Fortinet", "Sophos", "Palo Alto Networks", "Check Point", "Cisco"],
     content: {
       en: {
-        metaTitle: "Firewall Installation in Saudi Arabia | Fortinet & Sophos",
-        metaDescription:
-          "Firewall supply, installation and configuration in Saudi Arabia: Fortinet FortiGate, Sophos, Palo Alto Networks, Check Point and Cisco, with VPN, policies and support.",
+        metaTitle: "FortiGate & Sophos Firewall Installation in Saudi Arabia",
+        metaDescription: "Plan firewall installation in Dammam and Al Khobar. Compare FortiGate and Sophos, migrate policies, connect branches over VPN or request a licence renewal.",
         name: "Firewall Installation",
-        h1: "Firewall Installation & Configuration in Saudi Arabia",
-        summary:
-          "Thoughts House supplies, installs and configures next-generation firewalls for organizations across Saudi Arabia, including Fortinet FortiGate, Sophos, Palo Alto Networks, Check Point and Cisco, covering security policies, VPN, high availability, migration from old firewalls and ongoing support.",
-        intro:
-          "A firewall protects nothing until it is configured properly. We size the right model for your bandwidth and users, install it with minimal downtime, build a clean security policy and hand it over with documentation your team can follow.",
+        h1: "Firewall installation for Saudi businesses",
+        summary: "Our Dammam team plans FortiGate and Sophos installations in Al Khobar and across Saudi Arabia. We review existing rules, agree a cutover window and test branch VPNs before handover.",
+        intro: "Opening a branch or replacing a firewall? Tell us the connection speed at your busiest site and how many people need access.",
         offeringsTitle: "What our firewall installation includes",
         offerings: [
           {
@@ -1073,6 +1080,14 @@ export const SERVICES: Record<ServiceSlug, Service> = {
         faqTitle: "Frequently asked questions",
         faq: [
           {
+            q: "Can we renew a FortiGate or Sophos licence without replacing the device?",
+            a: "We check whether your model is still supported and whether the subscription covers the features you use. Start with the model and renewal month. Keep serial numbers and licence keys out of the form.",
+          },
+          {
+            q: "How do you plan a switch between firewall brands?",
+            a: "We map the policies and VPN connections, agree on a maintenance window and prepare a rollback plan. During the switch we test essential applications and branch access with your team.",
+          },
+          {
             q: "How long does a firewall installation take?",
             a: "A single-site installation is usually completed in one planned maintenance window after the design is agreed. Multi-site projects and rule migrations from older firewalls are scheduled in phases.",
           },
@@ -1090,15 +1105,12 @@ export const SERVICES: Record<ServiceSlug, Service> = {
           "Tell us about your sites, users and internet links and we will recommend and quote the right firewall.",
       },
       ar: {
-        metaTitle: "تركيب جدران حماية Fortinet وSophos في السعودية | بيت الأفكار",
-        metaDescription:
-          "توريد وتركيب وإعداد جدران الحماية من الجيل التالي في السعودية: Fortinet FortiGate وSophos وPalo Alto Networks وCheck Point وCisco، مع VPN والسياسات الأمنية والدعم.",
+        metaTitle: "تركيب جدران الحماية للشركات في السعودية | FortiGate وSophos",
+        metaDescription: "اطلب تركيب جدار حماية في الدمام والخبر أو استبدال جهازك الحالي. نراجع أداء FortiGate وSophos وننقل السياسات ونختبر ربط الفروع عبر VPN.",
         name: "تركيب جدران الحماية",
-        h1: "تركيب وإعداد جدران الحماية في المملكة العربية السعودية",
-        summary:
-          "يورّد بيت الأفكار جدران الحماية من الجيل التالي ويركّبها ويُعدّها للمنشآت في جميع مناطق المملكة، ومنها Fortinet FortiGate وSophos وPalo Alto Networks وCheck Point وCisco، بما يشمل السياسات الأمنية والشبكات الافتراضية الخاصة والجاهزية العالية والترحيل من الأجهزة القديمة والدعم المستمر.",
-        intro:
-          "لا يحمي جدار الحماية شيئاً ما لم يُعدّ بشكل صحيح. نختار الطراز المناسب لسرعة الإنترنت وعدد المستخدمين، ونركّبه بأقل توقف ممكن، ونبني سياسة أمنية واضحة، ونسلّمه مع توثيق يستطيع فريقك الرجوع إليه.",
+        h1: "تركيب جدران الحماية للشركات في السعودية",
+        summary: "من الدمام ننفذ مشاريع FortiGate وSophos في الخبر ومناطق المملكة. نراجع السياسات مع فريقك ونحدد موعد الانتقال ونختبر اتصال الفروع عبر VPN قبل التسليم.",
+        intro: "تفتتح فرعًا جديدًا أو تستبدل جدار الحماية الحالي؟ حدّد سرعة الاتصال في أكثر المواقع استخدامًا وعدد الموظفين لنراجع أداء الجهاز عند تفعيل الحماية.",
         offeringsTitle: "ماذا يشمل تركيب جدار الحماية",
         offerings: [
           {
@@ -1129,6 +1141,14 @@ export const SERVICES: Record<ServiceSlug, Service> = {
         why: WHY_AR,
         faqTitle: "الأسئلة الشائعة",
         faq: [
+          {
+            q: "هل يمكن تجديد ترخيص FortiGate أو Sophos دون تغيير الجهاز؟",
+            a: "نتحقق من استمرار دعم الطراز وتغطية الاشتراك للخصائص المستخدمة. يكفي في البداية ذكر الطراز وشهر التجديد. احتفظ بمفاتيح الترخيص والأرقام التسلسلية خارج النموذج.",
+          },
+          {
+            q: "كيف يتم الانتقال من جدار حماية إلى علامة أخرى؟",
+            a: "نراجع قواعد الوصول واتصالات الفروع، ونتفق على موعد الصيانة وخطة الرجوع عند الحاجة. نختبر التطبيقات الأساسية وربط الفروع مع فريقك قبل اعتماد الانتقال.",
+          },
           {
             q: "كم يستغرق تركيب جدار الحماية؟",
             a: "يُنجز التركيب لموقع واحد عادةً في نافذة صيانة واحدة مخططة بعد اعتماد التصميم، أما المشاريع متعددة الفروع وترحيل القواعد من الأجهزة القديمة فتُنفذ على مراحل.",
