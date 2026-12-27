@@ -40,7 +40,8 @@ export type ArticleSlug =
   | "business-cctv-saudi-arabia"
   | "wifi-6-vs-6e-vs-7-business"
   | "windows-server-2016-end-of-support"
-  | "connect-branch-offices-vpn-sd-wan-mpls";
+  | "connect-branch-offices-vpn-sd-wan-mpls"
+  | "microsoft-365-backup";
 
 interface LocalizedArticle {
   title: string;
@@ -60,6 +61,29 @@ export interface Article {
 }
 
 export const ARTICLES: Article[] = [
+  {
+    slug: "microsoft-365-backup",
+    linkDammam: true,
+    published: "2026-12-27",
+    image: "/images/cloud-backup-1280.webp",
+    service: "cloud-backup",
+    content: {
+      en: {
+        title:
+          "Does Your Business Need a Microsoft 365 Backup? What Microsoft Covers and What It Doesn't",
+        metaTitle: "Microsoft 365 Backup for Business: Do You Need It?",
+        description:
+          "What Microsoft 365 recycle bins and retention really protect, where the gaps are, and how to choose between Microsoft 365 Backup and a third-party backup.",
+      },
+      ar: {
+        title:
+          "هل تحتاج منشأتك إلى نسخ احتياطي لبيانات Microsoft 365؟ ما الذي تحميه Microsoft وما الذي يبقى عليك",
+        metaTitle: "النسخ الاحتياطي لبيانات Microsoft 365 | بيت الأفكار",
+        description:
+          "ما الذي تحميه سلال المحذوفات وسياسات الاحتفاظ في Microsoft 365 فعلاً، وأين الثغرات، وكيف تختار بين Microsoft 365 Backup وحلول النسخ الاحتياطي من جهات أخرى.",
+      },
+    },
+  },
   {
     slug: "connect-branch-offices-vpn-sd-wan-mpls",
     linkDammam: true,

@@ -5963,4 +5963,304 @@ export const ARTICLE_BODIES: Record<
       ],
     },
   },
+  "microsoft-365-backup": {
+    en: {
+      summary: [
+        "Microsoft keeps Microsoft 365 running and protects its own infrastructure, but under the shared responsibility model your data and who can access it remain your responsibility. The built-in recycle bins and retention settings are recovery features with time limits, not a full backup.",
+        "Most deleted items can be recovered for 14 to 93 days depending on the service. After that, or after a ransomware attack, a compromised administrator account or a departing employee whose account was removed, data can be lost for good.",
+        "A proper Microsoft 365 backup keeps independent restore points for mail, OneDrive and SharePoint for a period you choose. You can use Microsoft 365 Backup inside Microsoft's cloud, or a third-party product that stores copies elsewhere, and either way you should test restores.",
+      ],
+      faq: [
+        {
+          q: "Doesn't Microsoft already back up Microsoft 365?",
+          a: "Microsoft replicates its service across data centers so that a hardware failure on its side does not lose your data. That protects the service, not you against your own mistakes or attacks. If a user, an attacker or a sync error deletes or encrypts files, the change is replicated too. What you can get back depends on recycle bins and retention periods of 14 to 93 days, unless you add a backup.",
+        },
+        {
+          q: "How much does Microsoft 365 Backup cost?",
+          a: "Microsoft lists it at US$0.15 per GB per month of protected content, billed pay-as-you-go through Azure from the Microsoft 365 admin center. No separate user license is needed. Restores are not charged, but content you delete stays billable while the backup keeps it, so estimate your total mailbox, OneDrive and SharePoint size before you enable it.",
+        },
+        {
+          q: "Are Microsoft Teams chats included in a Microsoft 365 backup?",
+          a: "It depends on the product. Microsoft 365 Backup protects files stored in the SharePoint sites behind Teams channels and in OneDrive, but Microsoft states that Teams chat messages are not yet protected. Some third-party products cover Teams channel messages. If chats matter to you, ask each vendor exactly which Teams data it backs up and restores.",
+        },
+        {
+          q: "Is a retention policy or litigation hold enough instead of a backup?",
+          a: "Not usually. Retention policies and holds in Microsoft Purview preserve content for compliance and investigations, and they can stop people from permanently deleting it. But they are not designed to put a mailbox or a whole site back the way it was at a point in time. Use them for compliance and a backup for recovery.",
+        },
+        {
+          q: "How often should we test restoring Microsoft 365 data?",
+          a: "At least every quarter, and after any change to the backup setup. Restore a single email, a folder in someone's OneDrive and a SharePoint library to a test location, and record how long each took. A backup that has never been restored is only an assumption.",
+        },
+      ],
+      blocks: [
+        {
+          p: "Email, files and shared folders for many businesses in Saudi Arabia now live in Microsoft 365: Exchange Online for mail, OneDrive for personal files and SharePoint and Teams for shared work. Because it is a cloud service, many companies assume Microsoft keeps a backup of everything. Microsoft does protect the service, but recovering your data after a deletion, an attack or a mistake is mostly your job. This guide explains what is already protected, where the gaps are, and how to choose a backup that fits your business.",
+        },
+        { h2: "What Microsoft already protects" },
+        {
+          p: "Microsoft describes cloud security as a shared responsibility. For a service such as Microsoft 365, it runs the data centers, the servers and the application. You always remain responsible for your data, the devices that access it, your user accounts and how access is controlled. Microsoft 365 does include useful recovery features, but each has a time limit:",
+        },
+        {
+          ul: [
+            "SharePoint and OneDrive recycle bins: deleted files stay for 93 days from deletion, including time in the second-stage recycle bin. Deleted SharePoint sites are also kept for 93 days.",
+            "Exchange Online Recoverable Items: deleted email is kept for 14 days by default, and an administrator can extend this to a maximum of 30 days.",
+            "Deleted users: a deleted user's mailbox is kept for 30 days before it is permanently removed, and their OneDrive is kept for 30 days by default, a period an administrator can change.",
+            "OneDrive restore: a user or administrator can roll back an entire OneDrive to an earlier time within the past 30 days, which helps after mass deletion or ransomware.",
+            "SharePoint site restore by Microsoft support: Microsoft keeps backups for 14 more days after deletion and can restore a full site collection on request, which overwrites the whole site rather than individual files.",
+            "Version history in SharePoint and OneDrive, which lets users go back to earlier versions of a document.",
+          ],
+        },
+        { h2: "Where the gaps are" },
+        {
+          p: "These features cover everyday mistakes well. They are much weaker in the situations that actually cause serious data loss:",
+        },
+        {
+          ul: [
+            "Late discovery: a manager finds out in March that a folder was deleted in October. By then the recycle bins have been emptied automatically.",
+            "Ransomware on a laptop: encrypted files sync to OneDrive and SharePoint and overwrite the good copies. Rolling back helps only within 30 days, and only if you know exactly when the attack started.",
+            "A compromised administrator account: an attacker with admin rights can empty recycle bins, shorten retention and delete mailboxes, removing the recovery options themselves.",
+            "Departing employees: when a user is deleted or the license is removed to save cost, the mailbox and OneDrive are gone after 30 days unless someone acted first.",
+            "Bulk errors: a wrong sync, a migration script or a third-party app that changes thousands of items at once is hard to undo item by item.",
+            "Coarse restores: restoring a full SharePoint site through Microsoft support replaces everything, including changes users made after the restore point.",
+          ],
+        },
+        { h2: "Retention policies are not a backup" },
+        {
+          p: "Microsoft Purview retention policies and litigation holds can keep copies of email and documents for years, even if users delete them. They are the right tool for compliance, legal requests and investigations. But they work by searching for and exporting content, not by putting a mailbox, a OneDrive or a site back to how it was last Tuesday. They also depend on the same administrator accounts an attacker may control. Treat retention as compliance and backup as recovery, and plan both.",
+        },
+        { h2: "Your options for backing up Microsoft 365" },
+        {
+          ul: [
+            "Microsoft 365 Backup: Microsoft's own service, enabled from the Microsoft 365 admin center and listed at US$0.15 per GB per month, billed through Azure. It covers Exchange Online, OneDrive and SharePoint, with restore points every 10 minutes. You choose how long backups are kept: up to 10 years for OneDrive and SharePoint, and up to 2 years for Exchange. Backups stay inside the Microsoft 365 data boundary and data residency, and are append-only, so they cannot be changed. Mailboxes can be restored item by item. For OneDrive and SharePoint, restores mainly roll back a whole account or site, and Microsoft lists more granular file restore as coming soon. Teams chat messages are not yet covered.",
+            "Third-party cloud backup: products from vendors such as Veeam, AvePoint, Acronis, Commvault and others back up mail, OneDrive, SharePoint and often Teams to the vendor's cloud or to storage you choose. Some are built on Microsoft 365 Backup Storage. They are usually priced per user and often offer more granular restores and wider Teams coverage.",
+            "Self-managed backup: software such as Veeam Backup for Microsoft 365 installed on your own server, sending copies to your NAS, to object storage or to a cloud account you control. It keeps a copy completely outside Microsoft, which suits the 3-2-1 rule, but you are responsible for the server, the storage and their security.",
+          ],
+        },
+        {
+          p: "For a small company that mainly needs protection against deletion and ransomware with little to manage, Microsoft 365 Backup is often the simplest start. Companies that want a copy outside Microsoft, need Teams messages, or must keep long histories at a predictable per-user cost usually prefer a third-party product. Larger organizations sometimes combine both: Microsoft 365 Backup for fast large-scale restores, and a separate copy elsewhere for independence.",
+        },
+        { h2: "Questions to ask before you choose" },
+        {
+          ul: [
+            "Coverage: mailboxes, online archives, shared mailboxes, OneDrive, SharePoint, Teams channel files and messages, and Teams chats. What exactly is included?",
+            "Retention: how long are restore points kept, and can you set different periods for different data?",
+            "Restore: can you restore one email, one file or one folder, to the original location or elsewhere? How long does a full mailbox or site take?",
+            "Location: where are the backup copies stored? Check this against your regulatory and contractual requirements.",
+            "Protection: are backups immutable, and is access to the backup console protected by separate accounts and multi-factor authentication?",
+            "Cost: per user or per GB, what growth does the quote assume, and what happens to existing backups if you stop the subscription?",
+            "Departing users: can you keep a former employee's data in the backup after their Microsoft 365 license is removed?",
+          ],
+        },
+        { h2: "Compliance considerations in Saudi Arabia" },
+        {
+          p: "For organizations subject to the NCA Essential Cybersecurity Controls, backup and recovery management is a dedicated requirement, and the controls apply to cloud services as well as on-premises systems. The Personal Data Protection Law (PDPL) also expects appropriate measures to protect personal data, and the ability to recover it after an incident is part of that. When choosing a backup, document where copies are stored, how long they are kept and who can access them, so you can show this in an audit or a customer security questionnaire. This is a technical overview, not legal advice, so involve your compliance advisor where requirements apply.",
+        },
+        { h2: "A practical setup plan" },
+        {
+          ul: [
+            "Measure your data: total size of mailboxes, archives, OneDrive and SharePoint, and how fast it grows.",
+            "Agree on targets: how far back you need to recover, and how quickly a mailbox, a user's files or a shared site must be back.",
+            "Secure the tenant first: multi-factor authentication for all users, a small number of protected administrator accounts, and alerts on mass deletion.",
+            "Choose the product and retention, then include all users, including shared mailboxes and new users joining later.",
+            "Write a short offboarding procedure, so a departing employee's mail and files are kept before the account is removed.",
+            "Test restores every quarter and after changes, and keep a short record of what was restored and how long it took.",
+          ],
+        },
+        {
+          p: "Our guides to the 3-2-1 backup rule and immutable backup explain how to protect backup copies themselves, and our Microsoft 365 business plans guide covers licensing through a CSP.",
+        },
+        { h2: "How Thoughts House can help" },
+        {
+          p: "Thoughts House helps businesses across Saudi Arabia protect their Microsoft 365 data: a review of what you have today, a clear choice between Microsoft 365 Backup and third-party products such as Veeam, supply of licenses, configuration, restore testing and ongoing monitoring. We are based in Dammam, Saudi Arabia, and work on-site or remotely by appointment. Contact sales@thoughtshouse.com or +966 54 102 2995 with your number of users and data size, and we will propose a suitable setup.",
+        },
+      ],
+      sources: [
+        {
+          label: "Microsoft Learn — Overview of Microsoft 365 Backup",
+          url: "https://learn.microsoft.com/microsoft-365/backup/backup-overview",
+        },
+        {
+          label: "Microsoft Learn — Pricing model for Microsoft 365 Backup",
+          url: "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-pricing",
+        },
+        {
+          label: "Microsoft — Microsoft 365 Backup",
+          url: "https://www.microsoft.com/en-us/microsoft-365/microsoft-365-backup",
+        },
+        {
+          label: "Microsoft Learn — Shared responsibility in the cloud",
+          url: "https://learn.microsoft.com/azure/security/fundamentals/shared-responsibility",
+        },
+        {
+          label: "Microsoft Learn — SharePoint data deletion in Microsoft 365",
+          url: "https://learn.microsoft.com/en-us/sharepoint/sharepoint-data-deletion",
+        },
+        {
+          label: "Microsoft Learn — Recoverable Items folder in Exchange Online",
+          url: "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
+        },
+        {
+          label: "Microsoft Learn — Delete or restore user mailboxes in Exchange Online",
+          url: "https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/delete-or-restore-mailboxes",
+        },
+        {
+          label: "Microsoft Learn — OneDrive retention and deletion",
+          url: "https://learn.microsoft.com/en-us/OneDrive/retention-and-deletion",
+        },
+        {
+          label: "NCA — Essential Cybersecurity Controls (ECC-2:2024)",
+          url: "https://cdn.nca.gov.sa/api/files/public/upload/86e09090-44e4-481f-bc28-355673607654_ECC--2024-EN.pdf",
+        },
+      ],
+    },
+    ar: {
+      summary: [
+        "تتولى Microsoft تشغيل خدمة Microsoft 365 وحماية بنيتها التحتية، لكن وفق نموذج المسؤولية المشتركة تبقى بياناتك وصلاحيات الوصول إليها مسؤوليتك أنت. وسلال المحذوفات وإعدادات الاحتفاظ المدمجة مزايا استرجاع محدودة المدة، وليست نسخاً احتياطياً متكاملاً.",
+        "يمكن استرجاع معظم العناصر المحذوفة خلال مدة تتراوح بين 14 و93 يوماً بحسب الخدمة. وبعد ذلك، أو بعد هجوم فدية، أو اختراق حساب مسؤول، أو حذف حساب موظف غادر المنشأة، قد تُفقد البيانات نهائياً.",
+        "النسخ الاحتياطي الصحيح لـ Microsoft 365 يحتفظ بنقاط استرجاع مستقلة للبريد وOneDrive وSharePoint للمدة التي تحددها. ويمكنك استخدام خدمة Microsoft 365 Backup داخل سحابة Microsoft، أو حل من جهة أخرى يحفظ النسخ في مكان مختلف، وفي الحالتين لا بد من اختبار الاسترجاع.",
+      ],
+      faq: [
+        {
+          q: "أليست Microsoft تحتفظ أصلاً بنسخ احتياطية من بيانات Microsoft 365؟",
+          a: "تكرر Microsoft بيانات الخدمة بين مراكز بياناتها حتى لا يؤدي عطل في أجهزتها إلى فقدان بياناتك. وهذا يحمي الخدمة، لكنه لا يحميك من أخطائك أو من الهجمات. فإذا حذف مستخدم أو مهاجم أو خطأ في المزامنة ملفات أو شفّرها، تتكرر هذه التغييرات أيضاً. وما يمكنك استرجاعه يتوقف على سلال المحذوفات ومدد احتفاظ بين 14 و93 يوماً، ما لم تضف نسخاً احتياطياً.",
+        },
+        {
+          q: "كم تكلفة خدمة Microsoft 365 Backup؟",
+          a: "تذكر Microsoft سعرها بـ 0.15 دولار أمريكي لكل جيجابايت شهرياً من البيانات المحمية، بنظام الدفع حسب الاستخدام عبر Azure من مركز إدارة Microsoft 365، دون ترخيص مستقل لكل مستخدم. ولا تُحتسب عمليات الاسترجاع، لكن المحتوى الذي تحذفه يبقى ضمن الفاتورة ما دامت النسخة الاحتياطية تحتفظ به، لذا احسب الحجم الإجمالي للبريد وOneDrive وSharePoint قبل التفعيل.",
+        },
+        {
+          q: "هل تشمل النسخ الاحتياطية لـ Microsoft 365 محادثات Teams؟",
+          a: "يتوقف ذلك على المنتج. فخدمة Microsoft 365 Backup تحمي الملفات المحفوظة في مواقع SharePoint المرتبطة بقنوات Teams وفي OneDrive، لكن Microsoft توضح أن رسائل محادثات Teams غير مشمولة حتى الآن. وبعض حلول الجهات الأخرى تغطي رسائل القنوات. فإن كانت المحادثات مهمة لك، فاسأل كل مورّد عن بيانات Teams التي ينسخها ويسترجعها بالتحديد.",
+        },
+        {
+          q: "هل تكفي سياسات الاحتفاظ أو الحجز القانوني بدلاً من النسخ الاحتياطي؟",
+          a: "في الغالب لا. فسياسات الاحتفاظ والحجز في Microsoft Purview تحفظ المحتوى لأغراض الامتثال والتحقيقات، وتمنع حذفه نهائياً. لكنها غير مصممة لإعادة صندوق بريد أو موقع كامل إلى حالته في لحظة معينة. استخدمها للامتثال، واعتمد على النسخ الاحتياطي للاسترجاع.",
+        },
+        {
+          q: "كم مرة يجب أن نختبر استرجاع بيانات Microsoft 365؟",
+          a: "مرة كل ربع سنة على الأقل، وبعد أي تغيير في إعدادات النسخ الاحتياطي. استرجع رسالة واحدة، ومجلداً من OneDrive أحد الموظفين، ومكتبة من SharePoint إلى موقع تجريبي، وسجّل المدة التي استغرقها كل منها. فالنسخة الاحتياطية التي لم تُسترجع قط مجرد افتراض.",
+        },
+      ],
+      blocks: [
+        {
+          p: "أصبح البريد والملفات والمجلدات المشتركة لدى كثير من المنشآت في المملكة على Microsoft 365: خدمة Exchange Online للبريد، وOneDrive للملفات الشخصية، وSharePoint وTeams للعمل المشترك. ولأنها خدمة سحابية، تفترض شركات كثيرة أن Microsoft تحتفظ بنسخة احتياطية من كل شيء. والحقيقة أن Microsoft تحمي الخدمة نفسها، أما استرجاع بياناتك بعد حذف أو هجوم أو خطأ فيقع معظمه على عاتقك. يوضح هذا الدليل ما هو محمي أصلاً، وأين تقع الثغرات، وكيف تختار حل النسخ الاحتياطي المناسب لمنشأتك.",
+        },
+        { h2: "ما الذي تحميه Microsoft أصلاً؟" },
+        {
+          p: "تصف Microsoft أمن السحابة بأنه مسؤولية مشتركة. ففي خدمة مثل Microsoft 365 تتولى هي مراكز البيانات والخوادم والتطبيق نفسه، بينما تبقى أنت مسؤولاً دائماً عن بياناتك، والأجهزة التي تصل إليها، وحسابات المستخدمين، وضبط صلاحيات الوصول. وتتضمن Microsoft 365 مزايا استرجاع مفيدة، لكن لكل منها مدة محددة:",
+        },
+        {
+          ul: [
+            "سلال المحذوفات في SharePoint وOneDrive: تبقى الملفات المحذوفة 93 يوماً من تاريخ حذفها، بما في ذلك مدة بقائها في سلة المحذوفات الثانية. وتُحفظ مواقع SharePoint المحذوفة 93 يوماً كذلك.",
+            "مجلد العناصر القابلة للاسترداد في Exchange Online: تُحفظ الرسائل المحذوفة 14 يوماً افتراضياً، ويمكن للمسؤول تمديدها إلى 30 يوماً كحد أقصى.",
+            "المستخدمون المحذوفون: يُحفظ صندوق بريد المستخدم المحذوف 30 يوماً قبل حذفه نهائياً، ويُحفظ OneDrive الخاص به 30 يوماً افتراضياً، ويمكن للمسؤول تغيير هذه المدة.",
+            "استعادة OneDrive: يستطيع المستخدم أو المسؤول إرجاع OneDrive بالكامل إلى وقت سابق خلال آخر 30 يوماً، وهذا مفيد بعد الحذف الجماعي أو هجمات الفدية.",
+            "استعادة موقع SharePoint عبر دعم Microsoft: تحتفظ Microsoft بنسخ لمدة 14 يوماً إضافية بعد الحذف، ويمكنها عند الطلب استعادة مجموعة مواقع كاملة، وهي استعادة تستبدل الموقع بأكمله لا ملفات بعينها.",
+            "سجل الإصدارات في SharePoint وOneDrive، الذي يتيح للمستخدمين الرجوع إلى نسخ سابقة من المستند.",
+          ],
+        },
+        { h2: "أين تقع الثغرات؟" },
+        {
+          p: "تغطي هذه المزايا الأخطاء اليومية جيداً، لكنها أضعف بكثير في المواقف التي تسبب فعلاً فقدان البيانات بشكل خطير:",
+        },
+        {
+          ul: [
+            "الاكتشاف المتأخر: يكتشف أحد المديرين في مارس أن مجلداً حُذف في أكتوبر، وتكون سلال المحذوفات قد أُفرغت تلقائياً منذ وقت طويل.",
+            "برامج الفدية على جهاز محمول: تتزامن الملفات المشفّرة مع OneDrive وSharePoint وتحل محل النسخ السليمة. والإرجاع إلى وقت سابق لا يفيد إلا خلال 30 يوماً، وبشرط أن تعرف متى بدأ الهجوم بالضبط.",
+            "اختراق حساب مسؤول: يستطيع المهاجم الذي يملك صلاحيات إدارية أن يفرغ سلال المحذوفات ويقصّر مدد الاحتفاظ ويحذف صناديق البريد، فيزيل خيارات الاسترجاع نفسها.",
+            "الموظفون المغادرون: حين يُحذف المستخدم أو يُسحب ترخيصه توفيراً للتكلفة، يختفي بريده وOneDrive الخاص به بعد 30 يوماً ما لم يتصرف أحد قبل ذلك.",
+            "الأخطاء الجماعية: مزامنة خاطئة، أو أداة ترحيل، أو تطبيق خارجي يغيّر آلاف العناصر دفعة واحدة، ويصعب التراجع عن ذلك عنصراً بعنصر.",
+            "الاستعادة الشاملة: استعادة موقع SharePoint كامل عبر دعم Microsoft تستبدل كل شيء، بما في ذلك التعديلات التي أجراها المستخدمون بعد نقطة الاستعادة.",
+          ],
+        },
+        { h2: "سياسات الاحتفاظ ليست نسخاً احتياطياً" },
+        {
+          p: "تستطيع سياسات الاحتفاظ والحجز القانوني في Microsoft Purview حفظ نسخ من البريد والمستندات لسنوات حتى لو حذفها المستخدمون، وهي الأداة الصحيحة للامتثال والطلبات القانونية والتحقيقات. لكنها تعمل بالبحث عن المحتوى وتصديره، لا بإعادة صندوق بريد أو OneDrive أو موقع إلى ما كان عليه يوم الثلاثاء الماضي. كما أنها تعتمد على حسابات المسؤولين نفسها التي قد يسيطر عليها المهاجم. فاعتبر الاحتفاظ أداة امتثال، والنسخ الاحتياطي أداة استرجاع، وخطط للاثنين معاً.",
+        },
+        { h2: "خياراتك لنسخ بيانات Microsoft 365 احتياطياً" },
+        {
+          ul: [
+            "خدمة Microsoft 365 Backup: خدمة Microsoft نفسها، تُفعَّل من مركز إدارة Microsoft 365، وسعرها المعلن 0.15 دولار لكل جيجابايت شهرياً، وتُفوتر عبر Azure. وتغطي Exchange Online وOneDrive وSharePoint بنقاط استرجاع كل 10 دقائق، وتحدد أنت مدة الاحتفاظ: حتى 10 سنوات لـ OneDrive وSharePoint، وحتى سنتين للبريد. وتبقى النسخ داخل نطاق بيانات Microsoft 365 وموقع إقامة بياناتك الحالي، وتُخزَّن بطريقة تمنع تعديلها. ويمكن استرجاع البريد عنصراً بعنصر، أما في OneDrive وSharePoint فالاسترجاع يعيد الحساب أو الموقع كاملاً إلى نقطة سابقة في الغالب، وتذكر Microsoft أن الاسترجاع على مستوى الملف قادم قريباً. ولا تشمل الخدمة محادثات Teams حتى الآن.",
+            "النسخ الاحتياطي السحابي من جهات أخرى: منتجات من شركات مثل Veeam وAvePoint وAcronis وCommvault وغيرها تنسخ البريد وOneDrive وSharePoint، وكثيراً ما تشمل Teams، إلى سحابة المورّد أو إلى تخزين تختاره أنت. وبعضها مبني على منصة Microsoft 365 Backup Storage. وتُسعَّر عادةً لكل مستخدم، وتتيح غالباً استرجاعاً أدق وتغطية أوسع لـ Teams.",
+            "النسخ الاحتياطي بإدارتك: برنامج مثل Veeam Backup for Microsoft 365 مثبت على خادم لديك، يرسل النسخ إلى وحدة NAS أو إلى تخزين كائني أو إلى حساب سحابي تملكه. وهو يحتفظ بنسخة خارج Microsoft تماماً، بما يتوافق مع قاعدة 3-2-1، لكنك تتحمل مسؤولية الخادم والتخزين وأمنهما.",
+          ],
+        },
+        {
+          p: "للشركة الصغيرة التي تحتاج أساساً إلى حماية من الحذف وبرامج الفدية بأقل جهد إداري، تكون Microsoft 365 Backup غالباً أبسط بداية. أما الشركات التي تريد نسخة خارج Microsoft، أو تحتاج إلى رسائل Teams، أو تحتفظ بسجلات طويلة بتكلفة ثابتة لكل مستخدم، فتفضل عادةً حلاً من جهة أخرى. وتجمع بعض المنشآت الكبيرة بين الاثنين: Microsoft 365 Backup للاسترجاع السريع على نطاق واسع، ونسخة منفصلة في مكان آخر لضمان الاستقلالية.",
+        },
+        { h2: "أسئلة تطرحها قبل الاختيار" },
+        {
+          ul: [
+            "التغطية: صناديق البريد، والأرشيف، وصناديق البريد المشتركة، وOneDrive، وSharePoint، وملفات قنوات Teams ورسائلها، ومحادثات Teams. ما المشمول بالضبط؟",
+            "مدة الاحتفاظ: كم تبقى نقاط الاسترجاع، وهل يمكن تحديد مدد مختلفة لأنواع البيانات المختلفة؟",
+            "الاسترجاع: هل يمكن استرجاع رسالة واحدة أو ملف واحد أو مجلد واحد إلى مكانه الأصلي أو إلى مكان آخر؟ وكم يستغرق استرجاع صندوق بريد أو موقع كامل؟",
+            "الموقع: أين تُخزَّن النسخ الاحتياطية؟ وتحقق من ذلك مقابل متطلباتك التنظيمية والتعاقدية.",
+            "الحماية: هل النسخ غير قابلة للتعديل، وهل الدخول إلى منصة النسخ الاحتياطي محمي بحسابات منفصلة وتحقق متعدد العوامل؟",
+            "التكلفة: لكل مستخدم أم لكل جيجابايت، وما معدل النمو الذي يفترضه العرض، وماذا يحدث للنسخ الموجودة إذا أوقفت الاشتراك؟",
+            "الموظفون المغادرون: هل يمكن الاحتفاظ ببيانات موظف سابق في النسخة الاحتياطية بعد سحب ترخيص Microsoft 365 منه؟",
+          ],
+        },
+        { h2: "اعتبارات الامتثال في المملكة" },
+        {
+          p: "بالنسبة للجهات الخاضعة للضوابط الأساسية للأمن السيبراني الصادرة عن الهيئة الوطنية للأمن السيبراني، فإن إدارة النسخ الاحتياطية والاسترجاع متطلب مستقل، وتنطبق الضوابط على الخدمات السحابية كما تنطبق على الأنظمة الداخلية. كما يتطلب نظام حماية البيانات الشخصية اتخاذ تدابير مناسبة لحماية البيانات، والقدرة على استرجاعها بعد الحوادث جزء من ذلك. وعند اختيار الحل، وثّق مكان حفظ النسخ ومدة الاحتفاظ بها ومن يملك صلاحية الوصول إليها، لتتمكن من إثبات ذلك أمام المدقق أو في استبيان أمني من أحد العملاء. هذه نظرة تقنية عامة وليست استشارة قانونية، فاستعن بمستشار الامتثال حيث تنطبق المتطلبات.",
+        },
+        { h2: "خطة إعداد عملية" },
+        {
+          ul: [
+            "احسب حجم بياناتك: الحجم الإجمالي لصناديق البريد والأرشيف وOneDrive وSharePoint، ومعدل نموها.",
+            "اتفق على الأهداف: إلى أي مدى زمني تحتاج إلى الرجوع، وبأي سرعة يجب أن يعود صندوق بريد أو ملفات موظف أو موقع مشترك.",
+            "أمّن البيئة أولاً: تحقق متعدد العوامل لجميع المستخدمين، وعدد محدود من حسابات المسؤولين المحمية، وتنبيهات عند الحذف الجماعي.",
+            "اختر الحل ومدة الاحتفاظ، ثم أدرج جميع المستخدمين، ومنهم صناديق البريد المشتركة والمستخدمون الجدد لاحقاً.",
+            "اكتب إجراءً مختصراً لإنهاء خدمة الموظفين، بحيث يُحتفظ ببريد الموظف المغادر وملفاته قبل حذف حسابه.",
+            "اختبر الاسترجاع كل ربع سنة وبعد أي تغيير، واحتفظ بسجل مختصر لما استُرجع والمدة التي استغرقها.",
+          ],
+        },
+        {
+          p: "ويشرح دليلانا عن قاعدة النسخ الاحتياطي 3-2-1 والنسخ الاحتياطي غير القابل للتعديل كيف تحمي النسخ الاحتياطية نفسها، ويتناول دليلنا عن باقات Microsoft 365 للأعمال الترخيص عبر شريك CSP.",
+        },
+        { h2: "كيف يساعدك بيت الأفكار" },
+        {
+          p: "يساعد بيت الأفكار المنشآت في جميع مناطق المملكة على حماية بيانات Microsoft 365: مراجعة وضعك الحالي، والمفاضلة الواضحة بين Microsoft 365 Backup وحلول الجهات الأخرى مثل Veeam، وتوريد التراخيص، والإعداد، واختبار الاسترجاع، والمتابعة المستمرة. مقرنا في الدمام، ونعمل في الموقع أو عن بُعد بموعد مسبق. تواصل معنا عبر sales@thoughtshouse.com أو على الرقم ⁦+966 54 102 2995⁩ مع عدد المستخدمين وحجم البيانات، وسنقترح عليك الإعداد المناسب.",
+        },
+      ],
+      sources: [
+        {
+          label: "Microsoft Learn — نظرة عامة على Microsoft 365 Backup",
+          url: "https://learn.microsoft.com/microsoft-365/backup/backup-overview",
+        },
+        {
+          label: "Microsoft Learn — نموذج تسعير Microsoft 365 Backup",
+          url: "https://learn.microsoft.com/en-us/microsoft-365/backup/backup-pricing",
+        },
+        {
+          label: "Microsoft — خدمة Microsoft 365 Backup",
+          url: "https://www.microsoft.com/en-us/microsoft-365/microsoft-365-backup",
+        },
+        {
+          label: "Microsoft Learn — المسؤولية المشتركة في السحابة",
+          url: "https://learn.microsoft.com/azure/security/fundamentals/shared-responsibility",
+        },
+        {
+          label: "Microsoft Learn — حذف البيانات في SharePoint",
+          url: "https://learn.microsoft.com/en-us/sharepoint/sharepoint-data-deletion",
+        },
+        {
+          label: "Microsoft Learn — مجلد العناصر القابلة للاسترداد في Exchange Online",
+          url: "https://learn.microsoft.com/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder",
+        },
+        {
+          label: "Microsoft Learn — حذف صناديق بريد المستخدمين واستعادتها في Exchange Online",
+          url: "https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/delete-or-restore-mailboxes",
+        },
+        {
+          label: "Microsoft Learn — الاحتفاظ والحذف في OneDrive",
+          url: "https://learn.microsoft.com/en-us/OneDrive/retention-and-deletion",
+        },
+        {
+          label: "الهيئة الوطنية للأمن السيبراني — الضوابط الأساسية للأمن السيبراني (ECC-2:2024)",
+          url: "https://cdn.nca.gov.sa/api/files/public/upload/86e09090-44e4-481f-bc28-355673607654_ECC--2024-EN.pdf",
+        },
+      ],
+    },
+  },
 };
