@@ -124,6 +124,47 @@ export default function LocalPage({ slug }: { slug: LocalSlug }) {
           </div>
         </section>
 
+        {["it-company-dammam", "it-company-khobar", "it-company-dhahran"].includes(slug) && (
+          <section className="py-12 bg-[#F8FAFC]" aria-labelledby="local-plans" data-local-plans="">
+            <div className="container">
+              <h2 id="local-plans" className="text-2xl font-bold text-[#1E293B] mb-6">
+                {lang === "ar" ? "جهّز طلب عرض السعر لموقعك في " : "Plan a quote for your site in "}{page.city[lang]}
+              </h2>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {[
+                  {
+                    path: brandPagePath("cisco", lang),
+                    title: lang === "ar" ? "شبكات سيسكو" : "Cisco networks",
+                    note: lang === "ar" ? "احسب منافذ المكاتب ونقاط الواي فاي والكاميرات التي تحتاج تغذية عبر الشبكة." : "Count desk ports, access points and cameras that need power over Ethernet.",
+                  },
+                  {
+                    path: servicePath("nas-storage", lang),
+                    title: lang === "ar" ? "التخزين الشبكي QNAP" : "QNAP NAS storage",
+                    note: lang === "ar" ? "قدّر حجم الملفات الحالي ونموّه السنوي ومدة الاحتفاظ بالنسخ." : "Estimate current file size, annual growth and how long to keep backups.",
+                  },
+                  {
+                    path: servicePath("firewall-installation", lang),
+                    title: lang === "ar" ? "جدران الحماية" : "Firewalls",
+                    note: lang === "ar" ? "حدّد سرعة الإنترنت وعدد الفروع ومستخدمي الاتصال عن بُعد." : "List connection speeds, branch locations and remote users.",
+                  },
+                  {
+                    path: slug === "it-company-dammam" ? localPath("cybersecurity-dammam", lang) : servicePath("cybersecurity", lang),
+                    title: lang === "ar" ? "الأمن السيبراني" : "Cybersecurity",
+                    note: lang === "ar" ? "احصر الأجهزة والحسابات والأنظمة التي يتوقف عليها العمل." : "Identify devices, accounts and systems critical to daily operations.",
+                  },
+                ].map(item => (
+                  <a key={item.path} href={item.path + "#plan"} className="rounded-xl border border-slate-200 bg-white p-5 hover:border-blue-600 focus-visible:outline-blue-600">
+                    <strong className="flex items-center justify-between gap-2 mb-2 text-blue-700">
+                      {item.title}<Arrow aria-hidden="true" className="w-4 h-4 shrink-0" />
+                    </strong>
+                    <span className="text-sm leading-relaxed text-slate-600">{item.note}</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
         <section className="py-16 bg-[#F8FAFC]">
           <div className="container grid lg:grid-cols-2 gap-12">
             <div>
@@ -275,7 +316,7 @@ export default function LocalPage({ slug }: { slug: LocalSlug }) {
           </div>
         </section>
 
-        {["it-hardware-supplier-dammam", "it-company-dammam", "it-company-khobar"].includes(slug) && (
+        {slug === "it-hardware-supplier-dammam" && (
           <section className="container py-12 max-w-4xl">
             <h2 className="text-2xl font-bold text-slate-800 mb-5">
               {lang === "ar" ? "تجهيز طلب توريد الشبكات والتخزين" : "Prepare a network and storage quotation"}

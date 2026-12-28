@@ -74,15 +74,15 @@ const DAMMAM_PAGES: LocalPage[] = [
     content: {
       en: {
         metaTitle:
-          "IT Companies in Dammam: Why Businesses Choose Thoughts House",
+          "IT Company in Dammam | Networks, Storage & Security",
         metaDescription:
-          "IT company and system integrator in Dammam: cybersecurity, networks, IT supply, cloud & backup and IT support for businesses in the Eastern Province.",
+          "Based in Dammam, Thoughts House connects offices and warehouses with Cisco networks, secure file storage, firewalls and on-site IT support.",
         name: "IT Company in Dammam",
-        h1: "Your IT Company in Dammam",
+        h1: "IT services for offices and warehouses in Dammam",
         summary:
-          "Thoughts House is an IT company and system integrator based in Dammam. Among IT companies in Dammam, we are the team that can take a project from design to support: we design, supply, install and support IT for businesses in Dammam, Khobar, Dhahran and the rest of the Eastern Province, and serve customers across Saudi Arabia.",
+          "Our Dammam team designs and installs business networks, protects access to shared files and supports the equipment on site or remotely.",
         intro:
-          "Businesses in Dammam usually need more than one IT supplier: someone for laptops and servers, someone for the network, someone for security and someone for support. We bring these under one team, so one company is responsible for the design, the equipment, the installation and the support afterwards.",
+          "When a warehouse and a head office share an inventory system, scanners need access to stock records but rarely need access to finance files. We map those connections before choosing Cisco switches, firewall policies and QNAP storage capacity.",
         offersTitle: "What we do for Dammam businesses",
         offers: [
           {
@@ -215,6 +215,10 @@ const DAMMAM_PAGES: LocalPage[] = [
         ],
         faq: [
           {
+            q: "How can we keep warehouse scanners separate from office computers?",
+            a: "List the applications each device needs. We can separate scanners, cameras and staff devices into different network segments, allow only required connections through the firewall and test a stock update before rollout.",
+          },
+          {
             q: "Is Thoughts House an IT company in Dammam?",
             a: "Yes. Thoughts House is an IT company, system integrator and IT reseller based in Dammam. It provides cybersecurity, networks, servers and storage, cloud and backup, IT hardware supply and IT support to businesses in Dammam and across Saudi Arabia.",
           },
@@ -265,15 +269,15 @@ const DAMMAM_PAGES: LocalPage[] = [
         ],
       },
       ar: {
-        metaTitle: "شركة تقنية معلومات في الدمام | بيت الأفكار",
+        metaTitle: "شركة تقنية معلومات في الدمام | شبكات وتخزين وحماية",
         metaDescription:
-          "بيت الأفكار شركة تقنية معلومات وتكامل أنظمة في الدمام: أمن سيبراني، شبكات، توريد أجهزة، حلول سحابية ونسخ احتياطي، ودعم فني لشركات المنطقة الشرقية.",
+          "من مقرنا في الدمام نربط مكاتب الشركات ومستودعاتها بشبكات سيسكو ونجهز التخزين الشبكي وجدران الحماية مع دعم فني ميداني وعن بُعد.",
         name: "شركة تقنية معلومات في الدمام",
-        h1: "شركة تقنية معلومات وتكامل أنظمة في الدمام",
+        h1: "شركة تقنية معلومات في الدمام لتجهيز المكاتب والمستودعات",
         summary:
-          "بيت الأفكار شركة تقنية معلومات وتكامل أنظمة مقرّها الدمام. نصمم ونورّد وننفذ وندعم أنظمة تقنية المعلومات للشركات في الدمام والخبر والظهران وبقية المنطقة الشرقية، ونخدم العملاء في جميع مناطق المملكة.",
+          "نصمّم شبكات الشركات ونركّبها من مقرنا في الدمام، ونضبط الوصول إلى الملفات المشتركة ونقدّم الدعم في الموقع وعن بُعد.",
         intro:
-          "تحتاج الشركات في الدمام عادةً إلى أكثر من مورّد: واحد للأجهزة والسيرفرات، وآخر للشبكات، وثالث للحماية، ورابع للدعم. نحن نجمعها في فريق واحد، فتكون جهة واحدة مسؤولة عن التصميم والأجهزة والتركيب والدعم بعد التشغيل.",
+          "إذا كان المستودع والإدارة يستخدمان نظام مخزون واحدًا، يحتاج قارئ الباركود إلى تحديث الكميات دون الوصول إلى ملفات المالية. نحدّد أولًا ما يحتاجه كل جهاز، ثم نختار سويتشات سيسكو ونضبط قواعد جدار الحماية ونقدّر سعة التخزين على أجهزة QNAP.",
         offersTitle: "ما نقدمه للشركات في الدمام",
         offers: [
           {
@@ -405,6 +409,10 @@ const DAMMAM_PAGES: LocalPage[] = [
           },
         ],
         faq: [
+          {
+            q: "كيف نفصل أجهزة المستودع عن حواسيب الإدارة؟",
+            a: "نحصر التطبيقات التي يحتاجها كل جهاز، ونفصل قارئات الباركود والكاميرات وحواسيب الموظفين في شبكات مستقلة. نسمح عبر جدار الحماية بالاتصالات المطلوبة فقط، ثم نختبر تحديث المخزون قبل تعميم الإعدادات.",
+          },
           {
             q: "هل بيت الأفكار شركة تقنية معلومات في الدمام؟",
             a: "نعم. بيت الأفكار شركة تقنية معلومات وتكامل أنظمة وتوريد أجهزة مقرّها الدمام. تقدم الأمن السيبراني والشبكات والسيرفرات والتخزين والحلول السحابية والنسخ الاحتياطي وتوريد الأجهزة والدعم الفني للشركات في الدمام وجميع مناطق المملكة.",
@@ -774,15 +782,15 @@ const DAMMAM_PAGES: LocalPage[] = [
     areaServed: DAMMAM_AREA,
     content: {
       en: {
-        metaTitle: "Network Solutions & Installation in Dammam",
+        metaTitle: "Business Network Installation in Dammam | Cisco & Wi-Fi",
         metaDescription:
-          "Network company in Dammam: network design and installation, switching, business Wi-Fi, structured cabling and firewalls for offices, warehouses and plants.",
+          "Plan a wired network and business Wi-Fi for your Dammam office or warehouse. Get help sizing Cisco switches, access points and structured cabling.",
         name: "Network Solutions in Dammam",
-        h1: "Network Solutions & Installation in Dammam",
+        h1: "Wired networks and Wi-Fi for businesses in Dammam",
         summary:
-          "Thoughts House designs and installs business networks in Dammam and the Eastern Province: switching and routing, business Wi-Fi, structured cabling, firewalls and network upgrades for offices, warehouses and industrial sites.",
+          "We design the internal network from the internet provider’s handoff to desks, wireless access points and warehouse scanners.",
         intro:
-          "A slow or unreliable network affects every system in the business. Whether you are fitting out a new office in Dammam, adding Wi-Fi to a warehouse in the Second Industrial City or upgrading an old network, we survey the site, design the network and install it end to end.",
+          "For a Dammam warehouse, send a floor plan with rack heights, loading areas and scanner routes. For an office, mark desks and meeting rooms. This helps estimate cable runs, switch ports and power budgets before a site survey.",
         offersTitle: "Network services in Dammam",
         offers: [
           {
@@ -834,15 +842,15 @@ const DAMMAM_PAGES: LocalPage[] = [
         ],
       },
       ar: {
-        metaTitle: "شركة شبكات في الدمام | بيت الأفكار",
+        metaTitle: "تركيب شبكات الشركات في الدمام | سيسكو وواي فاي",
         metaDescription:
-          "شركة شبكات في الدمام: تصميم وتركيب الشبكات، والسويتشات، وشبكات Wi-Fi للشركات، وتمديدات الشبكات، وجدران الحماية للمكاتب والمستودعات والمصانع.",
+          "تجهيز شبكات داخلية للمكاتب والمستودعات في الدمام. نحدّد سعة سويتشات سيسكو ونقاط الواي فاي ومسارات تمديد الكابلات حسب مخطط الموقع.",
         name: "حلول الشبكات في الدمام",
-        h1: "حلول وتركيب الشبكات في الدمام",
+        h1: "تصميم وتركيب الشبكات السلكية واللاسلكية للشركات في الدمام",
         summary:
-          "يصمم بيت الأفكار وينفذ شبكات الشركات في الدمام والمنطقة الشرقية: السويتشات والتوجيه، وشبكات Wi-Fi، وتمديدات الشبكات، وجدران الحماية، وتحديث الشبكات للمكاتب والمستودعات والمواقع الصناعية.",
+          "نجهّز الشبكة الداخلية من نقطة تسليم مزوّد الإنترنت إلى مكاتب الموظفين ونقاط الواي فاي وأجهزة الجرد في المستودع.",
         intro:
-          "الشبكة البطيئة أو غير المستقرة تؤثر على كل أنظمة العمل. سواء كنت تجهّز مكتباً جديداً في الدمام، أو تضيف Wi-Fi لمستودع في المدينة الصناعية الثانية، أو تحدّث شبكة قديمة، نمسح الموقع ونصمم الشبكة وننفذها بالكامل.",
+          "لتجهيز مستودع في الدمام، أرسل مخططًا يوضح ارتفاع الرفوف ومناطق التحميل ومسارات أجهزة الجرد. للمكتب، حدّد مواقع الموظفين وقاعات الاجتماعات. تساعدنا هذه التفاصيل على تقدير أطوال الكابلات وعدد المنافذ والطاقة اللازمة لنقاط الوصول قبل المعاينة.",
         offersTitle: "خدمات الشبكات في الدمام",
         offers: [
           {

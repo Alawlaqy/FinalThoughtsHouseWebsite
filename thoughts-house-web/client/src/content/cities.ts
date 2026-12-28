@@ -22,15 +22,15 @@ export const CITY_PAGES: LocalPage[] = [
     areaServed: ["Khobar"],
     content: {
       en: {
-        metaTitle: "IT Company in Khobar | Thoughts House",
+        metaTitle: "IT Support & Office Networks in Al Khobar",
         metaDescription:
-          "IT company serving Khobar from our base in nearby Dammam: IT support contracts, cybersecurity, networks, Wi-Fi and IT hardware supply for Khobar businesses.",
+          "Moving offices in Al Khobar? Plan Cisco Wi-Fi, secure guest access, file migration and IT support with Thoughts House’s Dammam team.",
         name: "IT Company in Khobar",
-        h1: "IT Company & IT Support in Khobar",
+        h1: "IT support and office setup in Al Khobar",
         summary:
-          "Thoughts House serves businesses in Al Khobar from our base in nearby Dammam, with IT support and maintenance contracts, cybersecurity, networks and Wi-Fi, and IT hardware and licensing supply.",
+          "Our team serves Al Khobar from Dammam. We prepare office networks, move shared files and provide on-site and remote support after the move.",
         intro:
-          "Khobar is home to corporate offices, retail, hospitality and professional services firms. Our engineers are based minutes away in Dammam, so site surveys, installations and on-site support in Khobar are part of our everyday work.",
+          "Start with the handover date and a floor plan. We map desks and meeting rooms to network ports, separate visitor Wi-Fi from staff systems and schedule a test of calls, shared drives and printing before your first working day.",
         offersTitle: "IT services for Khobar businesses",
         offers: [
           {
@@ -94,6 +94,10 @@ export const CITY_PAGES: LocalPage[] = [
         ],
         faq: [
           {
+            q: "Can staff keep working during an office move in Al Khobar?",
+            a: "We plan the cutover around your working hours. We check the new internet connection, test access with a small group and agree on a fallback if the new site is not ready.",
+          },
+          {
             q: "Do you have an office in Khobar?",
             a: "No. We serve Khobar from our Dammam base, about 25 km away, with remote support and site visits scheduled in advance.",
           },
@@ -112,15 +116,15 @@ export const CITY_PAGES: LocalPage[] = [
         ],
       },
       ar: {
-        metaTitle: "شركة تقنية معلومات في الخبر | بيت الأفكار",
+        metaTitle: "دعم فني وتجهيز شبكات المكاتب في الخبر",
         metaDescription:
-          "شركة تقنية معلومات تخدم الخبر من مقرّنا القريب في الدمام: عقود صيانة ودعم فني، وأمن سيبراني، وشبكات وWi-Fi، وتوريد أجهزة وتراخيص للشركات.",
+          "تنتقل إلى مكتب جديد في الخبر؟ نخطط لشبكة سيسكو وفصل واي فاي الضيوف ونقل الملفات مع دعم فني من فريق بيت الأفكار في الدمام.",
         name: "شركة تقنية معلومات في الخبر",
-        h1: "شركة تقنية معلومات ودعم فني في الخبر",
+        h1: "خدمات تقنية المعلومات وتجهيز المكاتب في الخبر",
         summary:
-          "يخدم بيت الأفكار الشركات في الخبر من مقرّنا القريب في الدمام، بعقود الدعم الفني والصيانة، والأمن السيبراني، والشبكات وWi-Fi، وتوريد الأجهزة والتراخيص.",
+          "نخدم شركات الخبر من مقرنا في الدمام. نجهّز شبكة المكتب وننقل الملفات المشتركة ونتابع مع فريقك في الموقع وعن بُعد بعد الانتقال.",
         intro:
-          "تضم الخبر مكاتب الشركات والمحلات والفنادق ومكاتب الخدمات المهنية. ومهندسونا على بُعد دقائق في الدمام، فالمسح الميداني والتركيب والدعم في الموقع بالخبر جزء من عملنا اليومي.",
+          "نبدأ بموعد استلام المكتب ومخطط الطابق. نوزّع منافذ الشبكة على المكاتب وقاعات الاجتماعات، ونفصل شبكة الضيوف عن أنظمة الموظفين، ثم نحدّد موعدًا لتجربة المكالمات والمجلدات المشتركة والطباعة قبل أول يوم عمل.",
         offersTitle: "خدمات تقنية المعلومات لشركات الخبر",
         offers: [
           {
@@ -184,6 +188,10 @@ export const CITY_PAGES: LocalPage[] = [
         ],
         faq: [
           {
+            q: "كيف نقلّل تعطّل الموظفين عند نقل المكتب في الخبر؟",
+            a: "نختار موعد النقل حسب ساعات العمل، ونتحقق من جاهزية اتصال الإنترنت في المكتب الجديد. نجرّب الدخول مع مجموعة صغيرة من الموظفين ونتفق على بديل إذا تأخرت جاهزية الموقع.",
+          },
+          {
             q: "هل لديكم مكتب في الخبر؟",
             a: "لا. نخدم الخبر من مقرّنا في الدمام، على بعد نحو 25 كم، بدعم عن بُعد وزيارات ميدانية مجدولة مسبقاً.",
           },
@@ -212,15 +220,15 @@ export const CITY_PAGES: LocalPage[] = [
     areaServed: ["Dhahran"],
     content: {
       en: {
-        metaTitle: "IT Company in Dhahran | Thoughts House",
+        metaTitle: "IT Services & Cybersecurity in Dhahran",
         metaDescription:
-          "IT services in Dhahran from our Dammam base: cybersecurity, networks, IT support contracts, servers and IT supply for companies and contractors.",
+          "Protect engineering files and control contractor access in Dhahran. Plan secure storage, firewalls and network support with our Dammam team.",
         name: "IT Company in Dhahran",
-        h1: "IT Services & Cybersecurity in Dhahran",
+        h1: "Cybersecurity and IT services for project teams in Dhahran",
         summary:
-          "Thoughts House provides IT services to organizations in Dhahran from our base in nearby Dammam: cybersecurity, networks, servers and storage, IT support contracts and IT hardware supply.",
+          "Our Dammam team helps organizations in Dhahran protect project files, connect teams and manage access for external contractors.",
         intro:
-          "Many organizations in Dhahran work in or alongside the energy sector, where security expectations are high and downtime is costly. We help them secure, connect and support their IT, with engineers who can be on site from Dammam.",
+          "A designer may need write access to drawings while a supplier only needs the approved version. We map access by project, estimate storage for revisions and plan a recovery test using a previous version of a file.",
         offersTitle: "IT services in Dhahran",
         offers: [
           {
@@ -258,6 +266,10 @@ export const CITY_PAGES: LocalPage[] = [
         ],
         faq: [
           {
+            q: "How do we close contractor access at the end of a project?",
+            a: "Assign each contractor a named account with a review date. At handover, disable remote access, remove project permissions and verify that your team can still retrieve the final files.",
+          },
+          {
             q: "Do you work with contractors and suppliers to the energy sector?",
             a: "Yes. We support companies of different sizes in Dhahran and the Eastern Province with security, networks, servers and support.",
           },
@@ -272,15 +284,15 @@ export const CITY_PAGES: LocalPage[] = [
         ],
       },
       ar: {
-        metaTitle: "شركة تقنية معلومات في الظهران | بيت الأفكار",
+        metaTitle: "خدمات تقنية المعلومات والأمن السيبراني في الظهران",
         metaDescription:
-          "خدمات تقنية المعلومات في الظهران من مقرّنا في الدمام: أمن سيبراني، وشبكات، وعقود دعم فني، وسيرفرات، وتوريد أجهزة للشركات والمقاولين.",
+          "حماية ملفات المشاريع الهندسية وتنظيم وصول المقاولين في الظهران. نخطّط للتخزين وجدران الحماية ودعم الشبكات من مقرنا في الدمام.",
         name: "شركة تقنية معلومات في الظهران",
-        h1: "خدمات تقنية المعلومات والأمن السيبراني في الظهران",
+        h1: "الأمن السيبراني وتقنية المعلومات لفرق المشاريع في الظهران",
         summary:
-          "يقدم بيت الأفكار خدمات تقنية المعلومات للمنشآت في الظهران من مقرّنا القريب في الدمام: الأمن السيبراني، والشبكات، والسيرفرات والتخزين، وعقود الدعم الفني، وتوريد الأجهزة.",
+          "نخدم منشآت الظهران من مقرنا في الدمام. نساعد فرق المشاريع على حماية الملفات وربط مواقع العمل وتنظيم وصول المقاولين إلى الأنظمة.",
         intro:
-          "تعمل منشآت كثيرة في الظهران في قطاع الطاقة أو معه، حيث توقعات الأمن عالية والتوقف مكلف. نساعدها على حماية أنظمتها وربطها ودعمها، بمهندسين يحضرون إلى الموقع من الدمام.",
+          "قد يحتاج المصمّم إلى تعديل المخططات، بينما يكفي المورّد الاطلاع على النسخة المعتمدة. نحدّد الصلاحيات لكل مشروع، ونحسب المساحة المطلوبة لحفظ الإصدارات، ونختبر إمكانية استعادة نسخة سابقة من أحد الملفات.",
         offersTitle: "خدمات تقنية المعلومات في الظهران",
         offers: [
           {
@@ -317,6 +329,10 @@ export const CITY_PAGES: LocalPage[] = [
           "تركيبات موثقة ومختبرة.",
         ],
         faq: [
+          {
+            q: "كيف نوقف وصول المقاول إلى ملفات المشروع عند التسليم؟",
+            a: "خصّص لكل مقاول حسابًا باسمه مع موعد لمراجعة الصلاحيات. عند التسليم، أوقف الوصول عن بُعد وأزل أذونات المشروع، ثم تحقّق من قدرة فريقك على استرجاع الملفات النهائية.",
+          },
           {
             q: "هل تعملون مع المقاولين والموردين لقطاع الطاقة؟",
             a: "نعم. ندعم شركات بأحجام مختلفة في الظهران والمنطقة الشرقية بالحماية والشبكات والسيرفرات والدعم.",
