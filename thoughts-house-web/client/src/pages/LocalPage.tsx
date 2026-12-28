@@ -48,7 +48,7 @@ export default function LocalPage({ slug }: { slug: LocalSlug }) {
             <img
               src={image}
               srcSet={imageSrcSet(image)}
-              sizes="(max-width: 760px) 50vw, 65vw" decoding={cityLanding ? "auto" : "async"}
+              sizes="(max-width: 760px) 50vw, 65vw" decoding={cityLanding ? (lang === "ar" ? "sync" : "auto") : "async"}
               alt=""
               width={1280}
               height={715}
