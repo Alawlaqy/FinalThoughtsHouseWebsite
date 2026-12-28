@@ -359,3 +359,22 @@
     contain-intrinsic-block-size:auto 155px;
   }
 }
+
+/* Bound mobile work to the visible guide or tool. Keep native hash links,
+   focused controls, printing, and the fixed quote control unconstrained. */
+@media screen and (max-width:760px) {
+  .networkSite .lab-header {contain:layout; text-wrap:wrap}
+  .networkSite .th-labs :is(h1,h2,h3,p) {text-wrap:wrap}
+  html:not(:has(:target)) .networkSite main:is([data-guide],:has(>.th-labs)) > #contact:not(:focus-within):not(:has([data-quote-float])) {
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 1160px;
+  }
+  html:not(:has(:target)) .th-labs :is(.lab-more,.lab-group+.lab-group):not(:focus-within) {
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 420px;
+  }
+  html:not(:has(:target)) .networkSite main[data-guide] > article > .container > :is(h2,h3,ol,section):nth-child(n+4):not(:focus-within) {
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 80px;
+  }
+}

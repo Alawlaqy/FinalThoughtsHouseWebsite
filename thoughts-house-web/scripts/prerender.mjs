@@ -76,6 +76,12 @@ function pageHash(head, body) {
 // On Arabic article and city routes, make Cairo available during initial layout.
 const cairoPath = "/fonts/cairo-arabic-wght-normal.woff2";
 const cairoData = fs.readFileSync(path.join(publicDir, cairoPath)).toString("base64");
+// Critical bilingual text faces. Read only once per build, embed on the
+// pages where mixed-script headings otherwise wait for a second font.
+const latinFonts = ["cairo", "montserrat"].map(family => {
+  const url = "/fonts/" + family + "-latin-wght-normal.woff2";
+  return {url, data: fs.readFileSync(path.join(publicDir, url)).toString("base64")};
+});
 for (const route of ROUTES) {
   const head = renderHead(route);
   const body = render(route.path);
@@ -85,7 +91,8 @@ for (const route of ROUTES) {
 
   const hero = body.match(/<img [^>]*srcSet="([^"]+)" sizes="([^"]+)"[^>]*fetchPriority="high"/i);
   const imageHint = hero ? `<link rel="preload" as="image" imagesrcset="${hero[1]}" imagesizes="${hero[2]}" fetchpriority="high">` : "";
-  const cityLanding = route.page === "article" || /^\/(?:ar\/)?(?:it-company-(?:dammam|khobar|dhahran)|network-solutions-dammam)\/?$/.test(route.path);
+  const reading = route.page === "article" || route.page === "lab";
+  const cityLanding = reading || /^\/(?:ar\/)?(?:it-company-(?:dammam|khobar|dhahran)|network-solutions-dammam)\/?$/.test(route.path);
   // Keep mobile bandwidth for the hero and the primary script's font.
   // The existing boot handler still imports JS on first paint or input.
   const pageTemplate = cityLanding
@@ -102,9 +109,19 @@ for (const route of ROUTES) {
   const serialized = route.page === "article"
     ? JSON.stringify({[route.slug]: {[route.lang]:getArticleBody(route.slug,route.lang)}}).replace(/</g, "\\u003c")
     : "";
-  const html = templateForFont
+  let shell = templateForFont;
+  if (reading) {
+    const {url, data} = latinFonts[inlineArabic ? 0 : 1];
+    shell = shell.replace("url(" + url + ")", "url(data:font/woff2;base64," + data + ")");
+    if (shell === templateForFont) throw new Error("Missing Latin face " + url);
+    // modulepreload media support varies. Only hint on desktop; don't
+    // compete with the first mobile layout. Boot is still triggered by FCP or intent.
+    shell = shell.replace(/<link rel="modulepreload" media="[^"]+" fetchpriority="low" crossorigin href="([^"]+)">/,
+      (_, src) => `<script>if(matchMedia("(min-width:761px)").matches){const hint=document.createElement("link");hint.rel="modulepreload";hint.crossOrigin="anonymous";hint.fetchPriority="low";hint.href="${src}";document.head.append(hint)}</script>`);
+  }
+  const html = shell
     .replace("</body>", () => serialized ? '<script type="application/json" id="article-data">' + serialized + '</script></body>' : "</body>")
-    .replace('<!--seo-head-->', () => (inlineArabic ? imageHint : cityLanding ? imageHint + fontHints.replace('as="font"', 'as="font" fetchpriority="high"') : fontHints + imageHint) + '<!--seo-head-->')
+    .replace('<!--seo-head-->', () => (inlineArabic || reading ? imageHint : cityLanding ? imageHint + fontHints.replace('as="font"', 'as="font" fetchpriority="high"') : fontHints + imageHint) + '<!--seo-head-->')
     .replace(/<html lang="en" dir="ltr">/, `<html lang="${route.lang}" dir="${route.lang === "ar" ? "rtl" : "ltr"}">`)
     // function replacers so "$" in content is never treated as a replacement pattern
     .replace(/<!--seo-head-->[\s\S]*?<!--\/seo-head-->/, () => head)

@@ -19,13 +19,14 @@ const el=ref.current!
  const ctx=el.getContext("2d")
  if(!ctx)return
  const g=ctx,s=state.current,hero=el.parentElement!.querySelector<HTMLElement>(".kinetic, main #home")
+ const reading=!!el.parentElement?.querySelector('main[data-guide],.th-labs')
  const weak=navigator.hardwareConcurrency<=4||((navigator as Navigator & {deviceMemory?:number}).deviceMemory??8)<=2
  let lite=weak,disposed=false,busy=false,started=false,slow=0,last=0,hover=0,tx=0,ty=0,presence=0
  let worker:Worker|undefined,paint:((a:Scene)=>void)|undefined
  let timer=0,raf=0,w=0,h=0,height=0,mobile=false,ratio=1
  function size(){
   w=el.clientWidth;h=el.clientHeight;mobile=w<761;height=hero?.offsetHeight||h
-  ratio=Math.min(devicePixelRatio,lite?1:mobile?1.25:1.5)
+  ratio=Math.min(devicePixelRatio,lite?1:mobile?(reading?1.1:1.25):1.5)
  }
  function schedule(delay=0){
   if(disposed||!started||document.hidden||busy)return
@@ -83,7 +84,10 @@ const el=ref.current!
  if(document.hidden){clearTimeout(timer);cancelAnimationFrame(raf)}
   else {size();schedule()}
  }
- function resize(){size();schedule()}
+ function resize(){
+  if(reading&&mobile&&el.clientWidth===w&&el.clientHeight===h)return
+  size();schedule()
+ }
  function move(e:PointerEvent){if(e.pointerType==='mouse'&&w&&h){hover=1;tx=e.clientX/w*2-1;ty=e.clientY/h*2-1}}
  function reset(){hover=tx=ty=0}
  // Give text and controls the first paint. Keep at most one frame in flight.
