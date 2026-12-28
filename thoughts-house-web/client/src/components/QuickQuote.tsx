@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowLeft, ArrowRight, MessageCircle, X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -68,6 +68,13 @@ export function QuickQuote({ topic, origin = "hero" }: { topic: Topic; origin?: 
     time ? (ar ? "الموعد · " : "Timing · ") + times[time] : "",
   ].filter(Boolean).join("\n");
   const event = { topic, origin, language: lang, mode: "quick" };
+  // A tap before hydration leaves a fragment. Resume it when React is ready.
+  useEffect(() => {
+    if (window.location.hash !== "#quick-quote") return;
+    window.history.replaceState(window.history.state, "", location.pathname + location.search);
+    setOpen(true);
+    trackEvent("quote_started", { topic, origin, language: lang, mode: "quick" });
+  }, [topic, origin, lang]);
   const field = (label: string, options: string[], value: number, change: (n: number) => void) => (
     <label className="block text-sm font-bold text-slate-800">
       {label}
@@ -78,12 +85,12 @@ export function QuickQuote({ topic, origin = "hero" }: { topic: Topic; origin?: 
     </label>
   );
   return <>
-    <button type="button" data-quick-quote={topic} aria-haspopup="dialog"
+    <a href="#quick-quote" data-quick-quote={topic} aria-haspopup="dialog"
       className="inline-flex items-center justify-center gap-2 rounded-xl border border-blue-300 bg-white/85 px-5 py-3 font-bold text-blue-800 hover:bg-blue-50 focus-visible:outline-blue-600"
-      onClick={() => { setOpen(true); trackEvent("quote_started", event); }}>
+      onClick={e => { e.preventDefault(); setOpen(true); trackEvent("quote_started", event); }}>
       {ar ? "اطلب عرض سعر مختصر" : "Get a quick quote"}
       <Arrow size={17} aria-hidden />
-    </button>
+    </a>
     {open && createPortal(
       <dialog dir={ar ? "rtl" : "ltr"} aria-labelledby="quick-title" ref={node => {
         dialog.current = node;

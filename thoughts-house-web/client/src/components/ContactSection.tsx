@@ -47,8 +47,23 @@ export default function ContactSection() {
     message: "",
   });
   const [quote, setQuote] = useState<{topic: string; mode: string; origin: string}>();
+  const formRef = useRef<HTMLFormElement>(null);
+  const [interactive, setInteractive] = useState(false);
   const previousQuote = useRef("");
   useEffect(() => {
+    // Restore any fields filled while the static page was loading.
+    if (formRef.current) {
+      const fields = new FormData(formRef.current);
+      setFormData(old => {
+        const draft = { ...old };
+        for (const key of Object.keys(draft) as (keyof typeof draft)[]) {
+          const value = fields.get(key);
+          if (typeof value === "string" && value) draft[key] = value;
+        }
+        return draft;
+      });
+    }
+    setInteractive(true);
     function prepare(event: Event) {
       const { message, service, topic, origin, mode } = (
         event as CustomEvent<{
@@ -202,7 +217,7 @@ export default function ContactSection() {
           {/* Contact Form - 3 cols */}
           <div className="lg:col-span-3">
             <div className="bg-[#F8FAFC] rounded-2xl p-8 border border-gray-100">
-              <form onSubmit={handleSubmit} className="space-y-5 scroll-mt-28">
+              <form ref={formRef} onSubmit={handleSubmit} className="space-y-5 scroll-mt-28">
                 {quote && (
                   <p role="status" className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm leading-6 font-semibold text-blue-900">
                     {lang === "ar" ? "أضفنا تفاصيل طلبك إلى الرسالة. راجعها وأدخل اسمك وبريدك ثم أرسل طلب عرض السعر." : "Your brief is in the message below. Review it, add your name and email, then send your quote request."}
@@ -385,7 +400,7 @@ export default function ContactSection() {
                 </details>
                 <button
                   type="submit"
-                  disabled={submitted || sending}
+                  disabled={!interactive || submitted || sending}
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#2563EB] text-white font-semibold rounded-xl hover:bg-[#1D4ED8] transition duration-300 active:scale-[0.98] disabled:opacity-70"
                 >
                   {submitted ? (
