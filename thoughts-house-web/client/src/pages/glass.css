@@ -318,3 +318,12 @@
     contain-intrinsic-block-size: auto 920px;
   }
 }
+
+/* Keep the first screen fully styled while skipping offscreen offer cards.
+   Deep links and keyboard navigation always use their measured positions. */
+@media screen and (max-width: 639px) {
+  html:not(:has(:target)) .networkSite main[data-city-landing] > #home + section .grid > a:not(:focus-within) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 120px;
+  }
+}

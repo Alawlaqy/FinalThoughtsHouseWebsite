@@ -34,6 +34,7 @@ export default function LocalPage({ slug }: { slug: LocalSlug }) {
   const { lang, homeHref } = useLanguage();
   const page = getLocalPage(slug);
   const c = page.content[lang];
+  const cityLanding = ["it-company-dammam", "it-company-khobar", "it-company-dhahran", "network-solutions-dammam"].includes(slug);
   const image = SERVICES[page.service].image;
   const Chevron = lang === "ar" ? ChevronLeft : ChevronRight;
   const Arrow = lang === "ar" ? ArrowLeft : ArrowRight;
@@ -41,13 +42,13 @@ export default function LocalPage({ slug }: { slug: LocalSlug }) {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
-      <main>
+      <main data-city-landing={cityLanding ? "" : undefined}>
         <section id="home" className="relative overflow-hidden">
           <div className="absolute inset-0">
             <img
               src={image}
               srcSet={imageSrcSet(image)}
-              sizes="(max-width: 760px) 50vw, 65vw" decoding="async"
+              sizes="(max-width: 760px) 50vw, 65vw" decoding={cityLanding ? "auto" : "async"}
               alt=""
               width={1280}
               height={715}
