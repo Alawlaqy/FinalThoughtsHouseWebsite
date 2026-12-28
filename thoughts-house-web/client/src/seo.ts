@@ -53,7 +53,23 @@ const ogImage = (route: Route) =>
 
 const ORG_ID = `${SITE_URL}/#organization`;
 
+export const LABS = {
+  "": ["IT planning tools", "الأدوات الذكية"],
+  storage: ["NAS storage calculator", "حاسبة سعة التخزين NAS"],
+  raid: ["RAID capacity calculator", "حاسبة مصفوفات RAID"],
+  cctv: ["CCTV storage calculator", "حاسبة تخزين الكاميرات"],
+  cisco: ["Cisco switch calculator", "حاسبة سويتشات سيسكو"],
+  poe: ["PoE budget calculator", "حاسبة طاقة PoE"],
+  firewall: ["Firewall requirements", "محدد متطلبات جدار الحماية"],
+  "fortigate-vs-sophos": ["FortiGate vs Sophos", "مقارنة FortiGate وSophos"],
+  "qnap-vs-synology": ["QNAP vs Synology", "مقارنة QNAP وSynology"],
+} as const;
+export type LabId = keyof typeof LABS;
+export const labPath = (slug: LabId, lang: Language) =>
+  HOME_PATHS[lang] + "labs/" + (slug ? slug + "/" : "");
+
 export type Route =
+  | {page: "lab"; lang: Language; path: string; slug: LabId}
   | { page: "home"; lang: Language; path: string }
   | { page: "service"; lang: Language; path: string; slug: ServiceSlug }
   | { page: "about"; lang: Language; path: string }
@@ -141,6 +157,7 @@ export function articlePath(slug: ArticleSlug, lang: Language) {
 /** Every prerendered page. */
 export const ROUTES: Route[] = (["en", "ar"] as Language[]).flatMap(lang => [
   { page: "home" as const, lang, path: HOME_PATHS[lang] },
+  ...(Object.keys(LABS) as LabId[]).map(slug => ({ page: "lab" as const, slug, lang, path: labPath(slug,lang) })),
   ...SERVICE_SLUGS.map(slug => ({
     page: "service" as const,
     lang,
@@ -233,6 +250,8 @@ export function alternatePath(route: Route): string {
       return brandPagePath(route.slug, other);
     case "local":
       return localPath(route.slug, other);
+    case "lab":
+      return labPath(route.slug,other);
     case "insights":
       return insightsPath(other);
     case "article":
@@ -345,6 +364,15 @@ export function getMeta(route: Route) {
     case "local": {
       const c = getLocalPage(route.slug).content[route.lang];
       return { title: c.metaTitle, description: c.metaDescription };
+    }
+    case "lab": {
+      const name = LABS[route.slug][route.lang === "ar" ? 1 : 0];
+      return {
+        title: name + (route.lang === "ar" ? " | مختبر بيت الأفكار" : " | Thoughts House Labs"),
+        description: route.lang === "ar"
+          ? name + " لتخطيط احتياجات شركتك. راجع الافتراضات والنتائج، وحمّل تقرير PDF أو أرفق ملخصك بطلب عرض سعر."
+          : name + " for business IT planning. Review assumptions and results, download a PDF or include the brief in a quote request.",
+      };
     }
     case "insights":
       return INSIGHTS_META[route.lang];
@@ -482,6 +510,15 @@ function structuredData(route: Route) {
         })),
       }
     );
+  } else if (route.page === "lab") {
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        {"@type":"ListItem",position:1,name:route.lang==="ar"?"الرئيسية":"Home",item:SITE_URL+home},
+        {"@type":"ListItem",position:2,name:"TH Labs",item:SITE_URL+labPath("",route.lang)},
+        ...(route.slug ? [{"@type":"ListItem",position:3,name:LABS[route.slug][route.lang==="ar"?1:0],item:url}] : [])
+      ],
+    });
   } else if (route.page === "insights") {
     graph.push(
       {
@@ -1162,6 +1199,9 @@ export function renderLlmsTxt(): string {
       b =>
         `- [${b.content.en.h1}](${SITE_URL}${brandPagePath(b.slug, "en")}): ${b.content.en.summary}`
     ),
+    "",
+    "## TH Labs",
+    ...ROUTES.filter(r => r.page === "lab").map(r => `- [${getTitle(r)}](${SITE_URL}${r.path})`),
     "",
     "## Insights",
     ...ARTICLES.map(

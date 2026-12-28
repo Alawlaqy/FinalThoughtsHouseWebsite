@@ -62,6 +62,7 @@ export default function Home() {
     [t("العلامات التجارية", "Technology brands"), ["brands", "brand"]],
     [t("المشاريع", "Projects"), ["projects"]],
     [t("المدن والتغطية", "Locations"), ["coverage", "local"]],
+    [t("الأدوات الذكية", "TH Labs"), ["lab"]],
     [t("الاختبارات", "Assessments"), ["tests", "assessment", "quiz"]],
     [t("مركز المعرفة", "Knowledge center"), ["insights", "article"]],
   ] as const;

@@ -43,7 +43,7 @@ function PageSurface({
 }
 
 /** `path` is the request path — passed explicitly during prerendering, read from the URL in the browser. */
-function App({ path }: { path: string }) {
+function App({ path, Labs }: { path: string; Labs?: typeof import("./labs/LabsPage").default }) {
   // Every page is a real URL (prerendered to static HTML), so routing is a simple lookup;
   // navigation between pages is a normal full-page link.
   const route = resolveRoute(path);
@@ -65,6 +65,8 @@ function App({ path }: { path: string }) {
               <NotFound />
             ) : route.page === "home" ? (
               <Home />
+            ) : route.page === "lab" ? (
+              Labs ? <Labs slug={route.slug} /> : <NotFound />
             ) : route.page === "service" ? (
               <ServicePage slug={route.slug} />
             ) : route.page === "about" ? (

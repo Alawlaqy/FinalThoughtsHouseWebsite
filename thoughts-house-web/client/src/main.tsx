@@ -41,13 +41,16 @@ async function start() {
 
   // Article text is a separate chunk, only fetched on article pages (before hydrating, so the
   // client render matches the prerendered HTML).
-  if (resolveRoute(path)?.page === "article") {
-    const { ARTICLE_BODIES } = await import("./content/articleBodies");
-    provideArticleBodies(ARTICLE_BODIES);
+  const route = resolveRoute(path);
+  if (route?.page === "article") {
+    const entry = document.getElementById("article-data")?.textContent;
+    if (entry) provideArticleBodies(JSON.parse(entry));
+    else provideArticleBodies((await import("./content/articleBodies")).ARTICLE_BODIES);
   }
+  const Labs = route?.page === "lab" ? (await import("./labs/LabsPage")).default : undefined;
 
   const root = document.getElementById("root")!;
-  const app = <App path={path} />;
+  const app = <App path={path} Labs={Labs} />;
 
   // Production pages are prerendered (scripts/prerender.mjs) — hydrate them; dev renders from scratch.
   if (root.firstElementChild) {

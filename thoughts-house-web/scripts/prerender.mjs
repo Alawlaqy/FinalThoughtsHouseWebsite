@@ -24,7 +24,7 @@ const root = path.resolve(import.meta.dirname, "..");
 const publicDir = path.join(root, "dist", "public");
 const serverEntry = path.join(root, "dist", "server", "entry-server.js");
 
-const { render, renderHead, renderNotFoundHead, renderSitemap, renderLlmsTxt, ROUTES } = await import(pathToFileURL(serverEntry).href);
+const { getArticleBody, render, renderHead, renderNotFoundHead, renderSitemap, renderLlmsTxt, ROUTES } = await import(pathToFileURL(serverEntry).href);
 // Make the pre-rendered content paint independently of the application bundle.
 const built = fs.readFileSync(path.join(publicDir, "index.html"), "utf-8");
 const template = built
@@ -73,7 +73,7 @@ function pageHash(head, body) {
   return crypto.createHash("sha256").update(meta.join("") + main).digest("hex").slice(0, 16);
 }
 
-// On the four Arabic city routes, make Cairo available during initial layout.
+// On Arabic article and city routes, make Cairo available during initial layout.
 const cairoPath = "/fonts/cairo-arabic-wght-normal.woff2";
 const cairoData = fs.readFileSync(path.join(publicDir, cairoPath)).toString("base64");
 for (const route of ROUTES) {
@@ -85,7 +85,7 @@ for (const route of ROUTES) {
 
   const hero = body.match(/<img [^>]*srcSet="([^"]+)" sizes="([^"]+)"[^>]*fetchPriority="high"/i);
   const imageHint = hero ? `<link rel="preload" as="image" imagesrcset="${hero[1]}" imagesizes="${hero[2]}" fetchpriority="high">` : "";
-  const cityLanding = /^\/(?:ar\/)?(?:it-company-(?:dammam|khobar|dhahran)|network-solutions-dammam)\/?$/.test(route.path);
+  const cityLanding = route.page === "article" || /^\/(?:ar\/)?(?:it-company-(?:dammam|khobar|dhahran)|network-solutions-dammam)\/?$/.test(route.path);
   // Keep mobile bandwidth for the hero and the primary script's font.
   // The existing boot handler still imports JS on first paint or input.
   const pageTemplate = cityLanding
@@ -98,7 +98,12 @@ for (const route of ROUTES) {
     ? pageTemplate.replace("url(" + cairoPath + ")", "url(data:font/woff2;base64," + cairoData + ")")
     : pageTemplate;
   if (inlineArabic && templateForFont === pageTemplate) throw new Error("Missing Cairo font face");
+  // Reuse the current localized article for hydration instead of downloading the whole library.
+  const serialized = route.page === "article"
+    ? JSON.stringify({[route.slug]: {[route.lang]:getArticleBody(route.slug,route.lang)}}).replace(/</g, "\\u003c")
+    : "";
   const html = templateForFont
+    .replace("</body>", () => serialized ? '<script type="application/json" id="article-data">' + serialized + '</script></body>' : "</body>")
     .replace('<!--seo-head-->', () => (inlineArabic ? imageHint : cityLanding ? imageHint + fontHints.replace('as="font"', 'as="font" fetchpriority="high"') : fontHints + imageHint) + '<!--seo-head-->')
     .replace(/<html lang="en" dir="ltr">/, `<html lang="${route.lang}" dir="${route.lang === "ar" ? "rtl" : "ltr"}">`)
     // function replacers so "$" in content is never treated as a replacement pattern

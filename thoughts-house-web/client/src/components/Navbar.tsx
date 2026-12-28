@@ -19,6 +19,7 @@ export default function Navbar({ home = false }: { home?: boolean }) {
     [mega, expand] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const nav = [
+    [t("الأدوات الذكية", "TH Labs"), "labs/"],
     [t("مشاريعنا", "Projects"), "projects/"],
     [t("مركز المعرفة", "Insights"), "insights/"],
     [t("من نحن", "About"), "about/"],

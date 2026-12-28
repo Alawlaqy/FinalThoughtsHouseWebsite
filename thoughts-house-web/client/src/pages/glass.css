@@ -350,3 +350,12 @@
     text-wrap: wrap;
   }
 }
+
+@media screen and (max-width:760px) {
+  .networkSite main[data-guide] #home :is(h1,p,ol,li,span) { text-wrap: wrap; }
+  .networkSite main[data-guide] #home {contain: layout paint}
+  html:not(:has(:target)) .networkSite main[data-guide] > article > .container > :is(p,ul,div,aside):nth-child(n+4):not(:focus-within) {
+    content-visibility:auto;
+    contain-intrinsic-block-size:auto 155px;
+  }
+}

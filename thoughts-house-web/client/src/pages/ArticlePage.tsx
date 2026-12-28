@@ -89,7 +89,7 @@ export default function ArticlePage({ slug }: { slug: ArticleSlug }) {
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
-      <main>
+      <main data-guide="">
         {/* Header */}
         <section id="home" className="bg-[#0F172A]">
           <div className="container pt-32 pb-14 md:pt-40 md:pb-16">
@@ -164,7 +164,12 @@ export default function ArticlePage({ slug }: { slug: ArticleSlug }) {
                   cisco: lang === "ar" ? "حدّد نوع الشبكة، وأضف عدد المكاتب ونقاط الوصول إن كان متاحًا لمراجعة المنافذ وطاقة PoE." : "Choose a network type. If available, include desk and access point counts to check ports and PoE budgets.",
                   cybersecurity: lang === "ar" ? "ابدأ بالأجهزة أو البريد أو مراجعة الحماية الحالية. يكفي تقدير عدد المستخدمين دون مشاركة بيانات دخول." : "Choose devices, email or a review. An approximate user count helps. Keep credentials out of the request.",
                 }[topic]}</p>
-                <QuickQuote topic={topic} origin="guide" />
+                <div className="flex flex-wrap items-center gap-4">
+                  <QuickQuote topic={topic} origin="guide" />
+                  <a className="font-bold text-blue-800 underline underline-offset-4" href={homeHref + "labs/" + (topic === "nas-storage" ? "storage/" : topic === "firewall-installation" ? "fortigate-vs-sophos/" : topic === "cisco" ? "cisco/" : "firewall/")}>
+                    {lang === "ar" ? "جرّب أدوات التخطيط" : "Explore planning tools"}
+                  </a>
+                </div>
               </aside>
             )}
             {body?.blocks.map((b, i) =>

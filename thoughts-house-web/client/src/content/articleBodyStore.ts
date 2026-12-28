@@ -18,5 +18,5 @@ export function getArticleBody(
   slug: ArticleSlug,
   lang: Language
 ): ArticleBody | undefined {
-  return bodies?.[slug][lang];
+  return bodies?.[slug]?.[lang];
 }
