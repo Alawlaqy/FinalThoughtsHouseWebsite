@@ -379,6 +379,10 @@ export const BRAND_PAGES: BrandPage[] = [
         ],
         faq: [
           {
+            q: "What should a Cisco switch quote include beyond the switch?",
+            a: "Ask for the exact model, available PoE budget, uplink modules and stacking cables where needed. List software subscriptions and support terms separately from configuration and on-site testing.",
+          },
+          {
             q: "How many switches do I need for 40 devices?",
             a: "With one port per device and 20% extra capacity, plan for 48 access ports. One 48-port switch may fit a single cabinet. Separate floors, redundancy, uplinks and PoE demand can change the design.",
           },
@@ -433,6 +437,10 @@ export const BRAND_PAGES: BrandPage[] = [
           },
         ],
         faq: [
+          {
+            q: "ماذا يشمل عرض سعر سويتشات سيسكو إلى جانب الجهاز؟",
+            a: "اطلب رقم الطراز وميزانية طاقة PoE ووحدات الربط وكابلات التجميع عند الحاجة. افصل تراخيص البرامج ومدة الدعم عن رسوم الإعداد والاختبار في الموقع.",
+          },
           {
             q: "كم سويتش أحتاج لتوصيل 40 جهازًا؟",
             a: "إذا احتاج كل جهاز منفذًا واحدًا وأضفت 20% للتوسع، فستحتاج إلى 48 منفذ وصول. قد يكفي سويتش واحد في خزانة واحدة. يتغير الاختيار حسب توزيع الأدوار ومتطلبات الاستمرارية ووصلات الربط وقدرة PoE.",

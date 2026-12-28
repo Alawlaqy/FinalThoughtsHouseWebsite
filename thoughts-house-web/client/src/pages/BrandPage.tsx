@@ -1,3 +1,4 @@
+import { QuickQuote } from "@/components/QuickQuote";
 import { QuotePlanner } from "@/components/QuotePlanner";
 /*
  * Design: Precision Shield — Corporate-Minimal
@@ -151,6 +152,7 @@ export default function BrandPage({ slug }: { slug: BrandSlug }) {
                       : BRANDS_COPY[lang].cta}
                   <Arrow className="w-4 h-4" aria-hidden="true" />
                 </a>
+                {slug === "cisco" && <div className="inline-flex mt-3 sm:ms-3"><QuickQuote topic="cisco" /></div>}
                 {(slug === "sophos" || slug === "fortinet") && (
                   <a
                     href="#contact"

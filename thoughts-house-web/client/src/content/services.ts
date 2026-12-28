@@ -162,6 +162,10 @@ export const SERVICES: Record<ServiceSlug, Service> = {
         faqTitle: "Frequently asked questions",
         faq: [
           {
+            q: "How do we compare cybersecurity quotes for the same team?",
+            a: "Ask whether billing is per device, user or mailbox. A team of 30 with 45 laptops may need different licence counts for email and endpoint protection. Check who monitors alerts and whether incident support is included.",
+          },
+          {
             q: "What should a Microsoft 365 email security review cover?",
             a: "Check how staff sign in, how the organisation handles impersonation and suspicious links, and who receives alerts. Include shared mailboxes and check how deleted messages can be restored.",
           },
@@ -242,6 +246,10 @@ export const SERVICES: Record<ServiceSlug, Service> = {
         ],
         faqTitle: "الأسئلة الشائعة",
         faq: [
+          {
+            q: "كيف نقارن عروض الأمن السيبراني لنفس الفريق؟",
+            a: "تحقّق من وحدة التسعير. إذا كان لديك 30 موظفًا و45 حاسوبًا فقد يختلف عدد تراخيص حماية البريد عن تراخيص الأجهزة. اطلب تحديد من يتابع التنبيهات وهل يشمل السعر الاستجابة للحوادث.",
+          },
           {
             q: "ماذا تشمل مراجعة أمان بريد Microsoft 365؟",
             a: "نراجع طريقة تسجيل الدخول والحماية من انتحال الهوية والروابط المشبوهة، ونحدد من يتلقى التنبيهات. تشمل المراجعة الصناديق المشتركة وإمكانية استعادة الرسائل المحذوفة.",
@@ -621,6 +629,10 @@ export const SERVICES: Record<ServiceSlug, Service> = {
         faqTitle: "Frequently asked questions",
         faq: [
           {
+            q: "What should be itemised in a business NAS quote?",
+            a: "Request the enclosure and drives separately, with usable capacity after redundancy. Include file migration, permission checks, an independent backup and a test restore. If the budget is tight, ask what can be expanded later.",
+          },
+          {
             q: "Should we choose NAS or SAN?",
             a: "Choose NAS for shared folders and file permissions. If a virtualisation cluster needs shared block storage, compare SAN options against the latency and availability requirements of the applications.",
           },
@@ -686,6 +698,10 @@ export const SERVICES: Record<ServiceSlug, Service> = {
         why: WHY_AR,
         faqTitle: "الأسئلة الشائعة",
         faq: [
+          {
+            q: "ما البنود التي أطلبها في عرض سعر تخزين NAS؟",
+            a: "اطلب فصل سعر الجهاز عن الأقراص وتحديد السعة المتاحة بعد حماية الأقراص. أضف نقل الملفات ومراجعة الصلاحيات والنسخ الاحتياطي المستقل واختبار الاستعادة. اسأل أيضًا عن خيارات التوسعة لاحقًا.",
+          },
           {
             q: "متى أختار NAS ومتى أحتاج إلى SAN؟",
             a: "يناسب NAS مشاركة ملفات الأقسام وإدارة صلاحياتها. إذا كانت خوادم المحاكاة الافتراضية تحتاج تخزينًا مشتركًا على مستوى الكتل، نقارن خيارات SAN بحسب زمن الاستجابة المطلوب وتحمّل الأعطال.",
@@ -1096,6 +1112,10 @@ export const SERVICES: Record<ServiceSlug, Service> = {
         faqTitle: "Frequently asked questions",
         faq: [
           {
+            q: "How do I compare FortiGate and Sophos installation costs?",
+            a: "Use the same number of sites, internet speed, security features and subscription term. Ask for equipment, renewal, configuration and migration as separate items. Check whether after-hours cutover and post-installation support are included.",
+          },
+          {
             q: "Can we renew a FortiGate or Sophos licence without replacing the device?",
             a: "We check whether your model is still supported and whether the subscription covers the features you use. Start with the model and renewal month. Keep serial numbers and licence keys out of the form.",
           },
@@ -1157,6 +1177,10 @@ export const SERVICES: Record<ServiceSlug, Service> = {
         why: WHY_AR,
         faqTitle: "الأسئلة الشائعة",
         faq: [
+          {
+            q: "كيف أقارن تكلفة تركيب FortiGate وSophos؟",
+            a: "قارن العرضين لنفس عدد المواقع وسرعة الاتصال وخدمات الحماية ومدة الاشتراك. افصل تكلفة الجهاز والتجديد والإعداد ونقل السياسات، وتحقق من شمول التنفيذ خارج ساعات العمل والدعم بعد التركيب.",
+          },
           {
             q: "هل يمكن تجديد ترخيص FortiGate أو Sophos دون تغيير الجهاز؟",
             a: "نتحقق من استمرار دعم الطراز وتغطية الاشتراك للخصائص المستخدمة. يكفي في البداية ذكر الطراز وشهر التجديد. احتفظ بمفاتيح الترخيص والأرقام التسلسلية خارج النموذج.",

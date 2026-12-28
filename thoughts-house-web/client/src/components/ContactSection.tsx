@@ -46,15 +46,26 @@ export default function ContactSection() {
     source: "",
     message: "",
   });
+  const [quote, setQuote] = useState<{topic: string; mode: string; origin: string}>();
   const previousQuote = useRef("");
   useEffect(() => {
     function prepare(event: Event) {
-      const { message, service } = (
+      const { message, service, topic, origin, mode } = (
         event as CustomEvent<{
           message: string;
           service: keyof typeof SERVICES;
+          topic: string;
+          origin: string;
+          mode: string;
         }>
       ).detail;
+      setQuote({topic, origin, mode});
+      setError(false);
+      requestAnimationFrame(() => {
+        const name = document.getElementById("contact-name");
+        name?.focus({ preventScroll: true });
+        name?.closest("form")?.scrollIntoView({block: "start"});
+      });
       const last = previousQuote.current;
       previousQuote.current = message;
       setSubmitted(false);
@@ -82,6 +93,7 @@ export default function ContactSection() {
   // The very first submission triggers a one-time activation email to that inbox.
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (sending || submitted || window.location.hostname.endsWith(".vercel.app")) return;
     const honeypot = new FormData(e.currentTarget).get("_honey");
     if (honeypot) return; // spam bot filled the hidden field
 
@@ -103,6 +115,7 @@ export default function ContactSection() {
           service: formData.service || "Not selected",
           source: formData.source || "Not answered",
           message: formData.message,
+          ...(quote ? { quote_topic: quote.topic, quote_mode: quote.mode, quote_origin: quote.origin } : {}),
           landing_page: landingPath(),
           referring_channel: entryChannel(),
           contact_page: window.location.pathname,
@@ -116,7 +129,9 @@ export default function ContactSection() {
       if (!res.ok || (data?.success !== true && data?.success !== "true")) {
         throw new Error(data.message || `HTTP ${res.status}`);
       }
-      trackLead("form", formData.source);
+      trackLead("form", formData.source, quote);
+      previousQuote.current = "";
+      setQuote(undefined);
       setSubmitted(true);
       setFormData({
         name: "",
@@ -187,7 +202,12 @@ export default function ContactSection() {
           {/* Contact Form - 3 cols */}
           <div className="lg:col-span-3">
             <div className="bg-[#F8FAFC] rounded-2xl p-8 border border-gray-100">
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} className="space-y-5 scroll-mt-28">
+                {quote && (
+                  <p role="status" className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm leading-6 font-semibold text-blue-900">
+                    {lang === "ar" ? "أضفنا تفاصيل طلبك إلى الرسالة. راجعها وأدخل اسمك وبريدك ثم أرسل طلب عرض السعر." : "Your brief is in the message below. Review it, add your name and email, then send your quote request."}
+                  </p>
+                )}
                 {/* Honeypot: hidden from people, bots tend to fill it */}
                 <input
                   type="text"
@@ -206,7 +226,7 @@ export default function ContactSection() {
                       {t("contact.name")}
                     </label>
                     <input
-                      id="contact-name"
+                      id="contact-name" autoComplete="name"
                       name="name"
                       type="text"
                       required
@@ -381,7 +401,7 @@ export default function ContactSection() {
                   ) : (
                     <>
                       <Send className="w-5 h-5" />
-                      {t("contact.send")}
+                      {quote ? (lang === "ar" ? "إرسال طلب عرض السعر" : "Send quote request") : t("contact.send")}
                     </>
                   )}
                 </button>

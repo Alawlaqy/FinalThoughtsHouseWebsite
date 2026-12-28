@@ -51,8 +51,8 @@ const WHATSAPP_TEXT: Record<Language, string> = {
   ar: "مرحباً، وصلت إليكم عبر موقع بيت الأفكار. أحتاج إلى: ",
 };
 
-export function whatsappUrl(lang: Language) {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_TEXT[lang])}`;
+export function whatsappUrl(lang: Language, message?: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message || WHATSAPP_TEXT[lang])}`;
 }
 
 export function landingPath() {
@@ -95,7 +95,7 @@ export function entryChannel() {
   }
 }
 
-export function trackLead(action: LeadAction, source?: string) {
+export function trackLead(action: LeadAction, source?: string, quote?: { topic: string; mode: string; origin: string }) {
   const page = window.location.pathname;
   window.gtag?.(
     "event",
@@ -106,6 +106,7 @@ export function trackLead(action: LeadAction, source?: string) {
       entry_path: landingPath(),
       entry_channel: entryChannel(),
       ...(source ? { lead_source: source } : {}),
+      ...quote,
     }
   );
   window.gtag?.("event", `lead_${action}`, {

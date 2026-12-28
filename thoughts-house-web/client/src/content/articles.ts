@@ -278,15 +278,15 @@ export const ARTICLES: Article[] = [
       en: {
         title:
           "Fortinet or Sophos: Which Firewall Fits Your Business in Saudi Arabia?",
-        metaTitle: "Fortinet vs Sophos Firewall: Which One Fits You?",
+        metaTitle: "FortiGate vs Sophos Firewall | Saudi Business Buying Guide",
         description:
-          "Fortinet FortiGate or Sophos Firewall? A practical comparison for businesses in Saudi Arabia: performance, licensing, management, endpoint integration and support.",
+          "Compare Fortinet FortiGate and Sophos Firewall performance, subscriptions and management. Request a quote for the same licence term and installation scope.",
       },
       ar: {
         title: "Fortinet أم Sophos: أي جدار حماية يناسب منشأتك في السعودية؟",
-        metaTitle: "مقارنة جدار حماية Fortinet وSophos | بيت الأفكار",
+        metaTitle: "مقارنة FortiGate وSophos للشركات في السعودية | الأداء والتراخيص",
         description:
-          "FortiGate من Fortinet أم Sophos Firewall؟ مقارنة عملية للمنشآت في السعودية: الأداء، والتراخيص، والإدارة، والتكامل مع حماية الأجهزة، والدعم.",
+          "قارن جدار حماية FortiGate من Fortinet مع Sophos من حيث الأداء والاشتراك وإدارة الأجهزة. اطلب عرض سعر يشمل التركيب ونقل السياسات لنفس مدة الترخيص.",
       },
     },
   },

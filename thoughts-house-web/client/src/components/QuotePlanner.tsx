@@ -32,6 +32,7 @@ export function QuotePlanner({ slug }: { slug: string }) {
   const [failover, setFailover] = useState(false);
   const [city, setCity] = useState("");
   const scope = useSolution(slug);
+  const started = useRef(false);
   const planner = useRef<HTMLElement>(null);
   useEffect(() => {
     const section = planner.current;
@@ -239,6 +240,12 @@ export function QuotePlanner({ slug }: { slug: string }) {
         </div>
         <form
           className="bg-white rounded-2xl border border-slate-200 p-5 md:p-7 shadow-sm"
+          onChange={() => {
+            if (!started.current) {
+              started.current = true;
+              trackEvent("quote_started", { topic: slug, mode: "detailed", origin: "planner", language: lang });
+            }
+          }}
           onSubmit={e => {
             e.preventDefault();
             if (over) return;
@@ -267,13 +274,9 @@ export function QuotePlanner({ slug }: { slug: string }) {
                         ? "cybersecurity"
                         : "firewall-installation";
             window.dispatchEvent(
-              new CustomEvent("quote-ready", { detail: { message, service } })
+              new CustomEvent("quote-ready", { detail: { message, service, topic: slug, origin: "planner", mode: "detailed" } })
             );
-            trackEvent("quote_prepared", { tool: kind });
-            document
-              .getElementById("contact-message")
-              ?.focus({ preventScroll: true });
-            document.getElementById("contact")?.scrollIntoView();
+            trackEvent("quote_prepared", { tool: kind, topic: slug, mode: "detailed", origin: "planner", language: lang });
           }}
         >
           {scope && (

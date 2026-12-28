@@ -3,6 +3,7 @@
  * Article page: knowledge-base guide with breadcrumb, readable body, sources,
  * a call-to-action for the related service, and links to other articles.
  */
+import { QuickQuote } from "@/components/QuickQuote";
 import Navbar from "@/components/Navbar";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
@@ -68,6 +69,14 @@ export function formatDate(iso: string, lang: "en" | "ar") {
 export default function ArticlePage({ slug }: { slug: ArticleSlug }) {
   const { lang, homeHref } = useLanguage();
   const article = getArticle(slug);
+  const topic = ["fortinet-vs-sophos-firewall", "how-to-choose-a-firewall"].includes(slug)
+    ? "firewall-installation"
+    : ["how-to-choose-a-nas-for-business", "nas-vs-san-vs-cloud-storage", "immutable-backup", "3-2-1-backup-ransomware"].includes(slug)
+      ? "nas-storage"
+      : ["wifi-6-vs-6e-vs-7-business", "office-wifi-planning", "connect-branch-offices-vpn-sd-wan-mpls"].includes(slug)
+        ? "cisco"
+        : ["edr-vs-xdr-vs-mdr", "sme-cybersecurity-checklist-saudi-arabia", "protect-business-email-phishing-bec"].includes(slug)
+          ? "cybersecurity" : null;
   const c = article.content[lang];
   const body = getArticleBody(slug, lang);
   const service = SERVICES[article.service].content[lang];
@@ -141,6 +150,23 @@ export default function ArticlePage({ slug }: { slug: ArticleSlug }) {
                 </ul>
               </div>
             ) : null}
+            {topic && (
+              <aside className="mb-10 rounded-2xl border border-sky-200 bg-gradient-to-br from-sky-50/90 to-white/70 p-5 sm:p-6">
+                <h2 className="font-bold text-lg text-slate-900">{{
+                  "firewall-installation": lang === "ar" ? "هل تقارن تكلفة FortiGate وSophos؟" : "Comparing FortiGate and Sophos costs?",
+                  "nas-storage": lang === "ar" ? "ما السعة المناسبة لملفات شركتك؟" : "How much usable storage will your team need?",
+                  cisco: lang === "ar" ? "هل تجهّز شبكة سيسكو لموقع جديد؟" : "Planning a Cisco network for a new site?",
+                  cybersecurity: lang === "ar" ? "ما الذي يحتاج إلى الحماية أولًا؟" : "Which systems need protection first?",
+                }[topic]}</h2>
+                <p className="mt-2 mb-4 text-base leading-7">{{
+                  "firewall-installation": lang === "ar" ? "اطلب تسعير الجهاز والاشتراك والتركيب كلًّا على حدة. قارن الخيارين لنفس مدة الترخيص وخدمات الفحص ونقل السياسات." : "Ask for separate prices for the appliance, subscription and setup. Compare the same licence term, inspection features and policy migration.",
+                  "nas-storage": lang === "ar" ? "اطلب توضيح السعة المتاحة بعد حماية الأقراص وتكلفة نقل الملفات والنسخ الاحتياطي." : "Ask for usable capacity after disk redundancy, plus migration and backup costs.",
+                  cisco: lang === "ar" ? "حدّد نوع الشبكة، وأضف عدد المكاتب ونقاط الوصول إن كان متاحًا لمراجعة المنافذ وطاقة PoE." : "Choose a network type. If available, include desk and access point counts to check ports and PoE budgets.",
+                  cybersecurity: lang === "ar" ? "ابدأ بالأجهزة أو البريد أو مراجعة الحماية الحالية. يكفي تقدير عدد المستخدمين دون مشاركة بيانات دخول." : "Choose devices, email or a review. An approximate user count helps. Keep credentials out of the request.",
+                }[topic]}</p>
+                <QuickQuote topic={topic} origin="guide" />
+              </aside>
+            )}
             {body?.blocks.map((b, i) =>
               "h2" in b ? (
                 <h2

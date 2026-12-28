@@ -1,3 +1,4 @@
+import { QuickQuote } from "@/components/QuickQuote";
 import { QuotePlanner } from "@/components/QuotePlanner";
 /*
  * Design: Precision Shield — Corporate-Minimal
@@ -147,6 +148,9 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               }
               <Arrow className="w-4 h-4" aria-hidden="true" />
             </a>
+            {(slug === "nas-storage" || slug === "firewall-installation" || slug === "cybersecurity") && (
+              <div className="inline-flex mt-3 sm:ms-3"><QuickQuote topic={slug} /></div>
+            )}
           </div>
         </section>
         <QuotePlanner key={slug} slug={slug} />
