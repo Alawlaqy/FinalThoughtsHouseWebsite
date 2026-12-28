@@ -327,3 +327,26 @@
     contain-intrinsic-block-size: auto 120px;
   }
 }
+
+/* On small screens use natural Arabic line breaks for the summary.
+   Retain the balanced headline, fonts, masks and glass layers. */
+@media screen and (max-width: 760px) {
+  .networkSite[dir="rtl"] main[data-city-landing] #home :is(p, ol, li, span) {
+    text-wrap: wrap;
+  }
+  .networkSite[dir="rtl"] main[data-city-landing] #home {
+    contain: layout paint;
+  }
+}
+
+/* Cards below the intro can be laid out as a group once near the viewport.
+   Do not contain a focused link or a scroll target. */
+@media screen and (max-width: 639px) {
+  html:not(:has(:target)) .networkSite[dir="rtl"] main[data-city-landing] #home + section .grid:not(:focus-within) {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 1250px;
+  }
+  .networkSite[dir="rtl"] main[data-city-landing] #home h1 {
+    text-wrap: wrap;
+  }
+}
