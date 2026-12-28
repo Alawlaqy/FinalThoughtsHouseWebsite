@@ -73,6 +73,9 @@ function pageHash(head, body) {
   return crypto.createHash("sha256").update(meta.join("") + main).digest("hex").slice(0, 16);
 }
 
+// On the four Arabic city routes, make Cairo available during initial layout.
+const cairoPath = "/fonts/cairo-arabic-wght-normal.woff2";
+const cairoData = fs.readFileSync(path.join(publicDir, cairoPath)).toString("base64");
 for (const route of ROUTES) {
   const head = renderHead(route);
   const body = render(route.path);
@@ -90,8 +93,13 @@ for (const route of ROUTES) {
     : template;
   const fonts = route.lang === 'ar' ? (cityLanding ? ['cairo-arabic'] : ['cairo-arabic','cairo-latin']) : ['montserrat-latin'];
   const fontHints = fonts.map(name => `<link rel="preload" as="font" href="/fonts/${name}-wght-normal.woff2" type="font/woff2" crossorigin>`).join("");
-  const html = pageTemplate
-    .replace('<!--seo-head-->', () => (cityLanding ? imageHint + fontHints.replace('as="font"', 'as="font" fetchpriority="high"') : fontHints + imageHint) + '<!--seo-head-->')
+  const inlineArabic = cityLanding && route.lang === "ar";
+  const templateForFont = inlineArabic
+    ? pageTemplate.replace("url(" + cairoPath + ")", "url(data:font/woff2;base64," + cairoData + ")")
+    : pageTemplate;
+  if (inlineArabic && templateForFont === pageTemplate) throw new Error("Missing Cairo font face");
+  const html = templateForFont
+    .replace('<!--seo-head-->', () => (inlineArabic ? imageHint : cityLanding ? imageHint + fontHints.replace('as="font"', 'as="font" fetchpriority="high"') : fontHints + imageHint) + '<!--seo-head-->')
     .replace(/<html lang="en" dir="ltr">/, `<html lang="${route.lang}" dir="${route.lang === "ar" ? "rtl" : "ltr"}">`)
     // function replacers so "$" in content is never treated as a replacement pattern
     .replace(/<!--seo-head-->[\s\S]*?<!--\/seo-head-->/, () => head)

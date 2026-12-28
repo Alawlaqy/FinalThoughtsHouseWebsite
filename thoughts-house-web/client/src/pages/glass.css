@@ -327,3 +327,14 @@
     contain-intrinsic-block-size: auto 120px;
   }
 }
+
+/* On small screens use natural Arabic line breaks for the summary.
+   Retain the balanced headline, fonts, masks and glass layers. */
+@media screen and (max-width: 760px) {
+  .networkSite[dir="rtl"] main[data-city-landing] #home :is(p, ol, li, span) {
+    text-wrap: wrap;
+  }
+  .networkSite[dir="rtl"] main[data-city-landing] #home {
+    contain: layout paint;
+  }
+}
