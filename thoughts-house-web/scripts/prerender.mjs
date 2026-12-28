@@ -25,7 +25,42 @@ const publicDir = path.join(root, "dist", "public");
 const serverEntry = path.join(root, "dist", "server", "entry-server.js");
 
 const { render, renderHead, renderNotFoundHead, renderSitemap, renderLlmsTxt, ROUTES } = await import(pathToFileURL(serverEntry).href);
-const template = fs.readFileSync(path.join(publicDir, "index.html"), "utf-8");
+// Make the pre-rendered content paint independently of the application bundle.
+const built = fs.readFileSync(path.join(publicDir, "index.html"), "utf-8");
+const template = built
+  .replace(/<link rel="stylesheet" crossorigin href="(\/assets\/[\w.-]+\.css)">/g,
+    (_, url) => {
+      const css = fs.readFileSync(path.join(publicDir, url), "utf-8");
+      if (/<\/style/i.test(css)) throw new Error("Unsafe inline stylesheet");
+      return '<style>' + css + '</style>';
+    })
+  .replace(/<script type="module" crossorigin src="(\/assets\/[\w.-]+\.js)"><\/script>/,
+    (_, url) => `<link rel="modulepreload" fetchpriority="low" crossorigin href="${url}">
+    <script type="module">
+      let loaded = false;
+      function boot() {
+        if (loaded) return;
+        loaded = true;
+        import("${url}");
+      }
+      // Allow first paint, but start immediately on intent or in background tabs.
+      for (const event of ["pointerdown","keydown","focusin"])
+        addEventListener(event, boot, {once:true, capture:true});
+      if (document.hidden || location.hash) boot();
+      else {
+        if (window.PerformanceObserver?.supportedEntryTypes?.includes("paint")) {
+          const observer = new PerformanceObserver(list => {
+            if (!list.getEntriesByName("first-contentful-paint").length) return;
+            observer.disconnect();
+            boot();
+          });
+          observer.observe({type:"paint", buffered:true});
+        } else {
+          requestAnimationFrame(() => requestAnimationFrame(boot));
+        }
+        setTimeout(boot, 1200);
+      }
+    </script>`);
 const datesFile = path.join(root, "scripts", "page-dates.json");
 const storedDates = fs.existsSync(datesFile) ? JSON.parse(fs.readFileSync(datesFile, "utf-8")) : {};
 const today = new Date().toISOString().slice(0, 10);
@@ -45,7 +80,12 @@ for (const route of ROUTES) {
   const stored = storedDates[route.path];
   pageDates[route.path] = { hash, date: stored?.hash === hash ? stored.date : today };
 
+  const hero = body.match(/<img [^>]*srcSet="([^"]+)" sizes="([^"]+)"[^>]*fetchPriority="high"/i);
+  const imageHint = hero ? `<link rel="preload" as="image" imagesrcset="${hero[1]}" imagesizes="${hero[2]}" fetchpriority="high">` : "";
+  const fonts = route.lang === 'ar' ? ['cairo-arabic','cairo-latin'] : ['montserrat-latin'];
+  const fontHints = fonts.map(name => `<link rel="preload" as="font" href="/fonts/${name}-wght-normal.woff2" type="font/woff2" crossorigin>`).join("");
   const html = template
+    .replace('<!--seo-head-->', () => fontHints + imageHint + '<!--seo-head-->')
     .replace(/<html lang="en" dir="ltr">/, `<html lang="${route.lang}" dir="${route.lang === "ar" ? "rtl" : "ltr"}">`)
     // function replacers so "$" in content is never treated as a replacement pattern
     .replace(/<!--seo-head-->[\s\S]*?<!--\/seo-head-->/, () => head)
