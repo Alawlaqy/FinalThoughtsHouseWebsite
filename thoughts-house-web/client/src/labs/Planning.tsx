@@ -1,4 +1,4 @@
-import {useState} from "react"
+import {useState,useEffect,useRef} from "react"
 import {useLanguage} from "@/contexts/LanguageContext"
 import {trackEvent,whatsappUrl,trackLead} from "@/lib/leads"
 import {desk,type DeskId} from "./desk"
@@ -23,6 +23,18 @@ export default function Planning({id}:{id:DeskId}){
  const event={topic:id,mode:"lab",origin:"labs",language:lang}
  const pick=(label:string,opts:string[],value:number,fn:(n:number)=>void)=><label>{label}<select value={value} onChange={e=>fn(+e.target.value)}>{opts.map((o,i)=><option key={i} value={i}>{o}</option>)}</select></label>
  const check=(label:string,value:boolean,fn:(v:boolean)=>void)=><label className="desk-check"><input type="checkbox" checked={value} onChange={e=>fn(e.target.checked)}/>{label}</label>
+ const lastLookup=useRef("")
+ const lookup=id==="upgrade"?part.trim().toUpperCase():""
+ function recordLookup(){
+  if(lookup.length<3||lookup===lastLookup.current)return
+  lastLookup.current=lookup
+  trackEvent("upgrade_lookup",{...event,lookup_result:replacements[lookup]?"matched":"unlisted"})
+ }
+ useEffect(()=>{
+  if(!lookup){lastLookup.current="";return}
+  const timer=window.setTimeout(recordLookup,replacements[lookup]?0:1200)
+  return ()=>window.clearTimeout(timer)
+ },[lookup,lang])
  let service:ServiceSlug="it-supply",panel,extra,ready=false,summary="",title=desk[id][ar?1:0]
  const labels=t("مراجعة فنية مطلوبة قبل الاعتماد","Subject to engineering review")
  let report: {inputs:[string,string][];metrics:[string,string][];note:string}|undefined
@@ -116,7 +128,7 @@ export default function Planning({id}:{id:DeskId}){
  }
  const message=title+"\n"+summary+"\n"+labels
  const wa=whatsappUrl(lang,message.replace(/[\uD800-\uDFFF]/gu,"�"))
- function request(){if(!ready)return;window.dispatchEvent(new CustomEvent("quote-ready",{detail:{...event,message,service}}));trackEvent("quote_prepared",event)}
+ function request(){if(!ready)return;recordLookup();window.dispatchEvent(new CustomEvent("quote-ready",{detail:{...event,message,service}}));trackEvent("quote_prepared",event)}
  async function pdf(){if(!report||!ready)return;try{const {downloadReport}=await import("./labPdf");await downloadReport({ar,title,...report});trackEvent("lab_pdf_download",event)}catch{notify(t("أعد محاولة التنزيل","Try downloading again"))}}
  return <><div className="desk-grid"><div className="desk-card">{panel}</div>
  <section className="desk-output"><b>TH / {desk[id][0].replace("TH ","")}</b><h2>{t("ملخص للمراجعة","Review brief")}</h2>{id==="branch-designer"&&extra}<pre aria-live="polite">{summary}</pre>{id!=="branch-designer"&&extra}
