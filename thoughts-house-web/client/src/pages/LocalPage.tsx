@@ -94,6 +94,7 @@ export default function LocalPage({ slug }: { slug: LocalSlug }) {
             </a>
           </div>
         </section>
+        {(slug==="it-hardware-supplier-dammam"||slug==="network-solutions-dammam")&&<div className="container pt-6"><a className="inline-flex rounded-xl px-6 py-3 text-white bg-[#07558d]" href={homeHref+"labs/"+(slug==="it-hardware-supplier-dammam"?"smart-rfq":"branch-designer")+"/"}>{slug==="it-hardware-supplier-dammam"?(lang==="ar"?"أدخل قائمة مشترياتك أو استورد ملفًا":"Build an RFQ or import a parts list"):(lang==="ar"?"صمّم ربط فروعك":"Plan a branch network")} ↗</a></div>}
         {slug === "cybersecurity-dammam" && (
           <QuotePlanner key={slug} slug={slug} />
         )}

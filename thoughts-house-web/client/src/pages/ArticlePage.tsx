@@ -135,6 +135,7 @@ export default function ArticlePage({ slug }: { slug: ArticleSlug }) {
           </div>
         </section>
 
+        {slug==="connect-branch-offices-vpn-sd-wan-mpls"&&<div className="container pt-6"><a href={homeHref+"labs/branch-designer/"} className="inline-flex rounded-xl bg-[#075690] px-5 py-3 text-white">{lang==="ar"?"صمّم ربط فروعك واحصل على مخطط أولي":"Design your branch network and download a planning brief"} ↗</a></div>}
         {/* Body */}
         <article className="py-16 bg-white">
           <div className="container max-w-3xl text-[#334155] text-[17px] leading-[1.85]">

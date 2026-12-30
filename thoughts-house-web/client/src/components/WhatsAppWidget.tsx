@@ -1,14 +1,16 @@
+import {useWhatsapp} from "@/lib/useWhatsapp";
 /*
  * Design: Precision Shield — Corporate-Minimal
  * WhatsApp Widget: Floating animated button, fixed bottom-right (or bottom-left in RTL)
  */
 import { useState, useEffect } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { whatsappUrl } from "@/lib/leads";
+
 import { X } from "lucide-react";
 
 export default function WhatsAppWidget() {
   const { lang } = useLanguage();
+  const smartWa=useWhatsapp(lang);
   const [showTooltip, setShowTooltip] = useState(false);
   const [visible, setVisible] = useState(false);
 
@@ -52,20 +54,18 @@ export default function WhatsAppWidget() {
             <X className="w-3 h-3 text-gray-500" />
           </button>
           <p className="text-sm text-[#334155] font-medium">
-            {lang === "en"
-              ? "Need help? Chat with us on WhatsApp!"
-              : "تحتاج مساعدة؟ تواصل معنا عبر واتساب!"}
+            {smartWa.label}
           </p>
         </div>
       )}
 
       {/* WhatsApp Button */}
       <a
-        href={whatsappUrl(lang)}
+        href={smartWa.url} title={smartWa.label}
         target="_blank"
         rel="noopener noreferrer"
         className="pop-in relative w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:bg-[#1FB855] transition duration-300 group"
-        aria-label="Chat on WhatsApp"
+        aria-label={smartWa.label}
       >
         {/* Icon */}
         <svg

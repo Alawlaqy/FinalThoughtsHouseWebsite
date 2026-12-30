@@ -173,8 +173,8 @@ export default function Home() {
                 <Waypoints size={20} />
                 {t("استكشف الموقع", "Explore the site")}
               </a>
-              <a className="workLink" href="#projects">
-                {t("شاهد مشاريعنا", "Our work")}
+              <a className="workLink" href={h+"labs/engineer/"}>
+                {t("استشر المساعد التقني", "Ask TH AI Engineer")}
                 <Out size={17} />
               </a>
             </div>

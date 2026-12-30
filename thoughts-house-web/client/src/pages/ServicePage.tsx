@@ -148,6 +148,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               }
               <Arrow className="w-4 h-4" aria-hidden="true" />
             </a>
+            {(slug==="network-infrastructure"||slug==="it-supply")&&<a className="inline-flex rounded-lg px-5 py-3 ms-2 mt-2 bg-white text-[#07558d]" href={homeHref+"labs/"+(slug==="it-supply"?"smart-rfq":"branch-designer")+"/"}>{slug==="it-supply"?(lang==="ar"?"أرسل قائمة التوريد":"Build your RFQ"):(lang==="ar"?"خطّط لربط الفروع":"Plan your branch network")} ↗</a>}
             {(slug === "nas-storage" || slug === "firewall-installation" || slug === "cybersecurity") && (
               <div className="inline-flex mt-3 sm:ms-3"><QuickQuote topic={slug} /></div>
             )}

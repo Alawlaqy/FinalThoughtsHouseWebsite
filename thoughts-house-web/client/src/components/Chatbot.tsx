@@ -148,6 +148,7 @@ export default function Chatbot() {
             </button>
           </div>
 
+          <a href={(lang==="ar"?"/ar/":"/")+"labs/engineer/"} className="block bg-[#eaf6ff] text-[#07558d] p-3 text-sm font-semibold">{lang==="ar"?"حلّل احتياجك مع المستشار التقني":"Plan with TH AI Engineer"} ↗</a>
           {/* Messages */}
           <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-[250px] max-h-[320px]">
             {messages.map(msg => (

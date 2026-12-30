@@ -1215,15 +1215,15 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     vendors: ["Cisco"],
     content: {
       en: {
-        metaTitle: "Wi-Fi & Access Point Installation in Saudi Arabia",
+        metaTitle: "Business Wi-Fi Installation for Offices & Warehouses in Saudi Arabia",
         metaDescription:
           "Business Wi-Fi design and access point installation in Saudi Arabia: site surveys, capacity planning, PoE switching, guest networks and central management.",
-        name: "Wi-Fi & Access Point Installation",
-        h1: "Wi-Fi & Access Point Installation in Saudi Arabia",
+        name: "Business Wi-Fi & Access Points",
+        h1: "Business Wi-Fi Installation for Offices & Warehouses in Saudi Arabia",
         summary:
           "Thoughts House designs and installs business Wi-Fi for offices, warehouses, schools, clinics and hotels across Saudi Arabia: site surveys, access point placement, PoE switching, secure staff and guest networks and central management.",
         intro:
-          "Reliable Wi-Fi is planned around your building and the number of devices, not by adding a stronger router. We survey the site, place access points where they are needed, and configure the network so staff, guests and devices each get the right access.",
+          "Office and warehouse Wi-Fi depends on floor layout, shift density and concurrent business devices. We survey the site, place access points where they are needed, and configure the network so staff, guests and devices each get the right access.",
         offeringsTitle: "What our Wi-Fi installation includes",
         offerings: [
           {
@@ -1272,11 +1272,11 @@ export const SERVICES: Record<ServiceSlug, Service> = {
           "Tell us about your building, floors and number of users and we will plan the right Wi-Fi coverage.",
       },
       ar: {
-        metaTitle: "تركيب شبكات Wi-Fi ونقاط الوصول في السعودية | بيت الأفكار",
+        metaTitle: "تركيب واي فاي للشركات والمستودعات في السعودية | بيت الأفكار",
         metaDescription:
           "تصميم شبكات Wi-Fi للشركات وتركيب نقاط الوصول في السعودية: المسح الميداني وتخطيط التغطية والسعة ومبدّلات PoE وشبكات الزوار والإدارة المركزية.",
-        name: "تركيب Wi-Fi ونقاط الوصول",
-        h1: "تركيب شبكات Wi-Fi ونقاط الوصول في المملكة العربية السعودية",
+        name: "واي فاي المنشآت ونقاط الوصول",
+        h1: "تركيب شبكات Wi-Fi للمكاتب والمستودعات والمنشآت في السعودية",
         summary:
           "يصمم بيت الأفكار شبكات Wi-Fi للشركات ويركّبها للمكاتب والمستودعات والمدارس والعيادات والفنادق في جميع مناطق المملكة: المسح الميداني وتوزيع نقاط الوصول ومبدّلات PoE وشبكات آمنة للموظفين والزوار والإدارة المركزية.",
         intro:

@@ -1,3 +1,7 @@
+import {desk,isDesk,type DeskId} from "./desk"
+import Planning from "./Planning"
+import deskStyle from "./desk.css?inline"
+import WhatsAppWidget from "@/components/WhatsAppWidget"
 import { useState } from "react";
 import {ArrowLeft,ArrowRight,Download,HardDrive,Layers,Camera,Network,Zap,ShieldCheck,Scale,Database,RotateCcw,ArrowUpRight} from "lucide-react";
 import {useLanguage} from "@/contexts/LanguageContext";
@@ -79,15 +83,17 @@ export default function LabsPage({slug}:{slug:LabId}){
  const {lang,homeHref}=useLanguage(),ar=lang==="ar",i=ar?1:0;
  const tr=(en:string,a:string)=>ar?a:en, Arrow=ar?ArrowLeft:ArrowRight;
  const tool=tools.find(t=>t.id===slug);
- return <div><style>{css}</style><Navbar/>
+ return <div><style>{css+deskStyle}</style><Navbar/>
  <main><div className="th-labs">
    <header className="lab-header">
      <a className="lab-kicker" href={slug?labPath("",lang):homeHref}><i/>TH LABS <span>/</span> {slug?tr("All tools","كل الأدوات"):tr("Thoughts House","بيت الأفكار")}</a>
-     <h1>{tool?LABS[slug][i]:tr("Plan your IT infrastructure","خطّط لبنيتك التقنية")}</h1>
-     <p>{tool?tool.intro[i]:tr("Size your storage, plan your network or compare two solutions. Save your results as a PDF or send a brief to our team.","احسب سعة التخزين، وخطّط للشبكة، وقارن الحلول. حمّل النتائج في تقرير PDF أو حوّلها إلى طلب عرض سعر.")}</p>
+     <h1>{isDesk(slug)?desk[slug][i]:tool?LABS[slug][i]:tr("Plan your IT infrastructure","خطّط لبنيتك التقنية")}</h1>
+     <p>{isDesk(slug)?desk[slug][i+2]:tool?tool.intro[i]:tr("Size your storage, plan your network or compare two solutions. Save your results as a PDF or send a brief to our team.","احسب سعة التخزين، وخطّط للشبكة، وقارن الحلول. حمّل النتائج في تقرير PDF أو حوّلها إلى طلب عرض سعر.")}</p>
    </header>
+   {!slug&&<><h2>{tr("Start with your project","ابدأ من احتياجك")}</h2><div className="desk-nav">{(Object.keys(desk) as DeskId[]).map((key,j)=><a key={key} href={labPath(key,lang)}><b dir="ltr">0{j+1} / TH LABS ↗</b><strong>{desk[key][i]}</strong><span>{desk[key][i+2]}</span></a>)}</div></>}
+   {isDesk(slug)&&<Planning id={slug}/>}
    {tool&&<Workbench key={slug} tool={tool}/>}
-   {tool?<nav className="lab-more" aria-label={tr("Other tools","أدوات أخرى")}>{tools.filter(t=>t.id!==slug).map(t=><a key={t.id} href={labPath(t.id,lang)}>{LABS[t.id][i]}</a>)}</nav>:
+   {slug?<nav className="lab-more" aria-label={tr("Other tools","أدوات أخرى")}>{(Object.keys(LABS) as LabId[]).filter(k=>k&&k!==slug).map(k=><a key={k} href={labPath(k,lang)}>{LABS[k][i]}</a>)}</nav>:
    [tools.slice(0,6),comparisons].map((items,group)=><section className="lab-group" key={group}>
      <h2>{group?tr("Compare solutions","مقارنة الحلول"):tr("Planning calculators","حاسبات التخطيط")}</h2>
      <div className="lab-cards">{items.map(t=>{
@@ -99,5 +105,5 @@ export default function LabsPage({slug}:{slug:LabId}){
      })}</div>
    </section>)}
  </div>
- <ContactSection/></main><Footer/></div>
+ <ContactSection/></main><Footer/><WhatsAppWidget/></div>
 }

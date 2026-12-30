@@ -1,3 +1,4 @@
+import {desk,isDesk} from "./labs/desk";
 /*
  * Routes + SEO metadata — single source of truth for every page and its <head> tags.
  * Used by the app to pick a page, and by the prerender step (scripts/prerender.mjs)
@@ -54,6 +55,7 @@ const ogImage = (route: Route) =>
 const ORG_ID = `${SITE_URL}/#organization`;
 
 export const LABS = {
+  ...desk,
   "": ["IT planning tools", "الأدوات الذكية"],
   storage: ["NAS storage calculator", "حاسبة سعة التخزين NAS"],
   raid: ["RAID capacity calculator", "حاسبة مصفوفات RAID"],
@@ -366,6 +368,11 @@ export function getMeta(route: Route) {
       return { title: c.metaTitle, description: c.metaDescription };
     }
     case "lab": {
+      if(isDesk(route.slug)){
+        const ar=route.lang==="ar", row=desk[route.slug];
+        const title=route.slug==="branch-designer"?(ar?"ربط فروع الشركات في السعودية | VPN وSD-WAN وMPLS":"Managed Network Services Saudi Arabia | Branch Designer"):row[ar?1:0]
+        return {title:title+(ar?" | بيت الأفكار":" | Thoughts House"),description:row[ar?3:2]}
+      }
       const name = LABS[route.slug][route.lang === "ar" ? 1 : 0];
       return {
         title: name + (route.lang === "ar" ? " | مختبر بيت الأفكار" : " | Thoughts House Labs"),
