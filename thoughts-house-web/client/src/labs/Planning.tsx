@@ -54,7 +54,13 @@ export default function Planning({id}:{id:DeskId}){
    {pick(t("النطاق","Scope"),modes,scope,scopeSet)}{pick(t("وقت الاحتياج","Timing"),dates,when,time)}
    {check(t("أقبل مراجعة بدائل متوافقة","Consider compatible alternatives"),alternatives,allow)}</>
   summary=valid?[modes[scope],dates[when],alternatives?t("البدائل مقبولة","Alternatives welcome"):t("حسب القائمة فقط","Listed items only"),...items.map(x=>x.sku.trim()+" × "+x.qty)].join("\n"):t("أضف منتجًا وكمية صحيحة من 1 إلى 9999 لكل بند.","Add a product with a whole quantity of 1–9999 per line.")
-  extra=<p>{t("راجع التراخيص والملحقات والضمان مع المهندس. لا نؤكد التوفر تلقائيًا.","Check licences, accessories and warranty with us. Availability requires confirmation.")}</p>
+  const codes=items.map(item=>item.sku).join(" ")
+  const checks=[
+   /c9[23]|cisco|switch|سيسكو|سويتش/i.test(codes)&&!/(sfp|optic|وحدات الربط)/i.test(codes)&&t("لم تُذكر وحدات الربط. هل تحتاج SFP أو كابلات ربط؟","No optics listed. Do you need SFPs or uplink cables?"),
+   /nas|qnap|synology|تخزين/i.test(codes)&&!/(hdd|ssd|أقراص)/i.test(codes)&&t("هل يتضمن جهاز التخزين الأقراص؟","Are the drives included with your storage system?"),
+   /forti|sophos|firewall|حماية/i.test(codes)&&!/(license|subscription|ترخيص|اشتراك)/i.test(codes)&&t("حدّد مدة اشتراك الحماية المطلوبة.","Confirm your security subscription term.")
+  ].filter(Boolean)
+  extra=<>{checks.map(x=><b key={String(x)}>{x}</b>)}<p>{t("راجع التراخيص والملحقات والضمان مع المهندس. لا نؤكد التوفر تلقائيًا.","Check licences, accessories and warranty with us. Availability requires confirmation.")}</p></>
  }else if(id==="branch-designer"){
   service="network-infrastructure"
   const apps=ar?["تطبيقات سحابية","نظام مركزي ERP","صوت وفيديو"]:["Cloud apps","Central ERP","Voice and video"]
@@ -94,11 +100,22 @@ export default function Planning({id}:{id:DeskId}){
     <div className="desk-flex">{topics.map((o,i)=><button key={o[0]} className={chosen.includes(i)?"":"alt"} aria-pressed={chosen.includes(i)} onClick={()=>{remember(query.trim());choose(chosen.includes(i)?chosen.filter(n=>n!==i):[...chosen,i])}}>{name(i)}</button>)}</div>
     {chosen.map(i=><label key={i} className="desk-chat">{questionFor(i)}<input dir="auto" maxLength={120} value={answers[i]||""} placeholder={t("يمكن تركها للمراجعة","Optional, for review")} onChange={e=>answer({...answers,[i]:e.target.value})}/></label>)}</>
   ready=!!chosen.length&&question===query.trim()
-  summary=ready?[question,...chosen.map(i=>name(i)+" · "+(answers[i]?.trim()||t("للمراجعة","To confirm"))+"\n"+topics[i][ar?6:7])].filter(Boolean).join("\n\n"):t("حلّل النص أو حدّد المجالات لتخصيص ملخصك.","Analyse your text or select topics to tailor the brief.")
+  function advice(i:number){
+   const phrase=((answers[i]||"")+" "+question).toLowerCase().replace(/[٠-٩]/g,x=>String("٠١٢٣٤٥٦٧٨٩".indexOf(x)))
+   const n=Number(phrase.match(/(\d+(?:\.\d+)?)\s*(?:tb|تيرا)/i)?.[1])
+   const offices=Number(phrase.match(/(\d+)\s*(?:فروع|فرع|sites|branches)/i)?.[1])
+   const ports=Number(phrase.match(/(\d+)\s*(?:ports|منافذ|منفذ)/)?.[1])
+   const guidance=topics[i][ar?6:7]
+   if(i===1&&n>0&&n<100000)return guidance+" "+t("مثال عند نمو 20٪ سنويًا لثلاث سنوات وترك 20٪ فارغة، السعة المطلوبة قبل اللقطات والنسخ المستقلة","Example with 20% annual growth over three years and 20% free space, before snapshots and backups")+" ≈ "+(n*1.728/.8).toFixed(2)+" TB"
+   if(i===0&&offices>0&&offices<=500)return guidance+" "+t("مع خط احتياطي لكل فرع، إجمالي خطوط الفروع","Branch circuits with one backup at each site")+" · "+offices*2
+   if(i===3&&ports>0&&ports<10000)return guidance+" "+t("المنافذ بعد إضافة 20٪ للتوسع","Ports with 20% growth allowance")+" · "+Math.ceil(ports*1.2)
+   return guidance
+  }
+  summary=ready?[question,...chosen.map(i=>name(i)+" · "+(answers[i]?.trim()||t("للمراجعة","To confirm"))+"\n"+advice(i))].filter(Boolean).join("\n\n"):t("حلّل النص أو حدّد المجالات لتخصيص ملخصك.","Analyse your text or select topics to tailor the brief.")
   extra=ready&&chosen.map(i=><a key={i} href={h+(i===4?"services/cloud-backup":i===7?"services/wifi-installation":"labs/"+topics[i][0])+"/"}>{name(i)} ↗</a>)
  }
  const message=title+"\n"+summary+"\n"+labels
- const wa=whatsappUrl(lang,message)
+ const wa=whatsappUrl(lang,message.replace(/[\uD800-\uDFFF]/gu,"�"))
  function request(){if(!ready)return;window.dispatchEvent(new CustomEvent("quote-ready",{detail:{...event,message,service}}));trackEvent("quote_prepared",event)}
  async function pdf(){if(!report||!ready)return;try{const {downloadReport}=await import("./labPdf");await downloadReport({ar,title,...report});trackEvent("lab_pdf_download",event)}catch{notify(t("أعد محاولة التنزيل","Try downloading again"))}}
  return <><div className="desk-grid"><div className="desk-card">{panel}</div>

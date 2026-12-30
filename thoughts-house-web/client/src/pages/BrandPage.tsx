@@ -130,6 +130,7 @@ export default function BrandPage({ slug }: { slug: BrandSlug }) {
                 <h1 className="max-w-3xl text-3xl sm:text-5xl font-bold text-white leading-[1.15] mb-6">
                   {c.h1}
                 </h1>
+                {slug==="cisco"&&<a href={homeHref+"labs/upgrade/"} className="inline-flex rounded-xl px-4 py-2 mb-4 bg-white text-[#07558d]">{lang==="ar"?"تحقق من دعم سويتش سيسكو والبدائل":"Check Cisco switch support and replacements"} ↗</a>}
                 <p className="max-w-2xl text-lg text-white/75 leading-relaxed mb-8">
                   {c.summary}
                 </p>

@@ -154,6 +154,10 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
             )}
           </div>
         </section>
+        {slug==="network-infrastructure"&&<section className="container py-8">
+        <h2 className="text-2xl font-bold mb-3">{lang==="ar"?"ربط الفروع وإدارة الشبكات في السعودية":"Managed network services in Saudi Arabia"}</h2>
+        <p className="max-w-3xl leading-relaxed">{lang==="ar"?"هل تعتمد فروعك على نظام مركزي أو هواتف سحابية؟ حدّد عدد الفروع ومتطلبات الاستمرارية، ثم قارن الربط المشفر عبر الإنترنت وSD-WAN وخدمات المشغّل الخاصة IP VPN وMPLS. أضف إدارة الموجّهات ومراقبة الشبكة إلى نطاق طلبك للمراجعة.":"Branch offices relying on ERP, voice or cloud applications need a clear failover plan. Compare SD-WAN and internet tunnels with carrier IP VPN services or MPLS networks in Saudi Arabia. Specify managed router services, response hours and network monitoring requirements for review."}</p>
+        <a className="inline-block mt-3 font-semibold text-[#07558d]" href={homeHref+"labs/branch-designer/"}>{lang==="ar"?"ابنِ مخطط الفروع":"Build a secure branch networking brief"} ↗</a></section>
         <QuotePlanner key={slug} slug={slug} />
 
         {/* Offerings */}
