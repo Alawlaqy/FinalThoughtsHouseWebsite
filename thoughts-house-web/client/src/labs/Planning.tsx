@@ -74,7 +74,7 @@ export default function Planning({id}:{id:DeskId}){
   ].filter(Boolean)
   extra=<>{checks.map(x=><b key={String(x)}>{x}</b>)}<p>{t("راجع التراخيص والملحقات والضمان مع المهندس. لا نؤكد التوفر تلقائيًا.","Check licences, accessories and warranty with us. Availability requires confirmation.")}</p></>
  }else if(id==="branch-designer"){
-  service="network-infrastructure"
+  service="managed-network-services"
   const apps=ar?["تطبيقات سحابية","نظام مركزي ERP","صوت وفيديو"]:["Cloud apps","Central ERP","Voice and video"]
   const yes=(v:boolean)=>v?t("نعم","Yes"):t("لا","No")
   ready=num(count)&&+count<=500&&num(people)
@@ -142,6 +142,7 @@ export default function Planning({id}:{id:DeskId}){
  {id==="branch-designer"&&<section className="desk-card mt-8"><h2>{t("إدارة شبكات الفروع في السعودية","Managed network services in Saudi Arabia")}</h2>
  <p>{t("لبضعة فروع بتطبيقات عادية، ابدأ بدراسة VPN عبر الإنترنت. عند تعدد الخطوط والحاجة لتوجيه التطبيقات قارن SD-WAN. إن احتجت شبكة خاصة بمستويات خدمة محددة، اطلب من مشغّل الاتصالات عرض MPLS أو IP VPN وتحقق من التشفير والتغطية.","For secure branch networking, compare internet VPN for simple sites, SD-WAN for application steering across links, and carrier IP VPN services or MPLS for private connectivity with agreed service levels.")}</p>
  <p>{t("لنطاق إدارة الموجّهات حدّد مسؤولية الإعداد والتحديثات والدعم. لمراقبة الشبكة اتفق على مؤشرات فقد الحزم وزمن الاستجابة، ومَن يستقبل التنبيهات وكيف يتم التصعيد.","When scoping managed router services, specify configuration ownership, updates and escalation. For network monitoring services, agree on latency, packet loss, alert recipients and support hours.")}</p>
+ <a href={h+"services/managed-network-services/"}>{t("اطلب ربط الفروع وإدارة الشبكة","Request managed branch connectivity")} ↗</a>
  <a href={h+"insights/connect-branch-offices-vpn-sd-wan-mpls/"}>{t("اقرأ دليل ربط الفروع","Read the branch connectivity guide")} ↗</a>
  <a href={h+"services/network-infrastructure/"}>{t("خدمات الشبكات","Network infrastructure")} ↗</a></section>}
  </>

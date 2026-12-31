@@ -94,15 +94,15 @@ export const ARTICLES: Article[] = [
       en: {
         title:
           "How to Connect Branch Offices in Saudi Arabia: VPN vs SD-WAN vs MPLS",
-        metaTitle: "Branch Connectivity in Saudi Arabia: VPN, SD-WAN or MPLS",
+        metaTitle: "VPN vs SD-WAN vs MPLS for Saudi Branches | Decision Guide",
         description:
-          "Site-to-site VPN, SD-WAN or MPLS for your branches in Saudi Arabia? Compare cost, continuity, security and licensing, with a practical rollout plan.",
+          "Compare IP VPN, SD-WAN and MPLS for Saudi branches. See when to keep a carrier link, add backup or pilot a new design, then build your branch brief.",
       },
       ar: {
         title: "كيف تربط فروع شركتك في السعودية: VPN أم SD-WAN أم MPLS؟",
-        metaTitle: "ربط الفروع في السعودية: VPN أم SD-WAN أم MPLS؟",
+        metaTitle: "مقارنة VPN وSD-WAN وMPLS لربط فروع الشركات في السعودية",
         description:
-          "هل تختار VPN أو SD-WAN أو MPLS لربط فروع شركتك في السعودية؟ مقارنة عملية للتكلفة والاستمرارية والأمن والتراخيص، مع خطة تنفيذ واضحة.",
+          "متى تحتفظ بخط MPLS ومتى تختار VPN أو SD-WAN؟ قارن خيارات ربط الفروع حسب التطبيقات واستمرارية العمل، ثم جهّز مخططًا أوليًا لشركتك.",
       },
     },
   },

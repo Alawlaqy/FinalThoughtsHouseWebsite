@@ -4,7 +4,7 @@ import type {Language} from "@/seo"
 const intents:[RegExp,string,string][]=[
  [/smart-rfq|it-supply|hardware-supplier/,"ناقش قائمة التوريد","Discuss my parts list"],
  [/upgrade/,"تحقق من بديل جهازي","Check a replacement"],
- [/branch-designer|connect-branch|network-infrastructure|network-solutions/,"استشر مهندس ربط الفروع","Discuss branch connectivity"],
+ [/managed-network-services|branch-designer|connect-branch|network-infrastructure|network-solutions/,"استشر مهندس ربط الفروع","Discuss branch connectivity"],
  [/firewall|forti|sophos/,"استشر مهندس جدران الحماية","Ask about firewalls"],
  [/nas-|storage|raid|qnap|synology|backup/,"استشر مهندس التخزين","Ask a storage engineer"],
  [/cisco|poe/,"أرسل موديل السويتش المطلوب","Discuss a switch model"],

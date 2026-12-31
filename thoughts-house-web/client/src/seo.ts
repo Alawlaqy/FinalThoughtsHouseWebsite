@@ -41,7 +41,7 @@ export const LOGO_URL = `${SITE_URL}/images/logo-192.png`;
 export const OG_IMAGE = `${SITE_URL}/images/og-home.jpg`;
 const ogImage = (route: Route) =>
   route.page === "service"
-    ? `${SITE_URL}/images/og-${route.slug}.jpg`
+    ? `${SITE_URL}/images/og-${route.slug==="managed-network-services"?"network-infrastructure":route.slug}.jpg`
     : route.page === "article"
       ? `${SITE_URL}/images/og-${getArticle(route.slug).service}.jpg`
       : route.page === "brands" || route.page === "brand"
@@ -370,7 +370,7 @@ export function getMeta(route: Route) {
     case "lab": {
       if(isDesk(route.slug)){
         const ar=route.lang==="ar", row=desk[route.slug];
-        const title=route.slug==="branch-designer"?(ar?"ربط فروع الشركات في السعودية | VPN وSD-WAN وMPLS":"Managed Network Services Saudi Arabia | Branch Designer"):row[ar?1:0]
+        const title=route.slug==="branch-designer"?(ar?"أداة تصميم شبكة الفروع وتنزيل مخطط PDF":"Branch Network Designer & PDF Planner"):row[ar?1:0]
         return {title:title+(ar?" | بيت الأفكار":" | Thoughts House"),description:row[ar?3:2]}
       }
       const name = LABS[route.slug][route.lang === "ar" ? 1 : 0];

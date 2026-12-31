@@ -5,6 +5,7 @@
 import type { Language } from "@/seo";
 
 export type ServiceSlug =
+  | "managed-network-services"
   | "cybersecurity"
   | "network-infrastructure"
   | "cloud-backup"
@@ -19,6 +20,7 @@ export type ServiceSlug =
 export const SERVICE_SLUGS: ServiceSlug[] = [
   "cybersecurity",
   "network-infrastructure",
+  "managed-network-services",
   "cloud-backup",
   "nas-storage",
   "it-supply",
@@ -96,6 +98,155 @@ export const WHY_AR = [
 ];
 
 export const SERVICES: Record<ServiceSlug, Service> = {
+  "managed-network-services": {
+    "slug": "managed-network-services",
+    "image": "/images/network-infrastructure-1280.webp",
+    "vendors": [
+      "Cisco",
+      "Fortinet",
+      "Sophos"
+    ],
+    "content": {
+      "en": {
+        "metaTitle": "Managed Network Services in Saudi Arabia | Branch Connectivity",
+        "metaDescription": "Connect Saudi branches with site-to-site VPN or SD-WAN. Request a proposal for managed routers, network monitoring and failover across internet and MPLS links.",
+        "name": "Managed network services",
+        "h1": "Managed network services for branches in Saudi Arabia",
+        "intro": "What happens to orders, calls and payments if a branch loses its main link? We map the applications that need to stay online and plan a fallback for each site.",
+        "summary": "Compare your existing circuits with VPN and SD-WAN options, then agree who monitors each link and who handles carrier incidents.",
+        "offeringsTitle": "What goes into your branch proposal?",
+        "offerings": [
+          {
+            "title": "Secure branch networking",
+            "text": "Map traffic between branches, headquarters and cloud applications. Separate guest traffic from business systems."
+          },
+          {
+            "title": "Router deployment",
+            "text": "Check existing firewalls, router capacity and licences before specifying new equipment for each site."
+          },
+          {
+            "title": "Failover testing",
+            "text": "Review whether the backup path shares physical infrastructure with the primary link. Test loss and recovery with selected business applications."
+          },
+          {
+            "title": "Managed router services",
+            "text": "Agree who backs up configurations, reviews changes, schedules updates and restores the previous configuration if a change fails."
+          },
+          {
+            "title": "Network monitoring services",
+            "text": "Set thresholds for delay, packet loss and link availability. Define who receives alerts during agreed support hours."
+          },
+          {
+            "title": "Carrier coordination",
+            "text": "Document who opens and tracks carrier tickets, and separate circuit restoration commitments from network management responsibilities."
+          }
+        ],
+        "vendorsTitle": "Fit with your existing hardware",
+        "vendorsText": "We check Cisco, Fortinet and Sophos equipment against model support, licensing and carrier requirements.",
+        "whyTitle": "How we move branches onto the network",
+        "why": [
+          {
+            "title": "01. Scope the work",
+            "text": "Share a branch count, link types and the application most affected by downtime. No credentials or sensitive configurations are needed."
+          },
+          {
+            "title": "02. Pilot one branch",
+            "text": "Agree on a change window and rollback plan. Check access to central systems, voice quality and failover before expanding."
+          },
+          {
+            "title": "03. Roll out and hand over",
+            "text": "Move sites in groups. Receive a network diagram, test results, support boundaries and escalation contacts."
+          }
+        ],
+        "faqTitle": "Questions before you request a quote",
+        "faq": [
+          {
+            "q": "Do we have to replace our MPLS circuits?",
+            "a": "Existing circuits can stay if they meet application needs. We assess adding internet backup or integrating them into SD-WAN before suggesting replacement."
+          },
+          {
+            "q": "Does the proposal include internet subscriptions?",
+            "a": "The carrier determines circuit availability and service terms. The proposal distinguishes carrier responsibilities from equipment, installation and management."
+          },
+          {
+            "q": "Can we request monitoring alone?",
+            "a": "We review compatibility with the current devices and agree on coverage hours, alert destinations and access permissions before defining the scope."
+          }
+        ],
+        "ctaTitle": "Request a branch network proposal",
+        "ctaText": "Include branch count, critical applications and existing link types."
+      },
+      "ar": {
+        "metaTitle": "ربط الفروع وإدارة شبكات الشركات في السعودية | بيت الأفكار",
+        "metaDescription": "اطلب تصميم ربط فروع شركتك عبر VPN أو SD-WAN، أو دمج خطوط MPLS الحالية. حدّد متطلبات المراقبة وإدارة الموجّهات واختبار التحويل الاحتياطي.",
+        "name": "ربط الفروع والشبكات المُدارة",
+        "h1": "ربط الفروع وإدارة شبكات الشركات في السعودية",
+        "intro": "هل يتوقف العمل في الفروع عند انقطاع الاتصال بالمقر؟ نحدد التطبيقات التي تحتاجها كل منشأة ونصمم مسارًا بديلًا يناسب أوقات العمل.",
+        "summary": "نقارن خطوطك الحالية بخيارات VPN وSD-WAN، ونحدد مع فريقك من يراقب الاتصال ومن يتولى البلاغات مع المشغّل.",
+        "offeringsTitle": "ماذا يشمل عرض ربط الفروع؟",
+        "offerings": [
+          {
+            "title": "تصميم الربط",
+            "text": "نحصر الفروع والمقر وخدمات السحابة ونحدد مسار كل تطبيق، مع فصل حركة الضيوف عن أنظمة الشركة."
+          },
+          {
+            "title": "تجهيز الموجّهات",
+            "text": "نراجع توافق الموجّهات والجدران الحالية والتراخيص، ونحدد ما يمكن إعادة استخدامه قبل طلب أجهزة إضافية."
+          },
+          {
+            "title": "استمرارية الاتصال",
+            "text": "نراجع استقلالية المسار الاحتياطي ونختبر انقطاع الخط الرئيسي وعودته أثناء تشغيل تطبيقات مختارة."
+          },
+          {
+            "title": "إدارة الموجّهات",
+            "text": "نحدد مسؤولية حفظ الإعدادات ومراجعة التغييرات وجدولة التحديثات وآلية الرجوع عند تعثر أي تغيير."
+          },
+          {
+            "title": "مراقبة الشبكة",
+            "text": "نتفق على مؤشرات التأخير وفقد الحزم وتوفر الروابط، ومن يستقبل التنبيهات داخل أوقات التغطية المتفق عليها."
+          },
+          {
+            "title": "التنسيق مع المشغّل",
+            "text": "نحدد مسؤولية فتح البلاغات ومتابعتها حتى عودة الخدمة، ونفصل التزامات المشغّل عن نطاق إدارة الشبكة."
+          }
+        ],
+        "vendorsTitle": "التوافق مع شبكتك الحالية",
+        "vendorsText": "نراجع أجهزة Cisco وFortinet وSophos بحسب الطراز والتراخيص ودعم المشغّل للربط المطلوب.",
+        "whyTitle": "كيف ننتقل إلى الشبكة الجديدة؟",
+        "why": [
+          {
+            "title": "١. مراجعة المتطلبات",
+            "text": "أرسل عدد الفروع ونوع الاتصال والتطبيق الأكثر تأثرًا بالانقطاع. يكفي وصف عام دون بيانات دخول أو إعدادات سرية."
+          },
+          {
+            "title": "٢. تجربة فرع واحد",
+            "text": "نتفق على نافذة تنفيذ وخطة رجوع، ثم نختبر الوصول إلى النظام المركزي والمكالمات والتحويل الاحتياطي."
+          },
+          {
+            "title": "٣. تعميم وتسليم",
+            "text": "ننقل الفروع على دفعات ونسلم مخطط الربط ونتائج الاختبارات وجهات التصعيد وحدود الدعم."
+          }
+        ],
+        "faqTitle": "أسئلة قبل طلب العرض",
+        "faq": [
+          {
+            "q": "هل نحتاج إلى استبدال خطوط MPLS؟",
+            "a": "يمكن الاحتفاظ بها إذا كانت تلبي متطلبات التطبيقات. نراجع إمكانية إضافة خط إنترنت احتياطي أو دمجها ضمن SD-WAN قبل اقتراح الاستبدال."
+          },
+          {
+            "q": "هل يشمل العرض اشتراك الإنترنت؟",
+            "a": "توفّر الدوائر وعقودها يخضعان لمشغّل الاتصالات. نوضح في العرض ما يتولاه المشغّل وما يشمله التوريد والتركيب والإدارة."
+          },
+          {
+            "q": "هل يمكن طلب المراقبة فقط؟",
+            "a": "نراجع إمكانية مراقبة الأجهزة الحالية ونحدد ساعات التغطية والتنبيهات المطلوبة وصلاحيات الفريق قبل الاتفاق على الخدمة."
+          }
+        ],
+        "ctaTitle": "اطلب عرض ربط الفروع",
+        "ctaText": "اذكر عدد الفروع والتطبيقات المهمة ونوع الربط الحالي."
+      }
+    }
+  },
   cybersecurity: {
     slug: "cybersecurity",
     image: "/images/cybersecurity-1280.webp",
@@ -110,9 +261,8 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     ],
     content: {
       en: {
-        metaTitle: "Cybersecurity Services in Saudi Arabia | EDR & Microsoft 365",
-        metaDescription:
-          "Compare endpoint protection, EDR, Microsoft 365 email security and ransomware recovery for Saudi businesses. Prepare a quote by site, device or mailbox.",
+        metaTitle: "Cybersecurity Services for Saudi Businesses | EDR & XDR",
+        metaDescription: "Protect company devices and Microsoft 365 email. Compare EDR, XDR and managed monitoring, then request a proposal by device count and branch.",
         name: "Cybersecurity",
         h1: "Cybersecurity services for businesses in Saudi Arabia",
         summary:
@@ -195,9 +345,8 @@ export const SERVICES: Record<ServiceSlug, Service> = {
           "Tell us about your environment and we will get back to you with a recommendation.",
       },
       ar: {
-        metaTitle: "خدمات الأمن السيبراني في السعودية | حماية الأجهزة وMicrosoft 365",
-        metaDescription:
-          "حدّد نطاق حماية أجهزة شركتك وبريد Microsoft 365، وقارن بين EDR وXDR والمراقبة المُدارة. جهّز طلب عرض سعر حسب عدد الأجهزة والفروع.",
+        metaTitle: "الأمن السيبراني للشركات في السعودية | حماية الأجهزة والبريد",
+        metaDescription: "قارن بين EDR وXDR لحماية أجهزة الموظفين وبريد Microsoft 365. حدّد عدد الأجهزة والفروع واطلب عرضًا يشمل التراخيص والمراقبة والاستجابة للحوادث.",
         name: "الأمن السيبراني",
         h1: "خدمات الأمن السيبراني للشركات في السعودية",
         summary:
@@ -592,8 +741,8 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     vendors: ["Synology", "QNAP", "Dell"],
     content: {
       en: {
-        metaTitle: "Business NAS Storage in Saudi Arabia | QNAP & Synology",
-        metaDescription: "Size your NAS, compare QNAP and Synology, and request installation in Dammam or Al Khobar. Plan file migration, permissions and independent backups.",
+        metaTitle: "NAS Storage Solutions in Saudi Arabia | QNAP & Synology",
+        metaDescription: "Estimate usable capacity, compare QNAP and Synology NAS, and request a business quote for installation, file migration and backup in Dammam or Al Khobar.",
         name: "NAS Storage",
         h1: "NAS storage for businesses in Saudi Arabia",
         summary: "Based in Dammam, we supply and configure QNAP, Synology and Dell storage. For an office in Al Khobar or a site elsewhere in Saudi Arabia, we plan the migration and test file access with your team.",
@@ -662,8 +811,8 @@ export const SERVICES: Record<ServiceSlug, Service> = {
           "Tell us how many users you have and how much data you store, and we will recommend the right NAS and send a quote.",
       },
       ar: {
-        metaTitle: "تخزين NAS للشركات في السعودية | توريد وتركيب QNAP وSynology",
-        metaDescription: "احسب سعة التخزين المطلوبة لشركتك واطلب عرض توريد وتركيب NAS في الدمام والخبر. نخطط لنقل الملفات وضبط الصلاحيات واختبار الاستعادة.",
+        metaTitle: "حلول التخزين NAS للشركات في السعودية | QNAP وSynology",
+        metaDescription: "احسب السعة الفعلية بعد RAID وقارن بين QNAP وSynology. اطلب عرض توريد وتركيب في الدمام والخبر يشمل نقل ملفات الشركة والصلاحيات والنسخ الاحتياطي.",
         name: "التخزين الشبكي NAS",
         h1: "حلول تخزين NAS للشركات في السعودية",
         summary: "من الدمام نساعد الشركات في الخبر ومناطق المملكة على اختيار أجهزة QNAP وSynology وDell. ننقل الملفات ونضبط صلاحيات الأقسام ونختبر استعادة نسخة من بياناتك.",
@@ -1075,8 +1224,8 @@ export const SERVICES: Record<ServiceSlug, Service> = {
     vendors: ["Fortinet", "Sophos", "Palo Alto Networks", "Check Point", "Cisco"],
     content: {
       en: {
-        metaTitle: "FortiGate & Sophos Firewall Installation in Saudi Arabia",
-        metaDescription: "Plan firewall installation in Dammam and Al Khobar. Compare FortiGate and Sophos, migrate policies, connect branches over VPN or request a licence renewal.",
+        metaTitle: "Firewall Installation & Renewal in Saudi Arabia | FortiGate",
+        metaDescription: "Compare FortiGate and Sophos for your bandwidth and VPN users. Request installation, policy migration or licence renewal for your business in Saudi Arabia.",
         name: "Firewall Installation",
         h1: "Firewall installation for Saudi businesses",
         summary: "Our Dammam team plans FortiGate and Sophos installations in Al Khobar and across Saudi Arabia. We review existing rules, agree a cutover window and test branch VPNs before handover.",
@@ -1141,8 +1290,8 @@ export const SERVICES: Record<ServiceSlug, Service> = {
           "Tell us about your sites, users and internet links and we will recommend and quote the right firewall.",
       },
       ar: {
-        metaTitle: "تركيب جدران الحماية للشركات في السعودية | FortiGate وSophos",
-        metaDescription: "اطلب تركيب جدار حماية في الدمام والخبر أو استبدال جهازك الحالي. نراجع أداء FortiGate وSophos وننقل السياسات ونختبر ربط الفروع عبر VPN.",
+        metaTitle: "تركيب جدران الحماية وتجديد تراخيص FortiGate وSophos بالسعودية",
+        metaDescription: "اختر جدار الحماية حسب سرعة الإنترنت وعدد مستخدمي VPN. اطلب عرض تركيب أو استبدال للشركات يشمل نقل السياسات واختبار اتصال الفروع.",
         name: "تركيب جدران الحماية",
         h1: "تركيب جدران الحماية للشركات في السعودية",
         summary: "من الدمام ننفذ مشاريع FortiGate وSophos في الخبر ومناطق المملكة. نراجع السياسات مع فريقك ونحدد موعد الانتقال ونختبر اتصال الفروع عبر VPN قبل التسليم.",

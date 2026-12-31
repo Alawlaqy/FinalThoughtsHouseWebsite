@@ -1,3 +1,5 @@
+import { useState } from "react";
+import { trackEvent } from "@/lib/leads";
 import { QuickQuote } from "@/components/QuickQuote";
 import { QuotePlanner } from "@/components/QuotePlanner";
 /*
@@ -123,7 +125,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               {c.summary}
             </p>
             <a
-              href={
+              href={slug==="managed-network-services" ? "#branch-scope" :
                 [
                   "nas-storage",
                   "cybersecurity",
@@ -135,7 +137,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               }
               className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#2563EB] text-white font-semibold rounded-lg hover:bg-[#1D4ED8] transition duration-300"
             >
-              {slug === "nas-storage" ? (lang === "ar" ? "احسب السعة واطلب عرضًا" : "Calculate storage and get a quote")
+              {slug==="managed-network-services" ? (lang==="ar"?"جهّز طلب عرض ربط الفروع":"Build a branch quote request") : slug === "nas-storage" ? (lang === "ar" ? "احسب السعة واطلب عرضًا" : "Calculate storage and get a quote")
                 : slug === "firewall-installation" ? (lang === "ar" ? "حدّد متطلبات جدار الحماية" : "Plan your firewall")
                 : slug === "cybersecurity" ? (lang === "ar" ? "حدّد نطاق الحماية" : "Plan your protection")
                 : CTA_LABELS[
@@ -148,7 +150,7 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
               }
               <Arrow className="w-4 h-4" aria-hidden="true" />
             </a>
-            {(slug==="network-infrastructure"||slug==="it-supply")&&<a className="inline-flex rounded-lg px-5 py-3 ms-2 mt-2 bg-white text-[#07558d]" href={homeHref+"labs/"+(slug==="it-supply"?"smart-rfq":"branch-designer")+"/"}>{slug==="it-supply"?(lang==="ar"?"أرسل قائمة التوريد":"Build your RFQ"):(lang==="ar"?"خطّط لربط الفروع":"Plan your branch network")} ↗</a>}
+            {(slug==="network-infrastructure"||slug==="managed-network-services"||slug==="it-supply")&&<a className="inline-flex rounded-lg px-5 py-3 ms-2 mt-2 bg-white text-[#07558d]" href={homeHref+"labs/"+(slug==="it-supply"?"smart-rfq":"branch-designer")+"/"}>{slug==="it-supply"?(lang==="ar"?"أرسل قائمة التوريد":"Build your RFQ"):(lang==="ar"?"خطّط لربط الفروع":"Plan your branch network")} ↗</a>}
             {(slug === "nas-storage" || slug === "firewall-installation" || slug === "cybersecurity") && (
               <div className="inline-flex mt-3 sm:ms-3"><QuickQuote topic={slug} /></div>
             )}
@@ -157,8 +159,9 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
         {slug==="network-infrastructure"&&<section className="container py-8">
         <h2 className="text-2xl font-bold mb-3">{lang==="ar"?"ربط الفروع وإدارة الشبكات في السعودية":"Managed network services in Saudi Arabia"}</h2>
         <p className="max-w-3xl leading-relaxed">{lang==="ar"?"هل تعتمد فروعك على نظام مركزي أو هواتف سحابية؟ حدّد عدد الفروع ومتطلبات الاستمرارية، ثم قارن الربط المشفر عبر الإنترنت وSD-WAN وخدمات المشغّل الخاصة IP VPN وMPLS. أضف إدارة الموجّهات ومراقبة الشبكة إلى نطاق طلبك للمراجعة.":"Branch offices relying on ERP, voice or cloud applications need a clear failover plan. Compare SD-WAN and internet tunnels with carrier IP VPN services or MPLS networks in Saudi Arabia. Specify managed router services, response hours and network monitoring requirements for review."}</p>
+        <a className="inline-block mt-3 me-6 font-semibold text-[#07558d]" href={homeHref+"services/managed-network-services/"}>{lang==="ar"?"خدمة ربط الفروع وإدارة الشبكات":"Managed network services"} ↗</a>
         <a className="inline-block mt-3 font-semibold text-[#07558d]" href={homeHref+"labs/branch-designer/"}>{lang==="ar"?"ابنِ مخطط الفروع":"Build a secure branch networking brief"} ↗</a></section>}
-        <QuotePlanner key={slug} slug={slug} />
+        {slug==="managed-network-services" ? <BranchScope /> : <QuotePlanner key={slug} slug={slug} />}
 
         {/* Offerings */}
         <section className="py-20 bg-white geometric-pattern">
@@ -412,4 +415,44 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
       <Chatbot />
     </div>
   );
+}
+
+function BranchScope(){
+  const {lang,homeHref}=useLanguage();
+  const t=(ar:string,en:string)=>lang==="ar"?ar:en;
+  const [sites,setSites]=useState("");
+  const [choice,select]=useState(0);
+  const paths=[
+    [t("ربط فروع جديدة","Connect new sites"), t("VPN بين الفروع","Site-to-site VPN"), t("إذا كانت التطبيقات تتصل بالمقر عبر خطوط إنترنت مستقرة، ابدأ بمراجعة سعة الرفع وقدرة أجهزة التشفير في كل طرف.","For sites with stable internet and applications hosted at headquarters, start by checking upload capacity and encrypted throughput at both ends.")],
+    [t("تقليل الانقطاع","Reduce downtime"), "SD-WAN", t("إذا توفر أكثر من خط، حدّد التطبيقات ذات الأولوية وحدود التأخير المقبولة، ثم اختبر الانتقال بين المسارات أثناء مكالمة أو معاملة تجريبية.","With multiple links, define application priorities and delay limits. Test path changes during a call or sample transaction.")],
+    [t("إدارة خطوط قائمة","Manage existing links"),"IP VPN / MPLS", t("راجع اتفاقية المشغّل ومؤشرات أداء الدوائر الخاصة. افصل مسؤولية الموجّهات والمراقبة عن إصلاح الدائرة، وقيّم الحاجة إلى تشفير إضافي.","Review carrier commitments and private circuit performance. Separate router monitoring from circuit restoration and assess any additional encryption needs.")]
+  ];
+  const valid=/^[1-9][0-9]{0,4}$/.test(sites);
+  const current=paths[choice];
+  function prepare(){
+    if(!valid)return;
+    const service="managed-network-services";
+    const event={topic:service,origin:"service",mode:"branch_scope",language:lang};
+    const message=[t("طلب عرض لربط الفروع وإدارة الشبكة","Managed network services proposal"), t("عدد الفروع","Branches")+" • "+sites,current[0]+" • "+current[1],t("يرجى توضيح نطاق التنفيذ والمراقبة ودعم الأعطال.","Please detail deployment, monitoring and incident support.")].join("\n");
+    window.dispatchEvent(new CustomEvent("quote-ready",{detail:{...event,message,service}}));
+    trackEvent("quote_prepared",event);
+  }
+  return <section id="branch-scope" className="container py-12 scroll-mt-24">
+    <div className="grid lg:grid-cols-2 gap-8 rounded-2xl border border-blue-200 bg-white/80 p-6 md:p-9 shadow-sm">
+      <div>
+        <h2 className="text-2xl font-bold text-[#102c50]">{t("ما الأولوية لفروعك؟","What matters most to your branches?")}</h2>
+        <div className="flex flex-wrap gap-2 my-5">{paths.map(([label],i)=><button key={i} type="button" aria-pressed={choice===i} onClick={()=>select(i)} className={"rounded-xl border px-4 py-3 font-semibold "+(choice===i?"bg-[#075690] border-[#075690] text-white":"bg-white border-blue-200 text-[#075690]")}>{label}</button>)}</div>
+        <label className="block font-semibold" htmlFor="branch-count">{t("عدد الفروع دون المقر","Branches excluding headquarters")}</label>
+        <input id="branch-count" inputMode="numeric" maxLength={5} className="mt-2 rounded-lg border border-blue-300 p-3 w-full bg-white text-slate-900" value={sites} aria-invalid={!!sites&&!valid} onChange={e=>setSites(e.target.value.replace(/[٠-٩]/g,x=>String(x.charCodeAt(0)-1632)).trim())} placeholder={t("مثال ٣","e.g. 3")}/>
+        {sites&&!valid&&<p role="alert">{t("أدخل عددًا صحيحًا أكبر من صفر.","Enter a positive whole number.")}</p>}
+      </div>
+      <div className="rounded-xl bg-[#eff6ff] p-5 text-[#102c50]">
+        <div aria-live="polite"><p className="text-sm">{t("خيار أولي للمراجعة","Option to evaluate")}</p>
+          <h3 dir="ltr" className="font-bold text-2xl my-2" style={{textAlign:lang==="ar"?"right":"left"}}>{current[1]}</h3>
+          <p className="leading-relaxed">{current[2]}</p></div>
+        <button className="mt-5 rounded-lg bg-[#075690] px-5 py-3 text-white font-semibold disabled:opacity-50" type="button" disabled={!valid} onClick={prepare}>{t("راجع الطلب في النموذج","Review request in contact form")}</button>
+      </div>
+    </div>
+    <a className="inline-block mt-5 font-semibold text-[#075690]" href={homeHref+"insights/connect-branch-offices-vpn-sd-wan-mpls/"}>{t("اقرأ مقارنة خيارات الربط قبل الاختيار","Read the VPN, SD-WAN and MPLS comparison")} ↗</a>
+  </section>
 }

@@ -341,10 +341,8 @@ export const BRAND_PAGES: BrandPage[] = [
     services: ["network-infrastructure", "wifi-installation", "it-supply"],
     content: {
       en: {
-        metaTitle:
-          "Cisco Switch Supplier in Saudi Arabia | Catalyst & Meraki",
-        metaDescription:
-          "Plan Cisco switches, Wi-Fi and branch routers in Dammam and Al Khobar. Estimate ports and get a quote covering hardware, licences and installation.",
+        metaTitle: "Cisco Switches & Routers in Saudi Arabia | Catalyst & Meraki",
+        metaDescription: "Need a Cisco switch or branch router? Estimate ports and PoE for your offices, then request a Saudi business quote for equipment, licences and installation.",
         h1: "Cisco switches and branch networks in Saudi Arabia",
         summary:
           "Count the ports your team uses today and reserve room for new desks, phones and access points. We supply and configure Cisco networks from Dammam for businesses across Saudi Arabia.",
@@ -401,9 +399,8 @@ export const BRAND_PAGES: BrandPage[] = [
         ],
       },
       ar: {
-        metaTitle: "توريد سويتشات سيسكو في السعودية | Catalyst وMeraki",
-        metaDescription:
-          "خطّط لشبكة شركتك في الدمام والخبر، واحسب منافذ سويتشات Cisco واحتياج PoE. اطلب عرضًا يفصل تكلفة الأجهزة والتركيب والتراخيص والدعم.",
+        metaTitle: "توريد سويتشات وراوترات سيسكو للشركات في السعودية | Cisco",
+        metaDescription: "احسب عدد المنافذ وميزانية طاقة PoE، وقارن بين Catalyst وMeraki. أرسل موديل سيسكو أو احتياج الفروع لطلب عرض توريد وتركيب مع التراخيص.",
         h1: "توريد وتركيب سويتشات سيسكو وشبكات الفروع في السعودية",
         summary:
           "احسب منافذ الشبكة التي تحتاجها اليوم واترك مجالًا لمكاتب وهواتف ونقاط وصول جديدة. من الدمام نورّد أجهزة Cisco للشركات في أنحاء المملكة ونتولى إعدادها ودعمها.",
