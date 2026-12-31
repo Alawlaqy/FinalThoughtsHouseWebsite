@@ -123,11 +123,20 @@ for (const route of ROUTES) {
       (_, src) => `<script>if(matchMedia("(min-width:761px)").matches){const hint=document.createElement("link");hint.rel="modulepreload";hint.crossOrigin="anonymous";hint.fetchPriority="low";hint.href="${src}";document.head.append(hint)}</script>`);
   }
   if (commercial) {
+    // Batch the masthead and the opening section into a single initial layout
+    // when the browser supports expect. Never wait on a missing target.
+    const heroReady = body.includes('id="home"')
+      ? '<link rel="expect" href="#home" blocking="render" media="(max-width:760px)">'
+      : '';
     // Discover the image before parsing the embedded fonts. Avoid rebalancing
     // Arabic text during font resolution; keep native anchors and focus intact.
-    shell = shell.replace(/<meta name="viewport"[^>]*>/, tag => tag + imageHint)
+    shell = shell.replace(/<meta name="viewport"[^>]*>/, tag => tag + imageHint + heroReady)
       .replace('</head>', `<style>
         @media screen and (max-width:760px) {
+          html:not(:has(:target)) .networkSite main #home + section:not(:focus-within):not(:has(:target,[data-quote-float])) {
+            content-visibility:auto;
+            contain-intrinsic-block-size:auto 780px;
+          }
           .networkSite main #home { contain: layout paint }
           .networkSite main #home :is(h1,p,ol,li,span) { text-wrap:wrap }
           html:not(:has(:target)) .networkSite main > #home + section .grid > :is(a,article,div):not(:focus-within):not(:has([data-quote-float])) {
@@ -137,9 +146,10 @@ for (const route of ROUTES) {
         }
       </style></head>`);
   }
+  if (commercial && !shell.includes(imageHint)) throw new Error("Missing early hero hint");
   const html = shell
     .replace("</body>", () => serialized ? '<script type="application/json" id="article-data">' + serialized + '</script></body>' : "</body>")
-    .replace('<!--seo-head-->', () => (commercial && shell.includes(imageHint) ? "" : inlineArabic || embedFaces ? imageHint : cityLanding ? imageHint + fontHints.replace('as="font"', 'as="font" fetchpriority="high"') : fontHints + imageHint) + '<!--seo-head-->')
+    .replace('<!--seo-head-->', () => (commercial ? "" : inlineArabic || embedFaces ? imageHint : cityLanding ? imageHint + fontHints.replace('as="font"', 'as="font" fetchpriority="high"') : fontHints + imageHint) + '<!--seo-head-->')
     .replace(/<html lang="en" dir="ltr">/, `<html lang="${route.lang}" dir="${route.lang === "ar" ? "rtl" : "ltr"}">`)
     // function replacers so "$" in content is never treated as a replacement pattern
     .replace(/<!--seo-head-->[\s\S]*?<!--\/seo-head-->/, () => head)
