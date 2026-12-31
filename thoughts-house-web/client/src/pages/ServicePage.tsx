@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/leads";
 import { QuickQuote } from "@/components/QuickQuote";
 import { QuotePlanner } from "@/components/QuotePlanner";
@@ -418,6 +418,21 @@ export default function ServicePage({ slug }: { slug: ServiceSlug }) {
 }
 
 function BranchScope(){
+  const scope = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const section = scope.current;
+    if (!section) return;
+    if (!("IntersectionObserver" in window)) {
+      section.setAttribute("data-observed", "");
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      section.toggleAttribute("data-in-view", entry.isIntersecting);
+      section.setAttribute("data-observed", "");
+    });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
   const {lang,homeHref}=useLanguage();
   const t=(ar:string,en:string)=>lang==="ar"?ar:en;
   const [sites,setSites]=useState("");
@@ -437,7 +452,7 @@ function BranchScope(){
     window.dispatchEvent(new CustomEvent("quote-ready",{detail:{...event,message,service}}));
     trackEvent("quote_prepared",event);
   }
-  return <section id="branch-scope" className="container py-12 scroll-mt-24">
+  return <section ref={scope} id="branch-scope" className="container py-12 scroll-mt-24">
     <div className="grid lg:grid-cols-2 gap-8 rounded-2xl border border-blue-200 bg-white/80 p-6 md:p-9 shadow-sm">
       <div>
         <h2 className="text-2xl font-bold text-[#102c50]">{t("ما الأولوية لفروعك؟","What matters most to your branches?")}</h2>

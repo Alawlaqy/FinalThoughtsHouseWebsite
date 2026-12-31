@@ -98,6 +98,8 @@ for (const route of ROUTES) {
   // Keep the remaining fonts cacheable across service and brand navigation.
   const fastHero = commercial && route.lang === "ar" &&
     /^\/ar\/(?:brands\/cisco|services\/(?:firewall-installation|network-infrastructure))\/?$/.test(route.path);
+  // Keep mixed Latin text cacheable, inline only the primary Arabic face.
+  const priorityService = /^\/(?:ar\/)?services\/(?:nas-storage|cybersecurity|managed-network-services)\/?$/.test(route.path);
   const embedFaces = reading || fastHero;
   const cityLanding = embedFaces || /^\/(?:ar\/)?(?:it-company-(?:dammam|khobar|dhahran)|network-solutions-dammam)\/?$/.test(route.path);
   // Keep mobile bandwidth for the hero and the primary script's font.
@@ -107,7 +109,7 @@ for (const route of ROUTES) {
     : template;
   const fonts = route.lang === 'ar' ? (cityLanding ? ['cairo-arabic'] : ['cairo-arabic','cairo-latin']) : ['montserrat-latin'];
   const fontHints = fonts.map(name => `<link rel="preload" as="font" href="/fonts/${name}-wght-normal.woff2" type="font/woff2" crossorigin>`).join("");
-  const inlineArabic = cityLanding && route.lang === "ar";
+  const inlineArabic = (cityLanding || priorityService) && route.lang === "ar";
   const templateForFont = inlineArabic
     ? pageTemplate.replace("url(" + cairoPath + ")", "url(data:font/woff2;base64," + cairoData + ")")
     : pageTemplate;
@@ -128,10 +130,13 @@ for (const route of ROUTES) {
     shell = shell.replace(/<link rel="modulepreload" media="[^"]+" fetchpriority="low" crossorigin href="([^"]+)">/,
       (_, src) => `<script>if(matchMedia("(min-width:761px)").matches){const hint=document.createElement("link");hint.rel="modulepreload";hint.crossOrigin="anonymous";hint.fetchPriority="low";hint.href="${src}";document.head.append(hint)}</script>`);
   }
-  if (commercial && !fastHero) {
+  if (commercial && !fastHero && !priorityService) {
     shell = shell.replace(/<meta name="viewport"[^>]*>/, tag => tag + imageHint + fontHints);
   }
-  if (fastHero) {
+  if (fastHero || priorityService) {
+    const primaryHints = !priorityService ? "" : inlineArabic
+      ? '<link rel="preload" as="font" href="' + latinFonts[0].url + '" type="font/woff2" crossorigin>'
+      : fontHints;
     // Batch the masthead and the opening section into a single initial layout
     // when the browser supports expect. Never wait on a missing target.
     const heroReady = body.includes('id="home"')
@@ -139,7 +144,7 @@ for (const route of ROUTES) {
       : '';
     // Discover the image before parsing the embedded fonts. Avoid rebalancing
     // Arabic text during font resolution; keep native anchors and focus intact.
-    shell = shell.replace(/<meta name="viewport"[^>]*>/, tag => tag + imageHint + heroReady)
+    shell = shell.replace(/<meta name="viewport"[^>]*>/, tag => tag + imageHint + primaryHints + heroReady)
       .replace('</head>', `<style>
         @media screen and (max-width:760px) {
           html:not(:has(:target)) .networkSite main #home + section:not(:focus-within):not(:has(:target,[data-quote-float])) {

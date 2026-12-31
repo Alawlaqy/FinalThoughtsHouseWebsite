@@ -258,7 +258,7 @@ html {
 
 /* Keep quote fields clear on narrow screens without interrupting an open chat. */
 @media (max-width: 1023px) {
-  body:has(#plan[data-in-view]) [data-quote-float] {
+  body:has(:is(#plan, #branch-scope)[data-in-view], #branch-scope:not([data-observed]), #contact:focus-within) [data-quote-float] {
     visibility: hidden;
   }
 }
