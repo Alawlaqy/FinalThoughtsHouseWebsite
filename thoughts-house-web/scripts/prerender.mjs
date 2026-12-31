@@ -94,11 +94,15 @@ for (const route of ROUTES) {
   const reading = route.page === "article" || route.page === "lab";
   // These landing pages share the same static hero and mobile first-paint path.
   const commercial = /^\/(?:ar\/)?(?:services(?:\/[^/]+)?|brands\/[^/]+|it-hardware-supplier-dammam)\/?$/.test(route.path);
-  const embedFaces = reading || commercial;
+  // Limit embedded fonts to pages that benefited in the paired mobile test.
+  // Keep the remaining fonts cacheable across service and brand navigation.
+  const fastHero = commercial && route.lang === "ar" &&
+    /^\/ar\/(?:brands\/cisco|services\/(?:firewall-installation|network-infrastructure))\/?$/.test(route.path);
+  const embedFaces = reading || fastHero;
   const cityLanding = embedFaces || /^\/(?:ar\/)?(?:it-company-(?:dammam|khobar|dhahran)|network-solutions-dammam)\/?$/.test(route.path);
   // Keep mobile bandwidth for the hero and the primary script's font.
   // The existing boot handler still imports JS on first paint or input.
-  const pageTemplate = cityLanding
+  const pageTemplate = commercial || cityLanding
     ? template.replace('<link rel="modulepreload" fetchpriority="low"', '<link rel="modulepreload" media="(min-width: 761px)" fetchpriority="low"')
     : template;
   const fonts = route.lang === 'ar' ? (cityLanding ? ['cairo-arabic'] : ['cairo-arabic','cairo-latin']) : ['montserrat-latin'];
@@ -113,16 +117,21 @@ for (const route of ROUTES) {
     ? JSON.stringify({[route.slug]: {[route.lang]:getArticleBody(route.slug,route.lang)}}).replace(/</g, "\\u003c")
     : "";
   let shell = templateForFont;
-  if (embedFaces) {
-    const {url, data} = latinFonts[inlineArabic ? 0 : 1];
-    shell = shell.replace("url(" + url + ")", "url(data:font/woff2;base64," + data + ")");
-    if (shell === templateForFont) throw new Error("Missing Latin face " + url);
+  if (embedFaces || commercial) {
+    if (embedFaces) {
+      const {url, data} = latinFonts[inlineArabic ? 0 : 1];
+      shell = shell.replace("url(" + url + ")", "url(data:font/woff2;base64," + data + ")");
+      if (shell === templateForFont) throw new Error("Missing Latin face " + url);
+    }
     // modulepreload media support varies. Only hint on desktop; don't
     // compete with the first mobile layout. Boot is still triggered by FCP or intent.
     shell = shell.replace(/<link rel="modulepreload" media="[^"]+" fetchpriority="low" crossorigin href="([^"]+)">/,
       (_, src) => `<script>if(matchMedia("(min-width:761px)").matches){const hint=document.createElement("link");hint.rel="modulepreload";hint.crossOrigin="anonymous";hint.fetchPriority="low";hint.href="${src}";document.head.append(hint)}</script>`);
   }
-  if (commercial) {
+  if (commercial && !fastHero) {
+    shell = shell.replace(/<meta name="viewport"[^>]*>/, tag => tag + imageHint + fontHints);
+  }
+  if (fastHero) {
     // Batch the masthead and the opening section into a single initial layout
     // when the browser supports expect. Never wait on a missing target.
     const heroReady = body.includes('id="home"')
