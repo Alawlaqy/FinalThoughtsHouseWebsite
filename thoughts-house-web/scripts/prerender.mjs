@@ -92,7 +92,10 @@ for (const route of ROUTES) {
   const hero = body.match(/<img [^>]*srcSet="([^"]+)" sizes="([^"]+)"[^>]*fetchPriority="high"/i);
   const imageHint = hero ? `<link rel="preload" as="image" imagesrcset="${hero[1]}" imagesizes="${hero[2]}" fetchpriority="high">` : "";
   const reading = route.page === "article" || route.page === "lab";
-  const cityLanding = reading || /^\/(?:ar\/)?(?:it-company-(?:dammam|khobar|dhahran)|network-solutions-dammam)\/?$/.test(route.path);
+  // These landing pages share the same static hero and mobile first-paint path.
+  const commercial = /^\/(?:ar\/)?(?:services(?:\/[^/]+)?|brands\/[^/]+|it-hardware-supplier-dammam)\/?$/.test(route.path);
+  const embedFaces = reading || commercial;
+  const cityLanding = embedFaces || /^\/(?:ar\/)?(?:it-company-(?:dammam|khobar|dhahran)|network-solutions-dammam)\/?$/.test(route.path);
   // Keep mobile bandwidth for the hero and the primary script's font.
   // The existing boot handler still imports JS on first paint or input.
   const pageTemplate = cityLanding
@@ -110,7 +113,7 @@ for (const route of ROUTES) {
     ? JSON.stringify({[route.slug]: {[route.lang]:getArticleBody(route.slug,route.lang)}}).replace(/</g, "\\u003c")
     : "";
   let shell = templateForFont;
-  if (reading) {
+  if (embedFaces) {
     const {url, data} = latinFonts[inlineArabic ? 0 : 1];
     shell = shell.replace("url(" + url + ")", "url(data:font/woff2;base64," + data + ")");
     if (shell === templateForFont) throw new Error("Missing Latin face " + url);
@@ -119,9 +122,24 @@ for (const route of ROUTES) {
     shell = shell.replace(/<link rel="modulepreload" media="[^"]+" fetchpriority="low" crossorigin href="([^"]+)">/,
       (_, src) => `<script>if(matchMedia("(min-width:761px)").matches){const hint=document.createElement("link");hint.rel="modulepreload";hint.crossOrigin="anonymous";hint.fetchPriority="low";hint.href="${src}";document.head.append(hint)}</script>`);
   }
+  if (commercial) {
+    // Discover the image before parsing the embedded fonts. Avoid rebalancing
+    // Arabic text during font resolution; keep native anchors and focus intact.
+    shell = shell.replace(/<meta name="viewport"[^>]*>/, tag => tag + imageHint)
+      .replace('</head>', `<style>
+        @media screen and (max-width:760px) {
+          .networkSite main #home { contain: layout paint }
+          .networkSite main #home :is(h1,p,ol,li,span) { text-wrap:wrap }
+          html:not(:has(:target)) .networkSite main > #home + section .grid > :is(a,article,div):not(:focus-within):not(:has([data-quote-float])) {
+            content-visibility:auto;
+            contain-intrinsic-block-size:auto 180px;
+          }
+        }
+      </style></head>`);
+  }
   const html = shell
     .replace("</body>", () => serialized ? '<script type="application/json" id="article-data">' + serialized + '</script></body>' : "</body>")
-    .replace('<!--seo-head-->', () => (inlineArabic || reading ? imageHint : cityLanding ? imageHint + fontHints.replace('as="font"', 'as="font" fetchpriority="high"') : fontHints + imageHint) + '<!--seo-head-->')
+    .replace('<!--seo-head-->', () => (commercial && shell.includes(imageHint) ? "" : inlineArabic || embedFaces ? imageHint : cityLanding ? imageHint + fontHints.replace('as="font"', 'as="font" fetchpriority="high"') : fontHints + imageHint) + '<!--seo-head-->')
     .replace(/<html lang="en" dir="ltr">/, `<html lang="${route.lang}" dir="${route.lang === "ar" ? "rtl" : "ltr"}">`)
     // function replacers so "$" in content is never treated as a replacement pattern
     .replace(/<!--seo-head-->[\s\S]*?<!--\/seo-head-->/, () => head)
