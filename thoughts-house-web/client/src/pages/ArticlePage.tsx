@@ -73,7 +73,7 @@ export default function ArticlePage({ slug }: { slug: ArticleSlug }) {
     ? "firewall-installation"
     : ["how-to-choose-a-nas-for-business", "nas-vs-san-vs-cloud-storage", "immutable-backup", "3-2-1-backup-ransomware"].includes(slug)
       ? "nas-storage"
-      : ["wifi-6-vs-6e-vs-7-business", "office-wifi-planning", "connect-branch-offices-vpn-sd-wan-mpls"].includes(slug)
+      : ["wifi-6-vs-6e-vs-7-business", "office-wifi-planning"].includes(slug)
         ? "cisco"
         : ["edr-vs-xdr-vs-mdr", "sme-cybersecurity-checklist-saudi-arabia", "protect-business-email-phishing-bec"].includes(slug)
           ? "cybersecurity" : null;

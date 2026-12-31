@@ -912,9 +912,9 @@ const DAMMAM_PAGES: LocalPage[] = [
     areaServed: DAMMAM_AREA,
     content: {
       en: {
-        metaTitle: "IT Hardware Supplier in Dammam | Thoughts House",
+        metaTitle: "IT Hardware Supplier in Dammam | Dell, HP, Lenovo & Cisco",
         metaDescription:
-          "IT hardware supplier in Dammam: business laptops, desktops, servers, storage, network equipment and Microsoft licenses from Dell, HP, Lenovo, Cisco and more.",
+          "Send part numbers and quantities for a business quote in Dammam. Request laptops, servers, switches and storage with warranty and licence requirements.",
         name: "IT Hardware Supplier in Dammam",
         h1: "IT Hardware Supplier in Dammam",
         summary:
@@ -972,9 +972,9 @@ const DAMMAM_PAGES: LocalPage[] = [
         ],
       },
       ar: {
-        metaTitle: "توريد أجهزة كمبيوتر وسيرفرات للشركات في الدمام",
+        metaTitle: "توريد أجهزة وسيرفرات للشركات في الدمام | Dell وHP وCisco",
         metaDescription:
-          "مورّد أجهزة تقنية معلومات في الدمام: حواسيب للشركات، وسيرفرات، وأنظمة تخزين، وأجهزة شبكات، وتراخيص Microsoft من Dell وHP وLenovo وCisco وغيرها.",
+          "أرسل قائمة الموديلات والكميات واطلب عرض توريد لشركتك في الدمام. حدّد احتياجك من الحواسيب والسيرفرات والسويتشات والتخزين وشروط الضمان والتراخيص.",
         name: "توريد أجهزة تقنية المعلومات في الدمام",
         h1: "توريد أجهزة تقنية المعلومات للشركات في الدمام",
         summary:
